@@ -4,7 +4,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| バージョン | v1.3.1 |
+| バージョン | v1.4.0 |
 | 状態 | 公開中 |
 | 公開先 | https://mabu.vercel.app |
 | 実装 | 素の HTML / CSS / JavaScript（ビルド不要の静的サイト）、PWA |
@@ -12,14 +12,14 @@
 
 ## 概要
 
-作った Web サービスの一覧、運営している Discord コミュニティ「まぶ鯖」の紹介、リンク集をまとめています。トップページに全セクションを載せたうえで、Webサービス25件の詳細ページ（`/<slug>/`）と主要セクションの独立ページ（`/about/`・`/news/`・`/community/`・`/dev/`・`/links/`）も用意しています。サイト全体のアニメーション演出（背景のオーロラと粒子、ヒーローの登場演出とカウントアップ、マーキー、スクロール連動の出現、カードのチルトとスポットライトなど）は引き継いでいます。設計の詳細は [DESIGN.md](DESIGN.md) を参照してください。
+作った Web サービスの一覧、運営している Discord コミュニティ「まぶ鯖」の紹介、リンク集をまとめています。トップページに全セクションを載せたうえで、Webサービス25件の詳細ページ（`/<slug>/`）と主要セクションの独立ページ（`/about/`・`/news/`・`/community/`・`/dev/`・`/links/`）も用意しています。サイト全体のアニメーション演出（背景のオーロラと粒子、ヒーローの登場演出とカウントアップ、ヒーローのマウスパララックス、マーキー、スクロール連動の出現、カードのチルトとスポットライト、ページ遷移とテーマ切り替えの色遷移など）を備えています。設計の詳細は [DESIGN.md](DESIGN.md) を参照してください。
 
 ## 技術メモ
 
 - ビルド不要の静的ファイル構成です。外部リソース（Web フォント・ライブラリ）は使わず、システムの日本語フォントスタックのみで表示します。
 - Web サービスのカード（25件・4カテゴリ）は `js/services.js` のデータが正本です。トップページのカードは各サービスの詳細ページ（`/<slug>/`、slug は各サービスのサブドメインと一致）へリンクし、詳細ページから各サービス（`https://<名前>.vercel.app/`）へ新しいタブでリンクします。検索ボックスとカテゴリチップで絞り込めます。
 - お知らせは `news.json`（そのまま配信される正本）をブラウザ側で読み込み、新しい順に直近5件まで表示します。整形ロジックは `js/news-core.js` です。
-- 共通の土台（テーマ切り替え・背景演出・出現演出・カウントアップ・Service Worker 登録など）は `js/common.js` に集約し、トップページ固有の検索・絞り込みとお知らせ描画は `js/app.js` が担います。テーマ切り替えのアイコンは絵文字ではなく SVG です。
+- 共通の土台（テーマ切り替え・背景演出・出現演出・カウントアップ・パララックス・チルト・ページ遷移演出・Service Worker 登録など）は `js/common.js` に集約し、トップページ固有の検索・絞り込みとお知らせ描画は `js/app.js` が担います。テーマ切り替えのアイコンは絵文字ではなく SVG です。
 - リンク集: X [@xx_mabu_xx](https://x.com/xx_mabu_xx)、GitHub 個人 [i-mabu](https://github.com/i-mabu)、GitHub org [mabu-works](https://github.com/mabu-works)、GitHub org [mabu-bots](https://github.com/mabu-bots)、GitHub org [aegis-app](https://github.com/aegis-app)、GitHub org [trasyi](https://github.com/trasyi)。
 - コミュニティ「まぶ鯖」: 公式サイト https://mabusaba.vercel.app / 参加リンク https://discord.gg/GKkW4wCAVp / 公式 X [@mabu_saba](https://x.com/mabu_saba)。
 - コミュニティ「夜凪鯖」: 公式サイト https://yanagisaba.pages.dev（本番稼働中）。Bot 群 p1228 は星燈・言ノ葉・紡言・影縫・月結の5体が稼働中。

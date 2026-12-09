@@ -42,18 +42,19 @@
         </nav>
       </div>
     </header>
+    <!-- ヒーロー: data-parallax の値が大きい要素ほどマウスに大きく追従し、奥行きを作る -->
     <header class="hero" id="top">
-      <div class="hero-inner">
-        <div class="hero-badge">Mabu</div>
-        <h1 class="hero-name"><span class="hero-char">ま</span><span class="hero-char">ぶ</span></h1>
-        <p class="hero-tagline">個人で Web サービスや Bot、アプリを作っています。</p>
-        <p class="hero-place">群馬県在住</p>
-        <div class="hero-stats">
+      <div class="hero-inner" data-parallax="-2.5">
+        <div class="hero-badge" data-parallax="16">Mabu</div>
+        <h1 class="hero-name" data-parallax="9"><span class="hero-char">ま</span><span class="hero-char">ぶ</span></h1>
+        <p class="hero-tagline" data-parallax="6">個人で Web サービスや Bot、アプリを作っています。</p>
+        <p class="hero-place" data-parallax="6">群馬県在住</p>
+        <div class="hero-stats" data-parallax="4">
           <div class="stat"><span class="stat-num" data-target="25" data-suffix="">0</span><span class="stat-label">Webサービス</span></div>
           <div class="stat"><span class="stat-num" data-target="60" data-suffix="+">0</span><span class="stat-label">GitHubリポジトリ</span></div>
           <div class="stat"><span class="stat-num" data-target="3" data-suffix="">0</span><span class="stat-label">運用サーバー</span></div>
         </div>
-        <nav class="hero-nav" aria-label="ページ内リンク">
+        <nav class="hero-nav" data-parallax="3" aria-label="ページ内リンク">
           <a href="#about">About</a><a href="#news">お知らせ</a><a href="#services">Webサービス</a><a href="#community">コミュニティ</a
           ><a href="#links">リンク集</a>
         </nav>

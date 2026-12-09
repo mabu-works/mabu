@@ -972,7 +972,7 @@ main,
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(106, 141, 255, 0.16), transparent 65%);
+  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(106, 141, 255, 0.2), transparent 65%);
   opacity: 0;
   transition: opacity 0.25s ease;
   pointer-events: none;
@@ -1021,9 +1021,79 @@ main,
 .section-title::before {
   transform-origin: 50% 0;
 }
+/* 🌱 出現前はバーを縮めておき、reveal の発火に合わせて上から伸ばす */
 .reveal .section-title::before,
 .section-title.reveal::before {
+  transform: scaleY(0);
+}
+.reveal.revealed .section-title::before,
+.section-title.reveal.revealed::before {
+  transform: scaleY(1);
   transition: transform 0.6s ease 0.15s;
+}
+
+/* 💡 特集ボックス: スポットライト＋チルト */
+.feature-box {
+  position: relative;
+  overflow: hidden;
+}
+.feature-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(106, 141, 255, 0.14), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.feature-box:hover::before {
+  opacity: 1;
+}
+.feature-box.tilting {
+  transition: border-color 0.15s ease;
+  will-change: transform;
+}
+
+/* 🖱️ ヒーローのパララックス: 入場アニメーションが終わった要素から有効化する */
+.hero [data-parallax].fx-settled {
+  animation: none;
+  will-change: transform;
+}
+
+/* 🚪 ページ入場: 本体が下からふわりと現れる */
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+main,
+.hero {
+  animation: pageIn 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+/* 🚪 ページ退場: 内部リンク遷移時に短くフェードアウトする */
+body {
+  transition: opacity 0.18s ease;
+}
+body.page-leaving {
+  opacity: 0;
+}
+
+/* 🎨 テーマ切り替えの間だけ、色の変化をなめらかにする */
+.theme-anim *,
+.theme-anim *::before,
+.theme-anim *::after {
+  transition:
+    background-color 0.45s ease,
+    border-color 0.45s ease,
+    color 0.45s ease,
+    fill 0.45s ease,
+    stroke 0.45s ease,
+    box-shadow 0.45s ease !important;
 }
 
 /* ➡️ リンク集はホバーで少し右へ */
@@ -1058,6 +1128,24 @@ main,
   }
   .card::after {
     display: none;
+  }
+  /* 🌱 見出しバーも最初から伸ばした状態で表示する */
+  .reveal .section-title::before,
+  .section-title.reveal::before {
+    transform: none;
+  }
+  /* 🚪 入場・退場とテーマ遷移も止める */
+  main,
+  .hero {
+    animation: none;
+  }
+  body {
+    transition: none;
+  }
+  .theme-anim *,
+  .theme-anim *::before,
+  .theme-anim *::after {
+    transition: none !important;
   }
 }
 

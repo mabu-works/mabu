@@ -45,10 +45,10 @@
         card.classList.add("tilting");
         card.style.transform =
           "perspective(700px) rotateX(" +
-          ((y / rect.height - 0.5) * -5).toFixed(2) +
+          ((y / rect.height - 0.5) * -7).toFixed(2) +
           "deg) rotateY(" +
-          ((x / rect.width - 0.5) * 5).toFixed(2) +
-          "deg) translateY(-3px)";
+          ((x / rect.width - 0.5) * 7).toFixed(2) +
+          "deg) translateY(-4px) scale(1.015)";
       });
     });
     card.addEventListener("pointerleave", function () {

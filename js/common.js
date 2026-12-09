@@ -2,7 +2,8 @@
 // ============================================================
 // 🏠 まぶ個人サイト — 全ページ共通の土台
 // DOMヘルパー、テーマ切り替え（SVGアイコン）、背景演出、スクロール進捗、
-// 出現演出、カウントアップ、Service Worker登録、年表示を集約する。
+// 出現演出、カウントアップ、ヒーローのパララックス、カードのチルト、
+// ページ遷移演出、Service Worker登録、年表示を集約する。
 // ============================================================
 function el(tag, className, text) {
   var n = document.createElement(tag);
@@ -45,6 +46,13 @@ function initTheme() {
   if (btn)
     btn.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      // 🎨 切り替えの間だけ theme-anim を付け、色の変化をなめらかにする
+      if (!prefersReducedMotion()) {
+        root.classList.add("theme-anim");
+        window.setTimeout(function () {
+          root.classList.remove("theme-anim");
+        }, 500); // 色遷移 0.45s が終わる頃に外す
+      }
       apply(next);
       try {
         localStorage.setItem("mabu-theme", next);
@@ -178,6 +186,143 @@ function initCountUp() {
     obs.observe(node);
   });
 }
+// ------------------------------------------
+// 🖱️ ヒーローのマウスパララックス
+// ------------------------------------------
+// 🖱️ data-parallax の値ぶんだけ要素をずらし、ヒーロー内に奥行きを作る
+function initHeroParallax() {
+  var hero = document.querySelector(".hero");
+  if (!hero || prefersReducedMotion()) return;
+  // 📱 タッチ環境と小画面では無効（ポインタが細く、画面が広いときだけ）
+  if (!window.matchMedia("(pointer: fine)").matches || !window.matchMedia("(min-width: 641px)").matches) return;
+  var layers = hero.querySelectorAll("[data-parallax]");
+  if (!layers.length) return;
+  var tx = 0,
+    ty = 0,
+    cx = 0,
+    cy = 0,
+    raf = null;
+  // 🎬 入場アニメーションは最終フレームの transform を保持し続けるため、終わった要素から順に有効化する
+  layers.forEach(function (layer) {
+    layer.addEventListener(
+      "animationend",
+      function () {
+        layer.classList.add("fx-settled");
+      },
+      { once: true },
+    );
+  });
+  // ⏱️ アニメーションの無い要素向けの保険として、一定時間後にも有効化する
+  window.setTimeout(function () {
+    layers.forEach(function (layer) {
+      layer.classList.add("fx-settled");
+    });
+  }, 2200); // 最も遅い入場アニメーション（1.77s）が終わるより後
+  // 🌀 目標値へ少しずつ寄せる補間で、動きをなめらかにする
+  function loop() {
+    cx += (tx - cx) * 0.08;
+    cy += (ty - cy) * 0.08;
+    layers.forEach(function (layer) {
+      if (!layer.classList.contains("fx-settled")) return;
+      var depth = parseFloat(layer.getAttribute("data-parallax")) || 0;
+      layer.style.transform = "translate3d(" + (cx * depth).toFixed(2) + "px," + (cy * depth).toFixed(2) + "px,0)";
+    });
+    if (Math.abs(tx - cx) > 0.0005 || Math.abs(ty - cy) > 0.0005) {
+      raf = window.requestAnimationFrame(loop);
+    } else {
+      raf = null;
+    }
+  }
+  function kick() {
+    if (!raf) raf = window.requestAnimationFrame(loop);
+  }
+  hero.addEventListener(
+    "pointermove",
+    function (e) {
+      var rect = hero.getBoundingClientRect();
+      tx = (e.clientX - rect.left) / rect.width - 0.5;
+      ty = (e.clientY - rect.top) / rect.height - 0.5;
+      kick();
+    },
+    { passive: true },
+  );
+  // ↩️ ヒーローから離れたら中央へ戻す
+  hero.addEventListener("pointerleave", function () {
+    tx = 0;
+    ty = 0;
+    kick();
+  });
+}
+// ------------------------------------------
+// 💡 特集ボックスのスポットライトとチルト
+// ------------------------------------------
+// 💡 マウス位置へ光を追従させ、ごく少しだけ傾ける（サービスカードと同じ作法）
+function initBoxTilt() {
+  if (prefersReducedMotion()) return;
+  // 📱 タッチ環境と小画面では無効
+  if (!window.matchMedia("(pointer: fine)").matches || !window.matchMedia("(min-width: 641px)").matches) return;
+  document.querySelectorAll(".feature-box").forEach(function (box) {
+    var frame = null;
+    box.addEventListener(
+      "pointermove",
+      function (e) {
+        if (frame) return;
+        var rect = box.getBoundingClientRect();
+        var x = e.clientX - rect.left;
+        var y = e.clientY - rect.top;
+        frame = window.requestAnimationFrame(function () {
+          frame = null;
+          box.style.setProperty("--mx", (x / rect.width) * 100 + "%");
+          box.style.setProperty("--my", (y / rect.height) * 100 + "%");
+          box.classList.add("tilting");
+          box.style.transform =
+            "perspective(900px) rotateX(" + ((y / rect.height - 0.5) * -2.5).toFixed(2) + "deg) rotateY(" + ((x / rect.width - 0.5) * 2.5).toFixed(2) + "deg)";
+        });
+      },
+      { passive: true },
+    );
+    box.addEventListener("pointerleave", function () {
+      if (frame) {
+        window.cancelAnimationFrame(frame);
+        frame = null;
+      }
+      box.style.transform = "";
+      box.classList.remove("tilting");
+    });
+  });
+}
+// ------------------------------------------
+// 🚪 ページ遷移の演出
+// ------------------------------------------
+// 🚪 内部リンクの遷移時だけ短くフェードアウトする（入場側は CSS の pageIn が担う）
+function initPageTransitions() {
+  // 🔁 戻る・進むでキャッシュから復元されたら、退場状態を必ず解除する
+  window.addEventListener("pageshow", function () {
+    document.body.classList.remove("page-leaving");
+  });
+  if (prefersReducedMotion()) return;
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    // 🔗 別タブ・ダウンロード・外部サイトは通常動作に任せる
+    if ((a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+    var url;
+    try {
+      url = new URL(a.href, window.location.href);
+    } catch (err) {
+      return;
+    }
+    if (url.origin !== window.location.origin) return;
+    // #️⃣ ページ内アンカーと同一ページへのリンクも通常動作に任せる
+    if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+    e.preventDefault();
+    document.body.classList.add("page-leaving");
+    window.setTimeout(function () {
+      window.location.href = url.href;
+    }, 180); // 退場フェード 0.18s に合わせる
+  });
+}
 function initYear() {
   document.querySelectorAll("[data-year]").forEach(function (n) {
     n.textContent = String(new Date().getFullYear());
@@ -195,6 +340,9 @@ document.addEventListener("DOMContentLoaded", function () {
   initReveal();
   initBackground();
   initCountUp();
+  initHeroParallax();
+  initBoxTilt();
+  initPageTransitions();
   initYear();
   registerServiceWorker();
 });
