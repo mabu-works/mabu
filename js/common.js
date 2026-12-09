@@ -1,7 +1,9 @@
 "use strict";
-// まぶ個人サイト — 全ページ共通の土台
+// ============================================================
+// 🏠 まぶ個人サイト — 全ページ共通の土台
 // DOMヘルパー、テーマ切り替え（SVGアイコン）、背景演出、スクロール進捗、
 // 出現演出、カウントアップ、Service Worker登録、年表示を集約する。
+// ============================================================
 function el(tag, className, text) {
   var n = document.createElement(tag);
   if (className) n.className = className;
@@ -15,7 +17,7 @@ function prefersReducedMotion() {
     return false;
   }
 }
-// テーマ: localStorage キー "mabu-theme" は既存互換。保存値が light のときだけライト、既定はダーク。
+// 🌓 テーマ: localStorage キー "mabu-theme" は既存互換。保存値が light のときだけライト、既定はダーク。
 function initTheme() {
   var root = document.documentElement;
   var MOON =

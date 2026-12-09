@@ -1,4 +1,4 @@
-// まぶ個人サイト Service Worker: 同一オリジンGETをキャッシュ
+// 📦 まぶ個人サイト Service Worker: 同一オリジンGETをキャッシュ
 const CACHE_NAME = "mabu-static-v2";
 const CORE_ASSETS = [
   "./",

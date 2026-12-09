@@ -1,5 +1,5 @@
 "use strict";
-// お知らせ（news.json）の整形ロジック。元の lib/news.ts と lib/theme.ts を移植。
+// 📰 お知らせ（news.json）の整形ロジック。元の lib/news.ts と lib/theme.ts を移植。
 const NEWS_LIMIT = 5;
 const THEME_STORAGE_KEY = "mabu-theme";
 function isNewsItem(v) {

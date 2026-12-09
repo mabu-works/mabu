@@ -1,12 +1,12 @@
 /* ============================================================
-   まぶ個人サイト — スタイルシート（v1.3.0 基礎から再構築）
-   構成: 1. デザイントークン / 2. ベース / 3. レイアウト /
-         4. コンポーネント / 5. ページ固有 / 6. モーション配慮
+   🏠 まぶ個人サイト — スタイルシート（v1.3.0 基礎から再構築）
+   構成: デザイントークン / ベース / レイアウト /
+         コンポーネント / ページ固有 / モーション配慮
    テーマは data-theme 属性で切り替え、色は全てトークン経由。
    文字色のコントラスト比は両テーマとも 4.5:1 以上を基準とする。
    ============================================================ */
 
-/* ---------- 1. デザイントークン ---------- */
+/* ---------- 🎨 デザイントークン ---------- */
 
 :root {
   --bg: #0a0f1c;
@@ -63,7 +63,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ----------  トップバー ---------- */
+/* ---------- 🧭 トップバー ---------- */
 .topbar {
   position: sticky;
   top: 0;
@@ -131,7 +131,7 @@ body {
   }
 }
 
-/* ----------  ヒーロー ---------- */
+/* ---------- 🌟 ヒーロー ---------- */
 .hero {
   max-width: 64rem;
   margin: 1.25rem auto 0;
@@ -215,7 +215,7 @@ body {
   transform: translateY(-1px);
 }
 
-/* ----------  セクション ---------- */
+/* ---------- 🏷️ セクション ---------- */
 main {
   max-width: 64rem;
   margin: 0 auto;
@@ -256,7 +256,7 @@ main {
   color: var(--accent);
 }
 
-/* ----------  お知らせ ---------- */
+/* ---------- 📰 お知らせ ---------- */
 .news-list {
   list-style: none;
   margin: 0;
@@ -304,7 +304,7 @@ main {
   }
 }
 
-/* ----------  サービスの検索・絞り込み ---------- */
+/* ---------- 🔍 サービスの検索・絞り込み ---------- */
 .service-tools {
   margin-top: 1.25rem;
 }
@@ -357,7 +357,7 @@ main {
 
 .chip.is-active {
   color: #fff;
-  /* 白文字で読めるよう、塗りボタン専用に濃いめのグラデーションを使う（両端ともコントラスト比5以上） */
+  /* 🎨 白文字で読めるよう、塗りボタン専用に濃いめのグラデーションを使う（両端ともコントラスト比5以上） */
   background: linear-gradient(90deg, #4a5fd9, #0e7c6f);
   border-color: transparent;
   font-weight: 700;
@@ -378,7 +378,7 @@ main {
   margin-top: 0.9rem;
 }
 
-/* ----------  サービスカード ---------- */
+/* ---------- 🃏 サービスカード ---------- */
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
@@ -424,7 +424,7 @@ main {
   word-break: break-all;
 }
 
-/* ----------  特集ボックス・ボタン ---------- */
+/* ---------- 🔘 特集ボックス・ボタン ---------- */
 .feature-box {
   background: linear-gradient(180deg, var(--panel-2), var(--panel));
   border: 1px solid var(--border);
@@ -451,7 +451,7 @@ main {
 
 .button {
   display: inline-block;
-  /* 白文字で読めるよう、塗りボタン専用に濃いめのグラデーションを使う（両端ともコントラスト比5以上） */
+  /* 🎨 白文字で読めるよう、塗りボタン専用に濃いめのグラデーションを使う（両端ともコントラスト比5以上） */
   background: linear-gradient(90deg, #4a5fd9, #0e7c6f);
   color: #fff;
   text-decoration: none;
@@ -478,19 +478,19 @@ main {
   border-color: var(--accent);
 }
 
-/* .section a のリンク色よりボタン文字色を優先させる（塗りボタンの白文字がリンク色に負けて読めなくなるのを防ぐ） */
+/* ⚠️ .section a のリンク色よりボタン文字色を優先させる（塗りボタンの白文字がリンク色に負けて読めなくなるのを防ぐ） */
 .section a.button {
   color: #fff;
 }
 .section a.button-sub {
   color: var(--accent);
 }
-/* ライトテーマでは副ボタンの文字を濃い青にする（白背景でコントラスト比5以上） */
+/* 🌓 ライトテーマでは副ボタンの文字を濃い青にする（白背景でコントラスト比5以上） */
 :root[data-theme="light"] .section a.button-sub {
   color: #3d5bd6;
 }
 
-/* ----------  詳細・セクションページ ---------- */
+/* ---------- 📄 詳細・セクションページ ---------- */
 .section-more {
   text-align: right;
   font-size: 0.92rem;
@@ -580,7 +580,7 @@ main {
   margin-top: 0.15rem;
 }
 
-/* ----------  リンク集 ---------- */
+/* ---------- 🔗 リンク集 ---------- */
 .link-list {
   list-style: none;
   margin: 0;
@@ -630,7 +630,7 @@ input:focus-visible {
   outline-offset: 2px;
 }
 
-/* ----------  フッター ---------- */
+/* ---------- 🏁 フッター ---------- */
 .footer {
   text-align: center;
   color: var(--muted);
@@ -641,7 +641,7 @@ input:focus-visible {
   margin: 0 auto;
 }
 
-/* ----------  スマホ調整 ---------- */
+/* ---------- 📱 スマホ調整 ---------- */
 @media (max-width: 30rem) {
   .hero {
     padding: 0 0.75rem;
@@ -688,9 +688,9 @@ input:focus-visible {
   }
 }
 
-/* ----------  アニメーション・演出 ---------- */
+/* ---------- 🎬 アニメーション・演出 ---------- */
 
-/*  背景レイヤー（オーロラ＋粒子キャンバス）。本文より後ろ・body背景より前 */
+/*  🌌 背景レイヤー（オーロラ＋粒子キャンバス）。本文より後ろ・body背景より前 */
 .bg-fx {
   position: fixed;
   inset: 0;
@@ -757,7 +757,7 @@ main,
   height: 100%;
 }
 
-/*  スクロール進捗バー */
+/* 📊 スクロール進捗バー */
 .scroll-progress {
   position: fixed;
   top: 0;
@@ -776,7 +776,7 @@ main,
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
 }
 
-/*  ヒーローの登場演出 */
+/* ✨ ヒーローの登場演出 */
 .hero-badge {
   animation: popIn 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) 0.05s both;
 }
@@ -870,7 +870,7 @@ main,
   }
 }
 
-/*  ヒーロー枠の上部バーが流れ続ける */
+/* 💫 ヒーロー枠の上部バーが流れ続ける */
 .hero-inner::before {
   background: linear-gradient(90deg, var(--accent), var(--accent-2), #a78bfa, var(--accent));
   background-size: 300% 100%;
@@ -885,7 +885,7 @@ main,
   }
 }
 
-/*  ヒーローの数字（カウントアップ） */
+/* 🔢 ヒーローの数字（カウントアップ） */
 .hero-stats {
   display: flex;
   justify-content: center;
@@ -913,7 +913,7 @@ main,
   color: var(--muted);
 }
 
-/*  マーキー（サービス名の無限スクロール） */
+/* 🔁 マーキー（サービス名の無限スクロール） */
 .marquee {
   overflow: hidden;
   margin-top: 1.5rem;
@@ -949,7 +949,7 @@ main,
   }
 }
 
-/*  スクロールでふわりと現れる */
+/* 🫧 スクロールでふわりと現れる */
 .reveal {
   opacity: 0;
   transform: translateY(28px) scale(0.985);
@@ -963,7 +963,7 @@ main,
   transform: none;
 }
 
-/*  カード: スポットライト＋シャイン＋チルト */
+/* 💡 カード: スポットライト＋シャイン＋チルト */
 .card {
   position: relative;
   overflow: hidden;
@@ -1002,7 +1002,7 @@ main,
   will-change: transform;
 }
 
-/*  絞り込み時のポップイン */
+/* ⚡ 絞り込み時のポップイン */
 @keyframes cardPop {
   from {
     opacity: 0;
@@ -1017,7 +1017,7 @@ main,
   animation: cardPop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) both;
 }
 
-/*  セクション見出しのバーが伸びる */
+/* 📏 セクション見出しのバーが伸びる */
 .section-title::before {
   transform-origin: 50% 0;
 }
@@ -1026,18 +1026,18 @@ main,
   transition: transform 0.6s ease 0.15s;
 }
 
-/*  リンク集はホバーで少し右へ */
+/* ➡️ リンク集はホバーで少し右へ */
 .link-list a:hover,
 .link-list a:focus-visible {
   transform: translateX(4px);
 }
 
-/*  チップのアクティブ時にほのかな光 */
+/* ✨ チップのアクティブ時にほのかな光 */
 .chip.is-active {
   box-shadow: 0 4px 18px rgba(74, 95, 217, 0.35);
 }
 
-/*  動きを減らす設定では演出を止め、内容は最初から表示する */
+/* ♿ 動きを減らす設定では演出を止め、内容は最初から表示する */
 @media (prefers-reduced-motion: reduce) {
   .aurora,
   .marquee-track,
@@ -1061,7 +1061,7 @@ main,
   }
 }
 
-/* ---------- 5. ページ固有・追加 ---------- */
+/* ---------- 🎯 ページ固有・追加 ---------- */
 .skip-link {
   position: absolute;
   left: 12px;
