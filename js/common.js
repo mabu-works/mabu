@@ -2,8 +2,9 @@
 // ============================================================
 // 🏠 まぶ個人サイト — 全ページ共通の土台
 // DOMヘルパー、テーマ切り替え（SVGアイコン）、背景演出、スクロール進捗、
-// 出現演出、カウントアップ、ヒーローのパララックス、カードのチルト、
-// ページ遷移演出、Service Worker登録、年表示を集約する。
+// 出現演出、カウントアップ、ヒーローのパララックス、名前のホログラム、
+// 粒子イントロ、カードのチルト、ページ遷移演出、Service Worker登録、
+// 年表示を集約する。
 // ============================================================
 function el(tag, className, text) {
   var n = document.createElement(tag);
@@ -323,6 +324,189 @@ function initPageTransitions() {
     }, 180); // 退場フェード 0.18s に合わせる
   });
 }
+// ------------------------------------------
+// 🌈 ヒーロー名のホログラム駆動
+// ------------------------------------------
+// 🌈 マウス位置へ --hx を寄せ、ホロ層のグラデーションを流す（待機中はゆっくり漂う）
+function initHeroHolo() {
+  var name = document.querySelector(".hero-name");
+  if (!name || prefersReducedMotion()) return;
+  var hero = document.querySelector(".hero");
+  if (!hero) return;
+  var current = 50,
+    target = 50,
+    lastPointer = 0,
+    visible = true,
+    raf = null;
+  // 🖱️ ヒーロー上のマウス位置を目標値にする（rAFで間引く）
+  hero.addEventListener(
+    "pointermove",
+    function (e) {
+      var rect = hero.getBoundingClientRect();
+      if (rect.width > 0) target = Math.min(100, Math.max(0, ((e.clientX - rect.left) / rect.width) * 100));
+      lastPointer = performance.now();
+    },
+    { passive: true },
+  );
+  // 🔁 ヒーローが見えている間だけ、目標へ補間で寄せ続ける
+  function loop(ts) {
+    if (!visible) {
+      raf = null;
+      return;
+    }
+    // ⏳ マウスが3秒止まったら、待機中の漂い（正弦波）に切り替える
+    if (ts - lastPointer > 3000) target = 50 + 38 * Math.sin(ts / 2400);
+    current += (target - current) * 0.07;
+    name.style.setProperty("--hx", current.toFixed(2) + "%");
+    raf = window.requestAnimationFrame(loop);
+  }
+  function kick() {
+    if (!raf && visible) raf = window.requestAnimationFrame(loop);
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        visible = en.isIntersecting;
+        if (visible) kick();
+      });
+    }).observe(hero);
+  }
+  kick();
+}
+// ------------------------------------------
+// 🎬 イントロ（粒子が集まってタイトルが組み上がる）
+// ------------------------------------------
+// 🎬 セッション初回だけ、粒子が散らばった位置から集まって「まぶ」の字形を作る
+function initIntro() {
+  var intro = document.getElementById("intro");
+  if (!intro) return;
+  function removeIntro() {
+    if (intro.parentNode) intro.parentNode.removeChild(intro);
+  }
+  var seen = false;
+  try {
+    seen = !!window.sessionStorage.getItem("mabu-intro-seen");
+  } catch (e) {}
+  // ♿ 動きを減らす設定と、2回目以降は即座に通常表示へ
+  if (prefersReducedMotion() || seen) {
+    removeIntro();
+    return;
+  }
+  var canvas = intro.querySelector(".intro-canvas");
+  if (!canvas || !canvas.getContext) {
+    removeIntro();
+    return;
+  }
+  var ctx = canvas.getContext("2d");
+  if (!ctx) {
+    removeIntro();
+    return;
+  }
+  var W = 0,
+    H = 0,
+    parts = [],
+    raf = null,
+    finished = false,
+    startAt = null;
+  // ✅ 終了処理: 記録を残し、フェードさせてからキャンバスごと確実に除去する
+  function finish() {
+    if (finished) return;
+    finished = true;
+    try {
+      window.sessionStorage.setItem("mabu-intro-seen", "1");
+    } catch (e) {}
+    if (raf) window.cancelAnimationFrame(raf);
+    intro.classList.add("done");
+    window.setTimeout(removeIntro, 500); // フェード 0.45s の後に消す
+  }
+  var skip = document.getElementById("introSkip");
+  if (skip) skip.addEventListener("click", finish);
+  canvas.addEventListener("click", finish);
+  window.setTimeout(finish, 3600); // ⏱️ 何があっても3.6秒で通常表示へ戻す保険
+  // 🔤 オフスクリーンに「まぶ」を描き、字形の内側の点だけを粒子の到達点にする
+  function build() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    var off = document.createElement("canvas");
+    off.width = W;
+    off.height = H;
+    var octx = off.getContext("2d");
+    if (!octx) return false;
+    var fontSize = W < 640 ? Math.min(W * 0.44, 200) : Math.min(W * 0.3, 300);
+    octx.font = "800 " + fontSize + "px 'Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif";
+    octx.textAlign = "center";
+    octx.textBaseline = "middle";
+    octx.fillStyle = "#fff";
+    octx.fillText("まぶ", W / 2, H / 2);
+    var data;
+    try {
+      data = octx.getImageData(0, 0, W, H).data;
+    } catch (e) {
+      return false;
+    }
+    // 📱 画面が小さいほど間隔を広げ、粒子数の上限も抑える
+    var gap = W < 640 ? 9 : 7;
+    var maxParts = W < 640 ? 650 : 1300;
+    var pts = [];
+    for (var y = 0; y < H; y += gap) {
+      var offset = (Math.round(y / gap) % 2) * (gap / 2);
+      for (var x = offset; x < W; x += gap) {
+        if (data[(y * W + Math.floor(x)) * 4 + 3] > 120) pts.push({ x: x, y: y });
+      }
+    }
+    if (pts.length > maxParts) {
+      var step = pts.length / maxParts;
+      var thinned = [];
+      for (var i = 0; i < pts.length; i += step) thinned.push(pts[Math.floor(i)]);
+      pts = thinned;
+    }
+    var light = document.documentElement.getAttribute("data-theme") === "light";
+    // 🎨 粒子の色はサイトのアクセント系から自作のパレットで選ぶ
+    var palette = light ? ["#3d5bd6", "#0f766e", "#8a3b78", "#17263e", "#7c5cd6"] : ["#a9c2ff", "#8ef0dd", "#ffd9f6", "#e8eef8", "#a78bfa"];
+    parts = pts.map(function (p, idx) {
+      var ang = Math.random() * Math.PI * 2;
+      var dist = Math.max(W, H) * (0.35 + Math.random() * 0.55);
+      return {
+        tx: p.x,
+        ty: p.y,
+        sx: W / 2 + Math.cos(ang) * dist,
+        sy: H / 2 + Math.sin(ang) * dist,
+        delay: (idx % 7) * 0.05 + Math.random() * 0.25, // 最大で約0.6秒のばらつき
+        r: Math.random() * 1.9 + 1.1,
+        c: palette[idx % palette.length],
+      };
+    });
+    return parts.length > 0;
+  }
+  if (!build()) {
+    finish();
+    return;
+  }
+  function draw(ts) {
+    if (finished) return;
+    if (startAt === null) startAt = ts;
+    var elapsed = (ts - startAt) / 1000;
+    ctx.clearRect(0, 0, W, H);
+    parts.forEach(function (p) {
+      var t = (elapsed - p.delay) / 1.15; // 集まりきるまで約1.15秒＋遅延
+      if (t < 0) t = 0;
+      if (t > 1) t = 1;
+      var e = 1 - Math.pow(1 - t, 3);
+      ctx.globalAlpha = 0.25 + 0.75 * e;
+      ctx.fillStyle = p.c;
+      ctx.beginPath();
+      ctx.arc(p.sx + (p.tx - p.sx) * e, p.sy + (p.ty - p.sy) * e, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    if (elapsed > 1.9) {
+      finish();
+      return;
+    }
+    raf = window.requestAnimationFrame(draw);
+  }
+  raf = window.requestAnimationFrame(draw);
+}
 function initYear() {
   document.querySelectorAll("[data-year]").forEach(function (n) {
     n.textContent = String(new Date().getFullYear());
@@ -335,12 +519,14 @@ function registerServiceWorker() {
     });
 }
 document.addEventListener("DOMContentLoaded", function () {
+  initIntro();
   initTheme();
   initProgress();
   initReveal();
   initBackground();
   initCountUp();
   initHeroParallax();
+  initHeroHolo();
   initBoxTilt();
   initPageTransitions();
   initYear();

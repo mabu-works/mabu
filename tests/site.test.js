@@ -154,6 +154,25 @@ test("news.json と manifest の整合", () => {
   const m = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.webmanifest"), "utf8"));
   assert.equal(m.short_name, "まぶ");
 });
+test("v1.5.0: クローム/ホロ文字・粒子イントロ・浮遊デコが含まれる", () => {
+  const t = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  assert.ok(t.includes('id="intro"'));
+  assert.ok(t.includes('id="introSkip"'));
+  assert.ok(t.includes("hero-deco"));
+  assert.ok(t.includes("deco-disc"));
+  const common = fs.readFileSync(path.join(ROOT, "js/common.js"), "utf8");
+  assert.ok(common.includes("initIntro"));
+  assert.ok(common.includes("initHeroHolo"));
+  assert.ok(common.includes("--hx"));
+  assert.ok(common.includes("mabu-intro-seen"));
+  const css = fs.readFileSync(path.join(ROOT, "css/style.css"), "utf8");
+  assert.ok(css.includes("--chrome"));
+  assert.ok(css.includes("--holo"));
+  assert.ok(css.includes("decoFloat"));
+  assert.ok(css.includes("decoSpin"));
+  const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
+  assert.ok(sw.includes("mabu-static-v4"));
+});
 test("クライアント資産に秘密情報パターンがない", () => {
   for (const f of ["js/common.js", "js/app.js", "js/services.js", "js/news-core.js", "index.html"]) {
     const t = fs.readFileSync(path.join(ROOT, f), "utf8");

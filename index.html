@@ -45,6 +45,22 @@
     <!-- ヒーロー: data-parallax の値が大きい要素ほどマウスに大きく追従し、奥行きを作る -->
     <header class="hero" id="top">
       <div class="hero-inner" data-parallax="-2.5">
+        <!-- ヒーローの浮遊デコ: 自作SVGの抽象モチーフ (ハート / 星 / 蝶 / 円盤) -->
+        <div class="hero-deco" aria-hidden="true">
+          <svg class="deco deco-heart" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+            />
+          </svg>
+          <svg class="deco deco-spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.2 7.8L22 11l-7.8 2.2L12 21l-2.2-7.8L2 11l7.8-2.2z" /></svg>
+          <svg class="deco deco-fly" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M11 12C8.5 6.5 4.5 4.5 2.8 6.2 1.3 7.7 3 11 6.5 12.3 3 13.6 1.6 17 3.2 18.4c1.7 1.5 5.4-.6 7.8-5.4zM13 12c2.5-5.5 6.5-7.5 8.2-5.8 1.5 1.5-.2 4.8-3.7 6.1 3.5 1.3 4.9 4.7 3.3 6.1-1.7 1.5-5.4-.6-7.8-5.4z"
+            />
+          </svg>
+          <span class="deco deco-disc"></span>
+          <svg class="deco deco-plus" viewBox="0 0 24 24" fill="currentColor"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" /></svg>
+        </div>
         <div class="hero-badge" data-parallax="16">Mabu</div>
         <h1 class="hero-name" data-parallax="9"><span class="hero-char">ま</span><span class="hero-char">ぶ</span></h1>
         <p class="hero-tagline" data-parallax="6">個人で Web サービスや Bot、アプリを作っています。</p>
@@ -212,6 +228,11 @@
       </nav>
       <p>© <span data-year>2026</span> まぶ</p>
     </footer>
+    <!-- イントロ: 粒子が集まってタイトルが組み上がる (セッション初回のみ) -->
+    <div class="intro" id="intro" aria-hidden="true">
+      <canvas class="intro-canvas"></canvas>
+      <button type="button" class="intro-skip" id="introSkip">スキップ</button>
+    </div>
     <script src="/js/services.js"></script>
     <script src="/js/news-core.js"></script>
     <script src="/js/common.js"></script>
