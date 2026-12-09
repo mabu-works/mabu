@@ -29,8 +29,9 @@ export type CategoryFilter = CategoryId | "all";
 export const SERVICES: Service[] = [
   // 🏠 くらし・実用
   { category: "kurashi", name: "防災情報Web", description: "地震・天気をひと目で確認できる防災情報サイト。", url: "https://bosai.vercel.app/", urlLabel: "bosai.vercel.app" },
-  { category: "kurashi", name: "電車の運行情報ページ", description: "高崎線と大宮・高崎の関連路線の運行情報をまとめたページ。", url: "https://densha.vercel.app/info/", urlLabel: "densha.vercel.app/info/" },
+  { category: "kurashi", name: "電車・新幹線の運行情報", description: "全国の電車・新幹線の運行情報をまとめて確認できる一般向け情報サイト。", url: "https://densha.vercel.app/", urlLabel: "densha.vercel.app" },
   { category: "kurashi", name: "サーバーステータス", description: "運用中の Bot サーバーの稼働状況を公開するページ。", url: "https://sabasute.vercel.app/", urlLabel: "sabasute.vercel.app" },
+  { category: "kurashi", name: "リモや", description: "共有コードとパスコードでつなぐ、画面共有・リモート操作ツール。PC側エージェントにも対応。", url: "https://rimoya.vercel.app/", urlLabel: "rimoya.vercel.app" },
   { category: "kurashi", name: "環境音ミキサー", description: "雨・電車・カフェなどの音を合成して重ね掛けできる作業用BGM。", url: "https://otoya.vercel.app/", urlLabel: "otoya.vercel.app" },
   { category: "kurashi", name: "タイピング練習", description: "ローマ字入力の速度と正確さを測るタイピングゲーム。", url: "https://taipingu.vercel.app/", urlLabel: "taipingu.vercel.app" },
   { category: "kurashi", name: "集中タイマー", description: "ポモドーロタイマーと集中時間の記録。", url: "https://shuchuya.vercel.app/", urlLabel: "shuchuya.vercel.app" },

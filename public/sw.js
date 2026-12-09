@@ -1,7 +1,7 @@
 // 💾 まぶ個人サイト Service Worker: 同一オリジンGETをキャッシュ
 // Next.js 化に伴いキャッシュ名を刷新した（旧静的版は mabu-v7）。
 // 静的エクスポートの出力（HTML・_next 配下の JS/CSS・アイコン等）を対象にする。
-const CACHE_NAME = "mabu-next-v1";
+const CACHE_NAME = "mabu-next-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",

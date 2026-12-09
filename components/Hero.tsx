@@ -1,9 +1,9 @@
 import { CountUp } from "./CountUp";
 
 const STATS = [
-  { target: 24, suffix: "", label: "Webサービス" },
+  { target: 25, suffix: "", label: "Webサービス" },
   { target: 60, suffix: "+", label: "GitHubリポジトリ" },
-  { target: 4, suffix: "", label: "運用サーバー" },
+  { target: 3, suffix: "", label: "運用サーバー" },
 ];
 
 const HERO_NAV = [

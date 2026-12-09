@@ -8,15 +8,15 @@ import {
 } from "@/lib/services";
 
 describe("service catalog", () => {
-  it("contains 24 services", () => {
-    expect(SERVICES).toHaveLength(24);
+  it("contains 25 services", () => {
+    expect(SERVICES).toHaveLength(25);
   });
 
-  it("has the same per-category counts as the static site (9 / 6 / 2 / 7)", () => {
+  it("has the per-category counts (10 / 6 / 2 / 7)", () => {
     const counts = CATEGORIES.map(
       (category) => SERVICES.filter((service) => service.category === category.id).length,
     );
-    expect(counts).toEqual([9, 6, 2, 7]);
+    expect(counts).toEqual([10, 6, 2, 7]);
   });
 
   it("keeps every service name unique", () => {
@@ -68,10 +68,10 @@ describe("serviceSearchText", () => {
 });
 
 describe("groupVisibleServices", () => {
-  it("returns all four groups and 24 services without filtering", () => {
+  it("returns all four groups and 25 services without filtering", () => {
     const { groups, visibleCount } = groupVisibleServices(SERVICES, "all", "");
     expect(groups.map((group) => group.category.id)).toEqual(["kurashi", "gazou", "uranai", "asobi"]);
-    expect(visibleCount).toBe(24);
+    expect(visibleCount).toBe(25);
   });
 
   it("drops groups with no visible cards, like the static site hid empty headings", () => {

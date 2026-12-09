@@ -424,6 +424,10 @@ main {
   box-shadow: var(--shadow);
 }
 
+.feature-box + .feature-box {
+  margin-top: 1rem;
+}
+
 .feature-box h3 {
   margin: 0 0 0.5rem;
   font-size: 1.3rem;
