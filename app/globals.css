@@ -481,6 +481,96 @@ main {
   color: #3d5bd6;
 }
 
+/* ---------- 📄 詳細・セクションページ ---------- */
+.section-more {
+  text-align: right;
+  font-size: 0.92rem;
+  margin: 0.75rem 0 0;
+}
+.section-more a {
+  text-decoration: none;
+}
+.section-more a:hover {
+  text-decoration: underline;
+}
+
+.page-back {
+  padding-top: 1.25rem;
+  margin-bottom: 0;
+}
+
+.detail-back {
+  margin: 0 0 1rem;
+}
+.detail-back a {
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.detail-back a:hover {
+  text-decoration: underline;
+}
+
+.detail-cat {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.1rem 0.8rem;
+  margin: 0 0 0.75rem;
+}
+
+.detail-title {
+  font-size: 1.9rem;
+  line-height: 1.3;
+  margin: 0 0 0.75rem;
+}
+
+.detail-url {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.detail-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.detail-nav-link {
+  display: block;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.7rem 1.1rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-size: 0.9rem;
+  box-shadow: var(--shadow);
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+.detail-nav-link:hover,
+.detail-nav-link:focus-visible {
+  border-color: var(--accent-2);
+  transform: translateY(-1px);
+}
+.detail-nav-next {
+  text-align: right;
+  margin-left: auto;
+}
+.detail-nav-name {
+  display: block;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 1rem;
+  margin-top: 0.15rem;
+}
+
 /* ---------- 🔗 リンク集 ---------- */
 .link-list {
   list-style: none;

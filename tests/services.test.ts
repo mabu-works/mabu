@@ -2,6 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   CATEGORIES,
   SERVICES,
+  categoryLabel,
+  getServiceBySlug,
+  getServiceNeighbors,
+  getStaticServiceParams,
   groupVisibleServices,
   matchesService,
   serviceSearchText,
@@ -28,6 +32,61 @@ describe("service catalog", () => {
     for (const service of SERVICES) {
       expect(service.url.endsWith("/")).toBe(true);
       expect(service.url).toContain(service.urlLabel.replace(/\/$/, ""));
+    }
+  });
+
+  it("gives every service a unique slug usable as a path segment", () => {
+    const slugs = SERVICES.map((service) => service.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const slug of slugs) {
+      expect(slug).toMatch(/^[a-z0-9-]+$/);
+    }
+  });
+
+  it("keeps each slug equal to the subdomain of the service URL", () => {
+    for (const service of SERVICES) {
+      const subdomain = new URL(service.url).hostname.split(".")[0];
+      expect(service.slug).toBe(subdomain);
+      expect(service.urlLabel.startsWith(`${service.slug}.`)).toBe(true);
+    }
+  });
+});
+
+describe("detail page helpers", () => {
+  it("getServiceBySlug finds services and misses unknown slugs", () => {
+    expect(getServiceBySlug("bosai")?.name).toBe("防災情報Web");
+    expect(getServiceBySlug("rimoya")?.name).toBe("リモや");
+    expect(getServiceBySlug("sabasute")?.name).toBe("サーバーステータス");
+    expect(getServiceBySlug("no-such-service")).toBeUndefined();
+  });
+
+  it("getStaticServiceParams covers every service in catalog order", () => {
+    const params = getStaticServiceParams();
+    expect(params).toHaveLength(SERVICES.length);
+    expect(params.map((param) => param.slug)).toEqual(
+      SERVICES.map((service) => service.slug),
+    );
+  });
+
+  it("getServiceNeighbors walks the full list order without wrapping", () => {
+    const first = getServiceNeighbors(SERVICES[0].slug);
+    expect(first?.prev).toBeUndefined();
+    expect(first?.next?.slug).toBe(SERVICES[1].slug);
+
+    const middle = getServiceNeighbors(SERVICES[10].slug);
+    expect(middle?.prev?.slug).toBe(SERVICES[9].slug);
+    expect(middle?.next?.slug).toBe(SERVICES[11].slug);
+
+    const last = getServiceNeighbors(SERVICES[SERVICES.length - 1].slug);
+    expect(last?.prev?.slug).toBe(SERVICES[SERVICES.length - 2].slug);
+    expect(last?.next).toBeUndefined();
+
+    expect(getServiceNeighbors("no-such-service")).toBeUndefined();
+  });
+
+  it("categoryLabel returns the display label for each category", () => {
+    for (const category of CATEGORIES) {
+      expect(categoryLabel(category.id)).toBe(category.label);
     }
   });
 });

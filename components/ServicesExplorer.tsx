@@ -184,9 +184,7 @@ function ServiceCard({ service, index, popPosition, popRound }: ServiceCardProps
     <a
       ref={ref}
       className="card"
-      href={service.url}
-      target="_blank"
-      rel="noopener"
+      href={`/${service.slug}/`}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
