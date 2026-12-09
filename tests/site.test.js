@@ -1,0 +1,97 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const ROOT = path.join(__dirname, "..");
+const { CATEGORIES, SERVICES, SECTIONS, serviceSearchText, matchesService, groupVisibleServices, getServiceBySlug, categoryLabel, getServiceNeighbors, getSectionBySlug } = require("../services.js");
+const news = require("../news-core.js");
+
+test("サービスは25件、カテゴリ別 10/6/2/7", () => {
+  assert.equal(SERVICES.length, 25);
+  assert.deepEqual(CATEGORIES.map((c) => SERVICES.filter((s) => s.category === c.id).length), [10, 6, 2, 7]);
+});
+test("slugは一意でサブドメインと一致", () => {
+  assert.equal(new Set(SERVICES.map((s) => s.slug)).size, 25);
+  for (const s of SERVICES) {
+    assert.match(s.slug, /^[a-z0-9-]+$/);
+    assert.equal(new URL(s.url).hostname.split(".")[0], s.slug);
+    assert.ok(s.urlLabel.startsWith(s.slug + "."));
+    assert.ok(s.url.endsWith("/"));
+  }
+});
+test("名前は一意", () => { assert.equal(new Set(SERVICES.map((s) => s.name)).size, SERVICES.length); });
+test("getServiceBySlug / neighbors / categoryLabel", () => {
+  assert.equal(getServiceBySlug("bosai").name, "防災情報Web");
+  assert.equal(getServiceBySlug("rimoya").name, "リモや");
+  assert.equal(getServiceBySlug("no-such"), undefined);
+  const first = getServiceNeighbors(SERVICES[0].slug); assert.equal(first.prev, undefined); assert.equal(first.next.slug, SERVICES[1].slug);
+  const last = getServiceNeighbors(SERVICES[24].slug); assert.equal(last.next, undefined); assert.equal(last.prev.slug, SERVICES[23].slug);
+  for (const c of CATEGORIES) assert.equal(categoryLabel(c.id), c.label);
+});
+test("matchesService: カテゴリと検索", () => {
+  const b = SERVICES[0];
+  assert.equal(matchesService(b, "all", ""), true);
+  assert.equal(matchesService(b, "kurashi"), true);
+  assert.equal(matchesService(b, "asobi"), false);
+  assert.equal(matchesService(b, "all", "防災"), true);
+  assert.equal(matchesService(b, "all", "BOSAI"), true);
+  assert.equal(matchesService(b, "all", "ルーレット"), false);
+});
+test("serviceSearchText", () => {
+  const s = SERVICES.find((x) => x.name === "QRコードメーカー");
+  assert.equal(serviceSearchText(s), "qrコードメーカーurlやテキストからqrコードを作って保存できるツール。qruya.vercel.app");
+});
+test("groupVisibleServices", () => {
+  const all = groupVisibleServices(SERVICES, "all", ""); assert.equal(all.visibleCount, 25); assert.deepEqual(all.groups.map((g) => g.category.id), ["kurashi", "gazou", "uranai", "asobi"]);
+  const u = groupVisibleServices(SERVICES, "uranai", ""); assert.deepEqual(u.groups.map((g) => g.category.id), ["uranai"]); assert.equal(u.visibleCount, 2);
+  const none = groupVisibleServices(SERVICES, "all", "存在しないサービス"); assert.deepEqual(none.groups, []); assert.equal(none.visibleCount, 0);
+});
+test("セクションは5件でサービスslugと衝突しない", () => {
+  assert.deepEqual(SECTIONS.map((s) => s.slug), ["about", "news", "community", "dev", "links"]);
+  const svc = new Set(SERVICES.map((s) => s.slug));
+  for (const s of SECTIONS) { assert.equal(svc.has(s.slug), false); assert.equal(s.anchor, s.slug); }
+  assert.equal(getSectionBySlug("about").label, "About"); assert.equal(getSectionBySlug("bosai"), undefined);
+});
+test("parseNewsItems: 新しい順に5件、不正を除外", () => {
+  const data = { items: [{ date: "2026-11-18", text: "古い" }, { date: "2026-11-28", text: "最新" }, { date: "2026-11-20", text: "中間" }, { date: "2026-11-25", text: "二番目" }, { date: "2026-11-22", text: "三番目" }, { date: "2026-11-21", text: "四番目" }] };
+  const items = news.parseNewsItems(data); assert.equal(items.length, news.NEWS_LIMIT); assert.deepEqual(items.map((i) => i.text), ["最新", "二番目", "三番目", "四番目", "中間"]);
+  assert.deepEqual(news.parseNewsItems(null), []); assert.deepEqual(news.parseNewsItems({}), []);
+  assert.deepEqual(news.parseNewsItems({ items: [{ date: "2026-11-20", text: "有効" }, { date: "2026-11-21" }, null] }).map((i) => i.text), ["有効"]);
+});
+test("news日付とリンク、テーマ関数", () => {
+  assert.equal(news.formatNewsDate("2026-11-20"), "2026/11/20");
+  assert.equal(news.newsLinkLabel({ date: "2026-11-20", text: "x", link: "https://a.example/", linkLabel: "ラベル" }), "ラベル");
+  assert.equal(news.newsLinkLabel({ date: "2026-11-20", text: "x" }), null);
+  assert.equal(news.THEME_STORAGE_KEY, "mabu-theme");
+  assert.equal(news.resolveInitialTheme("light"), "light"); assert.equal(news.resolveInitialTheme(null), "dark");
+  assert.equal(news.nextTheme("light"), "dark"); assert.equal(news.isTheme("dark"), true); assert.equal(news.isTheme(""), false);
+});
+test("全ページのHTMLが存在し共通資産を参照する", () => {
+  const pages = ["index.html", ...SECTIONS.map((s) => `${s.slug}/index.html`), ...SERVICES.map((s) => `${s.slug}/index.html`)];
+  assert.equal(pages.length, 31);
+  for (const p of pages) {
+    const htmlText = fs.readFileSync(path.join(ROOT, p), "utf8");
+    assert.ok(htmlText.includes("/style.css"), p); assert.ok(htmlText.includes("/common.js"), p);
+    assert.ok(htmlText.includes("skip-link"), p); assert.ok(!htmlText.includes("_next"), p);
+    assert.ok(!/[\u{1F300}-\u{1FAFF}]/u.test(htmlText), p + " に絵文字");
+  }
+});
+test("トップに検索・絞り込みが含まれる", () => {
+  const t = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  assert.ok(t.includes('id="serviceSearch"')); assert.ok(t.includes('data-filter="kurashi"')); assert.ok(t.includes("/app.js"));
+  const app = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
+  assert.ok(app.includes("groupVisibleServices")); assert.ok(app.includes("serviceSearch"));
+});
+test("news.json と manifest の整合", () => {
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, "news.json"), "utf8"));
+  assert.ok(news.parseNewsItems(data).length > 0);
+  const m = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.webmanifest"), "utf8"));
+  assert.equal(m.short_name, "まぶ");
+});
+test("クライアント資産に秘密情報パターンがない", () => {
+  for (const f of ["common.js", "app.js", "services.js", "news-core.js", "index.html"]) {
+    const t = fs.readFileSync(path.join(ROOT, f), "utf8");
+    assert.ok(!/(api[_-]?key|secret|password|token)\s*[:=]\s*["'][^"']+/i.test(t), f);
+  }
+});

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>まぶ（Mabu）｜個人サイト</title>
+<meta name="description" content="個人で Web サービスや Bot、アプリを作っている「まぶ」の個人サイト。作った Web サービスの一覧とリンク集。">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0a0f1c">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<script>try{var t=localStorage.getItem("mabu-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}</script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="page-home">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<div class="bg-fx" aria-hidden="true"><div class="aurora aurora-a"></div><div class="aurora aurora-b"></div><div class="aurora aurora-c"></div><canvas class="bg-canvas"></canvas></div>
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="#top">まぶ <span class="brand-en">/ Mabu</span></a>
+<nav class="topbar-links" aria-label="メインナビゲーション"><a href="#about">About</a><a href="#news">お知らせ</a><a href="#services">Webサービス</a><a href="#community">コミュニティ</a><a href="#links">リンク集</a><button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></nav>
+</div></header>
+<header class="hero" id="top"><div class="hero-inner">
+<div class="hero-badge">Mabu</div>
+<h1 class="hero-name"><span class="hero-char">ま</span><span class="hero-char">ぶ</span></h1>
+<p class="hero-tagline">個人で Web サービスや Bot、アプリを作っています。</p>
+<p class="hero-place">群馬県在住</p>
+<div class="hero-stats">
+<div class="stat"><span class="stat-num" data-target="25" data-suffix="">0</span><span class="stat-label">Webサービス</span></div>
+<div class="stat"><span class="stat-num" data-target="60" data-suffix="+">0</span><span class="stat-label">GitHubリポジトリ</span></div>
+<div class="stat"><span class="stat-num" data-target="3" data-suffix="">0</span><span class="stat-label">運用サーバー</span></div>
+</div>
+<nav class="hero-nav" aria-label="ページ内リンク"><a href="#about">About</a><a href="#news">お知らせ</a><a href="#services">Webサービス</a><a href="#community">コミュニティ</a><a href="#links">リンク集</a></nav>
+</div></header>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span class="marquee-group">防災情報Web ✦ 環境音ミキサー ✦ タイピング練習 ✦ 集中タイマー ✦ QRコードメーカー ✦ 席替えツール ✦ Quote画像メーカー ✦ Fake Tweetメーカー ✦ 診断メーカー ✦ おみくじ ✦ 話題ガチャ ✦ あみだくじ ✦ ルーレット ✦ ミニゲーム集 ✦ リモや ✦ まぶ鯖 ✦ AEGIS ✦ </span><span class="marquee-group">防災情報Web ✦ 環境音ミキサー ✦ タイピング練習 ✦ 集中タイマー ✦ QRコードメーカー ✦ 席替えツール ✦ Quote画像メーカー ✦ Fake Tweetメーカー ✦ 診断メーカー ✦ おみくじ ✦ 話題ガチャ ✦ あみだくじ ✦ ルーレット ✦ ミニゲーム集 ✦ リモや ✦ まぶ鯖 ✦ AEGIS ✦ </span></div></div>
+<main id="main">
+<section id="about" class="section reveal"><h2 class="section-title">About</h2>
+<p>はじめまして、まぶ（Mabu）です。個人開発で Web サービス・Discord Bot・Android アプリを作って、運営しています。</p>
+<p>「あったら便利」「使って楽しい」を形にするのが好きで、作ったものはこのサイトにまとめています。どれもブラウザだけで動くので、気になったものから気軽に触ってみてください。</p>
+<p>最近は、防災情報を届ける「Aegis」系統、通学を支える Android アプリ「T.R.A.S.Y.I（Trasyi）」、夜凪鯖向けの Bot 群「p1228」などの開発・運用にも取り組んでいます。</p><p class="section-more"><a href="/about/">About のページ →</a></p></section>
+<section id="news" class="section reveal"><h2 class="section-title">お知らせ</h2><ul class="news-list" data-news></ul><p class="news-empty section-lead" hidden>お知らせはまだありません。</p><p class="section-more"><a href="/news/">お知らせのページ →</a></p></section>
+<section id="services" class="section reveal"><h2 class="section-title">Webサービス</h2>
+<p class="section-lead">個人開発した Web サービスの一覧です。すべてブラウザだけで動きます（インストール・登録不要）。カードを開くと各サービスの詳細ページへ進みます。</p>
+<div class="service-tools">
+<input type="search" id="serviceSearch" class="service-search" placeholder="サービス名やキーワードで検索" aria-label="Webサービスを検索">
+<div class="chip-row" role="group" aria-label="カテゴリで絞り込み"><button type="button" class="chip is-active" data-filter="all" aria-pressed="true">すべて</button><button type="button" class="chip" data-filter="kurashi" aria-pressed="false">くらし・実用</button><button type="button" class="chip" data-filter="gazou" aria-pressed="false">画像・投稿づくり</button><button type="button" class="chip" data-filter="uranai" aria-pressed="false">占い・診断</button><button type="button" class="chip" data-filter="asobi" aria-pressed="false">抽選・ゲーム・遊び</button></div>
+<p class="section-lead" id="servicesCount" aria-live="polite"></p>
+</div>
+<div id="servicesResults"></div>
+</section>
+<section id="community" class="section reveal"><h2 class="section-title">コミュニティ</h2>
+<div class="feature-box reveal"><h3>まぶ鯖</h3><p>Discord の公開コミュニティ「まぶ鯖」を運営しています。雑談・ゲーム・音楽・画像や動画の共有など、ゆるく交流できる場所です。ROM専・初見さんも歓迎です。</p>
+<div class="button-row"><a class="button" href="https://mabusaba.vercel.app" target="_blank" rel="noopener">公式サイト</a><a class="button button-sub" href="https://discord.gg/GKkW4wCAVp" target="_blank" rel="noopener">Discord に参加</a><a class="button button-sub" href="https://x.com/mabu_saba" target="_blank" rel="noopener">公式X @mabu_saba</a></div></div>
+<div class="feature-box reveal"><h3>夜凪鯖</h3><p>Discord コミュニティ「夜凪鯖」向けに、読み上げや AI 対話などを担う Bot 群「p1228」を運用しています。星燈・言ノ葉・紡言・影縫・月結の5体が稼働中です。公式サイト「Yanagi」も本番稼働中で、参加申請・お問い合わせを受け付けています。</p>
+<div class="button-row"><a class="button" href="https://yanagisaba.pages.dev" target="_blank" rel="noopener">公式サイト</a></div></div><p class="section-more"><a href="/community/">コミュニティのページ →</a></p></section>
+<section id="dev" class="section reveal"><h2 class="section-title">その他の開発</h2>
+<p>Web サービスのほか、Discord Bot や Android アプリの開発もしています。コードは GitHub で公開しています。</p>
+<p>防災情報の「Aegis」は、中継ハブ A.A.S（Aegis Alert Service）が34種別・67データセットを集約し、Discord Bot や Web へ配信する系統です。公式サイトは v1.21.0 で公開中です。通学支援の Android アプリ「T.R.A.S.Y.I（Trasyi）」は v1.1.1 を GitHub Release で公開し、ハブ v1.1.1 も稼働中です。Bot 群の運用サーバーは ConoHa の3台（yanagi／mabu／minase）で、mabu は2026年12月8日に 4GB へ増強しました。</p>
+<div class="button-row"><a class="button" href="https://aegis-signal.vercel.app" target="_blank" rel="noopener">Aegis 公式サイト</a><a class="button button-sub" href="https://yanagisaba.pages.dev" target="_blank" rel="noopener">夜凪 公式サイト</a></div>
+<div class="button-row"><a class="button" href="https://github.com/i-mabu" target="_blank" rel="noopener">GitHub（個人）</a><a class="button button-sub" href="https://github.com/mabu-works" target="_blank" rel="noopener">GitHub（mabu-works）</a><a class="button button-sub" href="https://github.com/mabu-bots" target="_blank" rel="noopener">GitHub（mabu-bots）</a><a class="button button-sub" href="https://github.com/aegis-app" target="_blank" rel="noopener">GitHub（aegis-app）</a><a class="button button-sub" href="https://github.com/trasyi" target="_blank" rel="noopener">GitHub（trasyi）</a></div><p class="section-more"><a href="/dev/">その他の開発のページ →</a></p></section>
+<section id="links" class="section reveal"><h2 class="section-title">リンク集</h2><ul class="link-list"><li class="reveal" data-index="0"><a href="https://x.com/xx_mabu_xx" target="_blank" rel="noopener"><span class="link-label">X</span><span class="link-value">@xx_mabu_xx</span></a></li><li class="reveal" data-index="1"><a href="https://github.com/i-mabu" target="_blank" rel="noopener"><span class="link-label">GitHub（個人）</span><span class="link-value">github.com/i-mabu</span></a></li><li class="reveal" data-index="2"><a href="https://github.com/mabu-works" target="_blank" rel="noopener"><span class="link-label">GitHub（mabu-works）</span><span class="link-value">github.com/mabu-works</span></a></li><li class="reveal" data-index="3"><a href="https://github.com/mabu-bots" target="_blank" rel="noopener"><span class="link-label">GitHub（mabu-bots）</span><span class="link-value">github.com/mabu-bots</span></a></li><li class="reveal" data-index="4"><a href="https://github.com/aegis-app" target="_blank" rel="noopener"><span class="link-label">GitHub（aegis-app）</span><span class="link-value">github.com/aegis-app</span></a></li><li class="reveal" data-index="5"><a href="https://github.com/trasyi" target="_blank" rel="noopener"><span class="link-label">GitHub（trasyi）</span><span class="link-value">github.com/trasyi</span></a></li><li class="reveal" data-index="6"><a href="https://mabusaba.vercel.app" target="_blank" rel="noopener"><span class="link-label">まぶ鯖 公式サイト</span><span class="link-value">mabusaba.vercel.app</span></a></li><li class="reveal" data-index="7"><a href="https://aegis-signal.vercel.app" target="_blank" rel="noopener"><span class="link-label">Aegis 公式サイト</span><span class="link-value">aegis-signal.vercel.app</span></a></li><li class="reveal" data-index="8"><a href="https://yanagisaba.pages.dev" target="_blank" rel="noopener"><span class="link-label">夜凪 公式サイト</span><span class="link-value">yanagisaba.pages.dev</span></a></li></ul><p class="section-more"><a href="/links/">リンク集のページ →</a></p></section>
+</main>
+<footer class="footer">
+<p class="footer-brand">まぶ / Mabu</p>
+<p class="footer-desc">個人で Web サービスや Bot、アプリを作っている「まぶ」の個人サイト。</p>
+<nav class="footer-nav" aria-label="フッターナビゲーション">
+<a href="/">トップ</a><a href="/about/">About</a><a href="/news/">お知らせ</a><a href="/community/">コミュニティ</a><a href="/dev/">その他の開発</a><a href="/links/">リンク集</a>
+</nav>
+<p>© <span data-year>2026</span> まぶ</p>
+</footer>
+<script src="/services.js"></script>
+<script src="/news-core.js"></script>
+<script src="/common.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
