@@ -9,7 +9,8 @@ function parseNewsItems(data, limit) {
   const lim = limit === undefined ? NEWS_LIMIT : limit;
   if (typeof data !== "object" || data === null) return [];
   if (!Array.isArray(data.items)) return [];
-  return data.items.filter(isNewsItem)
+  return data.items
+    .filter(isNewsItem)
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
     .slice(0, lim)
     .map((item) => {
@@ -19,11 +20,22 @@ function parseNewsItems(data, limit) {
       return r;
     });
 }
-function formatNewsDate(date) { return date.replace(/-/g, "/"); }
-function newsLinkLabel(item) { if (!item.link) return null; return item.linkLabel != null ? item.linkLabel : item.link; }
-function resolveInitialTheme(saved) { return saved === "light" ? "light" : "dark"; }
-function isTheme(v) { return v === "light" || v === "dark"; }
-function nextTheme(current) { return current === "light" ? "dark" : "light"; }
+function formatNewsDate(date) {
+  return date.replace(/-/g, "/");
+}
+function newsLinkLabel(item) {
+  if (!item.link) return null;
+  return item.linkLabel != null ? item.linkLabel : item.link;
+}
+function resolveInitialTheme(saved) {
+  return saved === "light" ? "light" : "dark";
+}
+function isTheme(v) {
+  return v === "light" || v === "dark";
+}
+function nextTheme(current) {
+  return current === "light" ? "dark" : "light";
+}
 const api = { NEWS_LIMIT, THEME_STORAGE_KEY, parseNewsItems, formatNewsDate, newsLinkLabel, resolveInitialTheme, isTheme, nextTheme };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 if (typeof window !== "undefined") window.MabuNews = api;

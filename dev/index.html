@@ -1,41 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>その他の開発｜まぶ（Mabu）個人サイト</title>
-<meta name="description" content="Web サービス以外の開発（Discord Bot・Android アプリなど）の紹介。">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#0a0f1c">
-<link rel="icon" href="/icons/icon-192.png">
-<link rel="apple-touch-icon" href="/icons/icon-192.png">
-<script>try{var t=localStorage.getItem("mabu-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}</script>
-<link rel="stylesheet" href="/style.css">
-</head>
-<body class="page-dev">
-<a class="skip-link" href="#main">本文へスキップ</a>
-<div class="bg-fx" aria-hidden="true"><div class="aurora aurora-a"></div><div class="aurora aurora-b"></div><div class="aurora aurora-c"></div><canvas class="bg-canvas"></canvas></div>
-<div class="scroll-progress" aria-hidden="true"><span></span></div>
-<header class="topbar"><div class="topbar-in">
-<a class="brand" href="/#top">まぶ <span class="brand-en">/ Mabu</span></a>
-<nav class="topbar-links" aria-label="メインナビゲーション"><a href="/#about">About</a><a href="/#news">お知らせ</a><a href="/#services">Webサービス</a><a href="/#community">コミュニティ</a><a href="/#links">リンク集</a><button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></nav>
-</div></header>
-<main id="main"><p class="detail-back page-back"><a href="/">← トップページへ戻る</a></p><section id="dev" class="section reveal"><h2 class="section-title">その他の開発</h2>
-<p>Web サービスのほか、Discord Bot や Android アプリの開発もしています。コードは GitHub で公開しています。</p>
-<p>防災情報の「Aegis」は、中継ハブ A.A.S（Aegis Alert Service）が34種別・67データセットを集約し、Discord Bot や Web へ配信する系統です。公式サイトは v1.21.0 で公開中です。通学支援の Android アプリ「T.R.A.S.Y.I（Trasyi）」は v1.1.1 を GitHub Release で公開し、ハブ v1.1.1 も稼働中です。Bot 群の運用サーバーは ConoHa の3台（yanagi／mabu／minase）で、mabu は2026年12月8日に 4GB へ増強しました。</p>
-<div class="button-row"><a class="button" href="https://aegis-signal.vercel.app" target="_blank" rel="noopener">Aegis 公式サイト</a><a class="button button-sub" href="https://yanagisaba.pages.dev" target="_blank" rel="noopener">夜凪 公式サイト</a></div>
-<div class="button-row"><a class="button" href="https://github.com/i-mabu" target="_blank" rel="noopener">GitHub（個人）</a><a class="button button-sub" href="https://github.com/mabu-works" target="_blank" rel="noopener">GitHub（mabu-works）</a><a class="button button-sub" href="https://github.com/mabu-bots" target="_blank" rel="noopener">GitHub（mabu-bots）</a><a class="button button-sub" href="https://github.com/aegis-app" target="_blank" rel="noopener">GitHub（aegis-app）</a><a class="button button-sub" href="https://github.com/trasyi" target="_blank" rel="noopener">GitHub（trasyi）</a></div></section></main>
-<footer class="footer">
-<p class="footer-brand">まぶ / Mabu</p>
-<p class="footer-desc">個人で Web サービスや Bot、アプリを作っている「まぶ」の個人サイト。</p>
-<nav class="footer-nav" aria-label="フッターナビゲーション">
-<a href="/">トップ</a><a href="/about/">About</a><a href="/news/">お知らせ</a><a href="/community/">コミュニティ</a><a href="/dev/">その他の開発</a><a href="/links/">リンク集</a>
-</nav>
-<p>© <span data-year>2026</span> まぶ</p>
-</footer>
-<script src="/services.js"></script>
-<script src="/news-core.js"></script>
-<script src="/common.js"></script>
-
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>その他の開発｜まぶ（Mabu）個人サイト</title>
+    <meta name="description" content="Web サービス以外の開発（Discord Bot・Android アプリなど）の紹介。" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0a0f1c" />
+    <link rel="icon" href="/assets/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
+    <script>
+      try {
+        var t = localStorage.getItem("mabu-theme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="page-dev">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <div class="bg-fx" aria-hidden="true">
+      <div class="aurora aurora-a"></div>
+      <div class="aurora aurora-b"></div>
+      <div class="aurora aurora-c"></div>
+      <canvas class="bg-canvas"></canvas>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <header class="topbar">
+      <div class="topbar-in">
+        <a class="brand" href="/#top">まぶ <span class="brand-en">/ Mabu</span></a>
+        <nav class="topbar-links" aria-label="メインナビゲーション">
+          <a href="/#about">About</a><a href="/#news">お知らせ</a><a href="/#services">Webサービス</a><a href="/#community">コミュニティ</a
+          ><a href="/#links">リンク集</a
+          ><button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <p class="detail-back page-back"><a href="/">← トップページへ戻る</a></p>
+      <section id="dev" class="section reveal">
+        <h2 class="section-title">その他の開発</h2>
+        <p>Web サービスのほか、Discord Bot や Android アプリの開発もしています。コードは GitHub で公開しています。</p>
+        <p>
+          防災情報の「Aegis」は、中継ハブ A.A.S（Aegis Alert Service）が34種別・67データセットを集約し、Discord Bot や Web へ配信する系統です。公式サイトは
+          v1.21.0 で公開中です。通学支援の Android アプリ「T.R.A.S.Y.I（Trasyi）」は v1.1.1 を GitHub Release で公開し、ハブ v1.1.1 も稼働中です。Bot
+          群の運用サーバーは ConoHa の3台（yanagi／mabu／minase）で、mabu は2026年12月8日に 4GB へ増強しました。
+        </p>
+        <div class="button-row">
+          <a class="button" href="https://aegis-signal.vercel.app" target="_blank" rel="noopener">Aegis 公式サイト</a
+          ><a class="button button-sub" href="https://yanagisaba.pages.dev" target="_blank" rel="noopener">夜凪 公式サイト</a>
+        </div>
+        <div class="button-row">
+          <a class="button" href="https://github.com/i-mabu" target="_blank" rel="noopener">GitHub（個人）</a
+          ><a class="button button-sub" href="https://github.com/mabu-works" target="_blank" rel="noopener">GitHub（mabu-works）</a
+          ><a class="button button-sub" href="https://github.com/mabu-bots" target="_blank" rel="noopener">GitHub（mabu-bots）</a
+          ><a class="button button-sub" href="https://github.com/aegis-app" target="_blank" rel="noopener">GitHub（aegis-app）</a
+          ><a class="button button-sub" href="https://github.com/trasyi" target="_blank" rel="noopener">GitHub（trasyi）</a>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <p class="footer-brand">まぶ / Mabu</p>
+      <p class="footer-desc">個人で Web サービスや Bot、アプリを作っている「まぶ」の個人サイト。</p>
+      <nav class="footer-nav" aria-label="フッターナビゲーション">
+        <a href="/">トップ</a><a href="/about/">About</a><a href="/news/">お知らせ</a><a href="/community/">コミュニティ</a><a href="/dev/">その他の開発</a
+        ><a href="/links/">リンク集</a>
+      </nav>
+      <p>© <span data-year>2026</span> まぶ</p>
+    </footer>
+    <script src="/js/services.js"></script>
+    <script src="/js/news-core.js"></script>
+    <script src="/js/common.js"></script>
+  </body>
 </html>

@@ -2,15 +2,22 @@
 
 更新履歴はこのファイルに記録します。
 
+## v1.3.1（2026-12-09）
+
+### 変更
+
+- ディレクトリ構造の見直し: `style.css` → `css/style.css`、JS 4ファイル（common / app / services / news-core）→ `js/`、アイコン → `assets/icons/` へ移動。公開ページのURLは変更なし。資産パスの変更には全HTML参照・`manifest.webmanifest`・Service Worker（キャッシュ名を `mabu-static-v2` に刷新）・テストを追随させた。`sw.js` と `news.json` と `manifest.webmanifest` は配信上の都合（スコープ・既存URL）でルートに維持。
+- コード整形: 整形設定が無かったため `.prettierrc.json`（Prettier、インデント2・ダブルクォート・セミコロンあり・printWidth 160・LF）と `.editorconfig`（UTF-8・LF・インデント2・最終改行）を新設し、全 HTML / CSS / JS / JSON を一括整形した。整形前後でサービスデータが完全一致することと、テスト全パス（14件）を確認済み。
+
 ## v1.3.0（2026-12-09）
 
 ### 変更
 
 - 実装を Next.js / React / TypeScript から素の HTML / CSS / JavaScript へ完全変換し、ビルド不要の静的ファイル構成にした（sabasute v3.1.0 方式）。全URL・ページ構成・内容・データは v1.2.0 から変更なし。
   - セマンティックHTML（header/nav/main/section/article/footer、見出し階層、skip link）で全31ページ（トップ＋サービス詳細25＋セクション5）を構成。
-  - CSS（`style.css`）はデザイントークン→ベース→レイアウト→コンポーネントの層構成で基礎から書き直し。ダーク／ライト両テーマでテキストコントラスト 4.5:1 以上を確認（ライトテーマのアクセント色はコントラスト確保のため濃い青へ調整）。
-  - JS は共通土台を `common.js` に集約。テーマ切り替えアイコンは絵文字から SVG へ変更。localStorage キー `mabu-theme` は互換維持。
-  - データと純粋ロジックは `services.js`（旧 `lib/services.ts`・`lib/sections.ts`）と `news-core.js`（旧 `lib/news.ts`・`lib/theme.ts`）へ移植し、創作はしていない。
+  - CSS（`css/style.css`）はデザイントークン→ベース→レイアウト→コンポーネントの層構成で基礎から書き直し。ダーク／ライト両テーマでテキストコントラスト 4.5:1 以上を確認（ライトテーマのアクセント色はコントラスト確保のため濃い青へ調整）。
+  - JS は共通土台を `js/common.js` に集約。テーマ切り替えアイコンは絵文字から SVG へ変更。localStorage キー `mabu-theme` は互換維持。
+  - データと純粋ロジックは `js/services.js`（旧 `lib/services.ts`・`lib/sections.ts`）と `js/news-core.js`（旧 `lib/news.ts`・`lib/theme.ts`）へ移植し、創作はしていない。
   - フッターはブランド＋説明＋ナビ構成に変更。見出し絵文字はなし。ページ固有CSSは body の `page-*` クラスでスコープ。
   - テストは Node 標準テストランナーへ書き換え（14件、全パス）。
   - Service Worker のキャッシュ名を `mabu-static-v1` に刷新。Vercel の Framework Preset 依存（`framework: nextjs`）を外し、静的配信の設定にした。
