@@ -1,8 +1,6 @@
 "use strict";
-// ------------------------------------------------------------
 // 🏠 トップページ固有: Webサービスの検索・カテゴリ絞り込みと、お知らせの描画。
 // データと純粋ロジックは services.js / news-core.js。
-// ------------------------------------------------------------
 (function () {
   function renderServices(filter, query) {
     var container = document.getElementById("servicesResults");

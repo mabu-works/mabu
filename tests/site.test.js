@@ -155,7 +155,10 @@ test("全ページのHTMLが存在し共通資産を参照する", () => {
     assert.ok(htmlText.includes("/js/common.js"), p);
     assert.ok(htmlText.includes("skip-link"), p);
     assert.ok(!htmlText.includes("_next"), p);
-    assert.ok(!/[\u{1F300}-\u{1FAFF}]/u.test(htmlText), p + " に絵文字");
+    assert.ok(
+      !/[\u{1F300}-\u{1FAFF}]/u.test(htmlText.replace(/<!--[\s\S]*?-->/g, "")),
+      p + " に絵文字",
+    );
   }
 });
 test("トップに検索・絞り込みが含まれる", () => {

@@ -1,11 +1,9 @@
 "use strict";
-// ============================================================
 // 🏠 まぶ個人サイト — 全ページ共通の土台
 // DOMヘルパー、テーマ切り替え（SVGアイコン）、背景演出、スクロール進捗、
 // 出現演出、カウントアップ、ヒーローのパララックス、名前のホログラム、
 // 粒子イントロ、カードのチルト、ページ遷移演出、Service Worker登録、
 // 年表示を集約する。
-// ============================================================
 function el(tag, className, text) {
   var n = document.createElement(tag);
   if (className) n.className = className;
@@ -19,9 +17,7 @@ function prefersReducedMotion() {
     return false;
   }
 }
-// ------------------------------------------------------------
 // 🌓 テーマ: localStorage キー "mabu-theme" は既存互換。保存値が light のときだけライト、既定はダーク。
-// ------------------------------------------------------------
 function initTheme() {
   var root = document.documentElement;
   var MOON =
@@ -52,16 +48,12 @@ function initTheme() {
   if (btn)
     btn.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-      // ------------------------------------------------------------
       // 🎨 切り替えの間だけ theme-anim を付け、色の変化をなめらかにする
-      // ------------------------------------------------------------
       if (!prefersReducedMotion()) {
         root.classList.add("theme-anim");
         window.setTimeout(function () {
           root.classList.remove("theme-anim");
-          // -----------------------------
-          // 色遷移 0.45s が終わる頃に外す
-          // -----------------------------
+          // 📌 色遷移 0.45s が終わる頃に外す
         }, 500);
       }
       apply(next);
@@ -199,16 +191,12 @@ function initCountUp() {
     obs.observe(node);
   });
 }
-// ------------------------------------------------------------
 // 🖱️ ヒーローのマウスパララックス
 // 🖱️ data-parallax の値ぶんだけ要素をずらし、ヒーロー内に奥行きを作る
-// ------------------------------------------------------------
 function initHeroParallax() {
   var hero = document.querySelector(".hero");
   if (!hero || prefersReducedMotion()) return;
-  // ------------------------------------------------------------
   // 📱 タッチ環境と小画面では無効（ポインタが細く、画面が広いときだけ）
-  // ------------------------------------------------------------
   if (
     !window.matchMedia("(pointer: fine)").matches ||
     !window.matchMedia("(min-width: 641px)").matches
@@ -221,9 +209,7 @@ function initHeroParallax() {
     cx = 0,
     cy = 0,
     raf = null;
-  // ------------------------------------------------------------
   // 🎬 入場アニメーションは最終フレームの transform を保持し続けるため、終わった要素から順に有効化する
-  // ------------------------------------------------------------
   layers.forEach(function (layer) {
     layer.addEventListener(
       "animationend",
@@ -233,20 +219,14 @@ function initHeroParallax() {
       { once: true },
     );
   });
-  // ------------------------------------------------------------
-  // ⏱️ アニメーションの無い要素向けの保険として、一定時間後にも有効化する
-  // ------------------------------------------------------------
+  // 🕐 ⏱️ アニメーションの無い要素向けの保険として、一定時間後にも有効化する
   window.setTimeout(function () {
     layers.forEach(function (layer) {
       layer.classList.add("fx-settled");
     });
-    // -------------------------------------------------
-    // 最も遅い入場アニメーション（1.77s）が終わるより後
-    // -------------------------------------------------
+    // 📌 最も遅い入場アニメーション（1.77s）が終わるより後
   }, 2200);
-  // -----------------------------------------------------
   // 🌀 目標値へ少しずつ寄せる補間で、動きをなめらかにする
-  // -----------------------------------------------------
   function loop() {
     cx += (tx - cx) * 0.08;
     cy += (ty - cy) * 0.08;
@@ -275,24 +255,18 @@ function initHeroParallax() {
     },
     { passive: true },
   );
-  // ---------------------------------
-  // ↩️ ヒーローから離れたら中央へ戻す
-  // ---------------------------------
+  // 📌 ↩️ ヒーローから離れたら中央へ戻す
   hero.addEventListener("pointerleave", function () {
     tx = 0;
     ty = 0;
     kick();
   });
 }
-// ------------------------------------------------------------
 // 💡 特集ボックスのスポットライトとチルト
 // 💡 マウス位置へ光を追従させ、ごく少しだけ傾ける（サービスカードと同じ作法）
-// ------------------------------------------------------------
 function initBoxTilt() {
   if (prefersReducedMotion()) return;
-  // -----------------------------
   // 📱 タッチ環境と小画面では無効
-  // -----------------------------
   if (
     !window.matchMedia("(pointer: fine)").matches ||
     !window.matchMedia("(min-width: 641px)").matches
@@ -332,14 +306,10 @@ function initBoxTilt() {
     });
   });
 }
-// ------------------------------------------------------------
 // 🚪 ページ遷移の演出
 // 🚪 内部リンクの遷移時だけ短くフェードアウトする（入場側は CSS の pageIn が担う）
-// ------------------------------------------------------------
 function initPageTransitions() {
-  // ------------------------------------------------------------
   // 🔁 戻る・進むでキャッシュから復元されたら、退場状態を必ず解除する
-  // ------------------------------------------------------------
   window.addEventListener("pageshow", function () {
     document.body.classList.remove("page-leaving");
   });
@@ -349,9 +319,7 @@ function initPageTransitions() {
       return;
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
     if (!a) return;
-    // -----------------------------------------------------
     // 🔗 別タブ・ダウンロード・外部サイトは通常動作に任せる
-    // -----------------------------------------------------
     if ((a.target && a.target !== "_self") || a.hasAttribute("download")) return;
     var url;
     try {
@@ -360,24 +328,18 @@ function initPageTransitions() {
       return;
     }
     if (url.origin !== window.location.origin) return;
-    // ------------------------------------------------------------
-    // #️⃣ ページ内アンカーと同一ページへのリンクも通常動作に任せる
-    // ------------------------------------------------------------
+    // 📌 #️⃣ ページ内アンカーと同一ページへのリンクも通常動作に任せる
     if (url.pathname === window.location.pathname && url.search === window.location.search) return;
     e.preventDefault();
     document.body.classList.add("page-leaving");
     window.setTimeout(function () {
       window.location.href = url.href;
-      // -----------------------------
-      // 退場フェード 0.18s に合わせる
-      // -----------------------------
+      // 📌 退場フェード 0.18s に合わせる
     }, 180);
   });
 }
-// ------------------------------------------------------------
 // 🌈 ヒーロー名のホログラム駆動
 // 🌈 マウス位置へ --hx を寄せ、ホロ層のグラデーションを流す（待機中はゆっくり漂う）
-// ------------------------------------------------------------
 function initHeroHolo() {
   var name = document.querySelector(".hero-name");
   if (!name || prefersReducedMotion()) return;
@@ -388,9 +350,7 @@ function initHeroHolo() {
     lastPointer = 0,
     visible = true,
     raf = null;
-  // ------------------------------------------------------
   // 🖱️ ヒーロー上のマウス位置を目標値にする（rAFで間引く）
-  // ------------------------------------------------------
   hero.addEventListener(
     "pointermove",
     function (e) {
@@ -401,17 +361,13 @@ function initHeroHolo() {
     },
     { passive: true },
   );
-  // -----------------------------------------------------
   // 🔁 ヒーローが見えている間だけ、目標へ補間で寄せ続ける
-  // -----------------------------------------------------
   function loop(ts) {
     if (!visible) {
       raf = null;
       return;
     }
-    // ------------------------------------------------------------
-    // ⏳ マウスが3秒止まったら、待機中の漂い（正弦波）に切り替える
-    // ------------------------------------------------------------
+    // 📌 ⏳ マウスが3秒止まったら、待機中の漂い（正弦波）に切り替える
     if (ts - lastPointer > 3000) target = 50 + 38 * Math.sin(ts / 2400);
     current += (target - current) * 0.07;
     name.style.setProperty("--hx", current.toFixed(2) + "%");
@@ -430,10 +386,8 @@ function initHeroHolo() {
   }
   kick();
 }
-// ------------------------------------------------------------
 // 🎬 イントロ（粒子が集まってタイトルが組み上がる）
 // 🎬 セッション初回だけ、粒子が散らばった位置から集まって「まぶ」の字形を作る
-// ------------------------------------------------------------
 function initIntro() {
   var intro = document.getElementById("intro");
   if (!intro) return;
@@ -444,9 +398,7 @@ function initIntro() {
   try {
     seen = !!window.sessionStorage.getItem("mabu-intro-seen");
   } catch (e) {}
-  // --------------------------------------------------
   // ♿ 動きを減らす設定と、2回目以降は即座に通常表示へ
-  // --------------------------------------------------
   if (prefersReducedMotion() || seen) {
     removeIntro();
     return;
@@ -467,9 +419,7 @@ function initIntro() {
     raf = null,
     finished = false,
     startAt = null;
-  // ------------------------------------------------------------
   // ✅ 終了処理: 記録を残し、フェードさせてからキャンバスごと確実に除去する
-  // ------------------------------------------------------------
   function finish() {
     if (finished) return;
     finished = true;
@@ -478,21 +428,15 @@ function initIntro() {
     } catch (e) {}
     if (raf) window.cancelAnimationFrame(raf);
     intro.classList.add("done");
-    // -------------------------
-    // フェード 0.45s の後に消す
-    // -------------------------
+    // 📌 フェード 0.45s の後に消す
     window.setTimeout(removeIntro, 500);
   }
   var skip = document.getElementById("introSkip");
   if (skip) skip.addEventListener("click", finish);
   canvas.addEventListener("click", finish);
-  // ----------------------------------------
-  // ⏱️ 何があっても3.6秒で通常表示へ戻す保険
-  // ----------------------------------------
+  // 🎨 ⏱️ 何があっても3.6秒で通常表示へ戻す保険
   window.setTimeout(finish, 3600);
-  // ------------------------------------------------------------
   // 🔤 オフスクリーンに「まぶ」を描き、字形の内側の点だけを粒子の到達点にする
-  // ------------------------------------------------------------
   function build() {
     W = canvas.width = window.innerWidth;
     H = canvas.height = window.innerHeight;
@@ -516,9 +460,7 @@ function initIntro() {
     } catch (e) {
       return false;
     }
-    // ---------------------------------------------------
     // 📱 画面が小さいほど間隔を広げ、粒子数の上限も抑える
-    // ---------------------------------------------------
     var gap = W < 640 ? 9 : 7;
     var maxParts = W < 640 ? 650 : 1300;
     var pts = [];
@@ -535,9 +477,7 @@ function initIntro() {
       pts = thinned;
     }
     var light = document.documentElement.getAttribute("data-theme") === "light";
-    // ---------------------------------------------------------
     // 🎨 粒子の色はサイトのアクセント系から自作のパレットで選ぶ
-    // ---------------------------------------------------------
     var palette = light
       ? ["#3d5bd6", "#0f766e", "#8a3b78", "#17263e", "#7c5cd6"]
       : ["#a9c2ff", "#8ef0dd", "#ffd9f6", "#e8eef8", "#a78bfa"];
@@ -566,9 +506,7 @@ function initIntro() {
     var elapsed = (ts - startAt) / 1000;
     ctx.clearRect(0, 0, W, H);
     parts.forEach(function (p) {
-      // ----------------------------
-      // 集まりきるまで約1.15秒＋遅延
-      // ----------------------------
+      // 📌 集まりきるまで約1.15秒＋遅延
       var t = (elapsed - p.delay) / 1.15;
       if (t < 0) t = 0;
       if (t > 1) t = 1;
