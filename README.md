@@ -1,54 +1,93 @@
-# まぶ（Mabu）個人サイト
+# Mabu personal website
 
-クリエイター「まぶ」の個人ポートフォリオサイトです。
+[English](README.md) | [日本語](README.ja.md)
 
-| 項目       | 内容                                                        |
-| ---------- | ----------------------------------------------------------- |
-| バージョン | v1.5.0                                                      |
-| 状態       | 公開中                                                      |
-| 公開先     | https://mabu.vercel.app                                     |
-| 実装       | 素の HTML / CSS / JavaScript（ビルド不要の静的サイト）、PWA |
-| 更新履歴   | [CHANGELOG.md](CHANGELOG.md)                                |
+The personal portfolio site of the creator "Mabu".
 
-## 概要
+| Item       | Details                                                         |
+| ---------- | --------------------------------------------------------------- |
+| Version    | v1.5.0                                                          |
+| Status     | Live                                                            |
+| URL        | https://mabu.vercel.app                                         |
+| Built with | Plain HTML / CSS / JavaScript (static site, no build step), PWA |
+| Changelog  | [CHANGELOG.md](CHANGELOG.md) (in Japanese)                      |
 
-作った Web サービスの一覧、運営している Discord コミュニティ「まぶ鯖」の紹介、リンク集をまとめています。トップページに全セクションを載せたうえで、Webサービス25件の詳細ページ（`/<slug>/`）と主要セクションの独立ページ（`/about/`・`/news/`・`/community/`・`/dev/`・`/links/`）も用意しています。サイト全体のアニメーション演出（背景のオーロラと粒子、ヒーローの登場演出とカウントアップ、ヒーローのマウスパララックス、マーキー、スクロール連動の出現、カードのチルトとスポットライト、ページ遷移とテーマ切り替えの色遷移など）を備えています。設計の詳細は [DESIGN.md](DESIGN.md) を参照してください。
+## Overview
 
-## 技術メモ
+The site brings together a catalog of the web services Mabu has built, an introduction to the
+Discord community "Mabu Saba", and a link collection. The top page carries every section, and
+there are also detail pages for the 25 web services (`/<slug>/`) and standalone pages for the
+main sections (`/about/`, `/news/`, `/community/`, `/dev/`, `/links/`). Animation effects run
+throughout the site: an aurora-and-particle background, hero entrance effects and count-ups,
+hero mouse parallax, a marquee, scroll-triggered reveals, card tilt and spotlight, and color
+transitions on page changes and theme switching. See [DESIGN.md](DESIGN.md) (in Japanese) for
+design details.
 
-- ビルド不要の静的ファイル構成です。外部リソース（Web フォント・ライブラリ）は使わず、システムの日本語フォントスタックのみで表示します。
-- Web サービスのカード（25件・4カテゴリ）は `js/services.js` のデータが正本です。トップページのカードは各サービスの詳細ページ（`/<slug>/`、slug は各サービスのサブドメインと一致）へリンクし、詳細ページから各サービス（`https://<名前>.vercel.app/`）へ新しいタブでリンクします。検索ボックスとカテゴリチップで絞り込めます。
-- お知らせは `news.json`（そのまま配信される正本）をブラウザ側で読み込み、新しい順に直近5件まで表示します。整形ロジックは `js/news-core.js` です。
-- 共通の土台（テーマ切り替え・背景演出・出現演出・カウントアップ・パララックス・チルト・ページ遷移演出・Service Worker 登録など）は `js/common.js` に集約し、トップページ固有の検索・絞り込みとお知らせ描画は `js/app.js` が担います。テーマ切り替えのアイコンは絵文字ではなく SVG です。
-- リンク集: X [@xx_mabu_xx](https://x.com/xx_mabu_xx)、GitHub 個人 [i-mabu](https://github.com/i-mabu)、GitHub org [mabu-works](https://github.com/mabu-works)、GitHub org [mabu-bots](https://github.com/mabu-bots)、GitHub org [atlas-earth-signal](https://github.com/atlas-earth-signal)、GitHub org [trasyi](https://github.com/trasyi)。
-- コミュニティ「まぶ鯖」: 公式サイト https://mabusaba.vercel.app / 参加リンク https://discord.gg/GKkW4wCAVp / 公式 X [@mabu_saba](https://x.com/mabu_saba)。
-- コミュニティ「夜凪鯖」: 公式サイト https://yanagisaba.pages.dev（本番稼働中）。Bot 群 nightcalm は星燈・言ノ葉・紡言・影縫・月結の5体が稼働中。
-- その他の開発: ATLAS（34種別の災害・インフラ情報を集約）、Android アプリ T.R.A.S.Y.I（Trasyi）v1.1.1（GitHub Release 公開、ハブ v1.1.1 稼働中）。運用サーバーは ConoHa 1台（mabu、2GB）。
-- テーマはダーク／ライトの手動切り替え（localStorage の `mabu-theme` に保存、旧構成と互換）。`prefers-reduced-motion` 環境では演出を止め、内容を最初から表示します。
+## Technical notes
 
-## ファイル構成
+- A static file layout with no build step. No external resources (web fonts or libraries) are
+  used; text renders with the system Japanese font stack only.
+- The web-service cards (25 services in 4 categories) are sourced from the data in
+  `js/services.js`. Cards on the top page link to each service's detail page (`/<slug>/`, where
+  the slug matches the service's subdomain), and detail pages link out to each service
+  (`https://<name>.vercel.app/`) in a new tab. A search box and category chips filter the list.
+- News items are loaded in the browser from `news.json` (the source of truth, served as-is) and
+  shown newest-first, up to 5 items. Formatting logic lives in `js/news-core.js`.
+- Shared foundations (theme switching, background effects, reveal effects, count-ups, parallax,
+  tilt, page-transition effects, Service Worker registration, and so on) are consolidated in
+  `js/common.js`; top-page search/filtering and news rendering are handled by `js/app.js`. The
+  theme toggle icon is SVG, not an emoji.
+- Links: X [@xx_mabu_xx](https://x.com/xx_mabu_xx), GitHub personal
+  [i-mabu](https://github.com/i-mabu), GitHub org [mabu-works](https://github.com/mabu-works),
+  GitHub org [mabu-bots](https://github.com/mabu-bots), GitHub org
+  [atlas-earth-signal](https://github.com/atlas-earth-signal), GitHub org
+  [trasyi](https://github.com/trasyi).
+- Community "Mabu Saba": official site https://mabusaba.vercel.app / join link
+  https://discord.gg/GKkW4wCAVp / official X [@mabu_saba](https://x.com/mabu_saba).
+- Community "Yanagi Saba": official site https://yanagisaba.pages.dev (live in production).
+  The nightcalm bot group runs five bots: 星燈, 言ノ葉, 紡言, 影縫, and 月結.
+- Other development: ATLAS (aggregating 34 kinds of disaster and infrastructure information)
+  and the Android app T.R.A.S.Y.I (Trasyi) v1.1.1 (published as a GitHub Release, hub v1.1.1
+  running). The operations server is a single ConoHa instance (mabu, 2 GB).
+- The theme is a manual dark/light toggle (stored in localStorage under `mabu-theme`,
+  compatible with the previous layout). Under `prefers-reduced-motion`, effects are stopped and
+  content is shown from the start.
 
-- `index.html` — トップページ
-- `css/` — スタイルシート（`css/style.css`、デザイントークン→ベース→レイアウト→コンポーネントの層構成）
-- `js/` — JavaScript（`js/common.js`・`js/app.js`・`js/services.js`・`js/news-core.js`）
-- `<slug>/index.html` — Webサービス25件の詳細ページと、セクション独立ページ（`about/`・`news/`・`community/`・`dev/`・`links/`）
-- `js/common.js` — 全ページ共通の土台
-- `js/services.js` — サービスカタログとセクション定義、検索・絞り込みの純粋ロジック（テスト対象）
-- `js/news-core.js` — お知らせ整形とテーマ解決の純粋ロジック（テスト対象）
-- `js/app.js` — トップページの検索・絞り込みとお知らせ描画
-- `news.json` — お知らせデータ（正本）
-- `sw.js` — Service Worker（同一オリジン GET をキャッシュ、キャッシュ名 `mabu-static-v4`）
-- `manifest.webmanifest` — PWA マニフェスト（name「まぶ（Mabu）個人サイト」、short_name「まぶ」、standalone）
-- `assets/icons/` — アイコン（192 / 512）
-- `tests/` — 純粋ロジックとページ構成のテスト（Node 標準テストランナー）
-- `scripts/check.mjs` — 静的確認（構文・内部リンク・秘密情報パターン・テスト存在）
+## Layout
 
-## 開発とデプロイ
+- `index.html` — top page
+- `css/` — stylesheets (`css/style.css`, layered as design tokens → base → layout → components)
+- `js/` — JavaScript (`js/common.js`, `js/app.js`, `js/services.js`, `js/news-core.js`)
+- `<slug>/index.html` — detail pages for the 25 web services and standalone section pages (`about/`, `news/`, `community/`, `dev/`, `links/`)
+- `js/common.js` — foundations shared by all pages
+- `js/services.js` — service catalog and section definitions, plus pure search/filter logic (tested)
+- `js/news-core.js` — pure logic for news formatting and theme resolution (tested)
+- `js/app.js` — top-page search/filtering and news rendering
+- `news.json` — news data (source of truth)
+- `sw.js` — Service Worker (caches same-origin GET requests; cache name `mabu-static-v4`)
+- `manifest.webmanifest` — PWA manifest (name "まぶ（Mabu）個人サイト", short_name "まぶ", standalone)
+- `assets/icons/` — icons (192 / 512)
+- `tests/` — tests for pure logic and page structure (Node's built-in test runner)
+- `scripts/check.mjs` — static checks (syntax, internal links, secret patterns, test presence)
+
+## Development and deployment
 
 ```bash
-npm test        # テスト
-npm run check   # 静的確認
-# 整形は .prettierrc.json（Prettier）＋ .editorconfig が基準
+npm test        # tests
+npm run check   # static checks
+# formatting follows .prettierrc.json (Prettier) + .editorconfig
 ```
 
-ビルドは不要です。Vercel へ CLI デプロイのみ（Git 連携なし）。プロジェクトディレクトリで `vercel deploy --prod` を実行します。
+No build is needed. Deployment is via the Vercel CLI only (no Git integration): run
+`vercel deploy --prod` in the project directory.
+
+## License
+
+MIT License. See [LICENSE](LICENSE) for details.
+
+## Related documents
+
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [Changelog](CHANGELOG.md) (in Japanese)
+- [Design notes](DESIGN.md) (in Japanese)

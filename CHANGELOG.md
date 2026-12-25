@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+- README・CONTRIBUTING・SECURITY を英日二本立てにした（英語が既定、日本語は `.ja.md`）。
+
 ### 修正
 
 - CIの静的確認を `scripts/check.mjs` へ拡張し、全JavaScriptの構文・内部リンク・manifestアイコン・Service Workerのprecache対象・テストファイルの存在・秘密情報パターンを確認するようにした（従来は `js/common.js` の構文のみで、`js/app.js` や `sw.js` の構文エラーが素通りしていた）。検出値はログへ出さず、ファイルと分類だけを報告する。
