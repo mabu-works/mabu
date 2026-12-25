@@ -3,359 +3,397 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>まぶ（Mabu）｜個人サイト</title>
+    <title>戌月まぶ｜個人サイト</title>
     <meta
       name="description"
-      content="個人で Web サービスや Bot、アプリを作っている「まぶ」の個人サイト。作った Web サービスの一覧とリンク集。"
+      content="個人で Web サービスや Bot、アプリを作っている「戌月まぶ」の個人サイト。作った Web サービスの一覧とリンク集。"
     />
     <link rel="canonical" href="https://mabu.vercel.app/" />
-    <meta property="og:title" content="まぶ（Mabu）｜個人サイト" />
+    <meta property="og:title" content="戌月まぶ｜個人サイト" />
     <meta
       property="og:description"
-      content="個人で Web サービスや Bot、アプリを作っている「まぶ」の個人サイト。作った Web サービスの一覧とリンク集。"
+      content="個人で Web サービスや Bot、アプリを作っている「戌月まぶ」の個人サイト。作った Web サービスの一覧とリンク集。"
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mabu.vercel.app/" />
     <meta property="og:image" content="https://mabu.vercel.app/assets/icons/icon-512.png" />
     <meta name="twitter:card" content="summary" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#0a0f1c" />
+    <meta name="theme-color" id="themeColor" content="#070b20" />
     <link rel="icon" href="/assets/icons/icon-192.png" />
     <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
     <script>
       try {
-        var t = localStorage.getItem("mabu-theme");
-        if (t === "light" || t === "dark") {
-          document.documentElement.setAttribute("data-theme", t);
+        if (localStorage.getItem("mabu-theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+          document.getElementById("themeColor").content = "#f7f1e6";
         }
       } catch (e) {}
     </script>
     <link rel="stylesheet" href="/css/style.css" />
   </head>
   <body class="page-home">
-    <a class="skip-link" href="#main">本文へスキップ</a>
-    <div class="bg-fx" aria-hidden="true">
-      <div class="aurora aurora-a"></div>
-      <div class="aurora aurora-b"></div>
-      <div class="aurora aurora-c"></div>
-      <canvas class="bg-canvas"></canvas>
-    </div>
-    <div class="scroll-progress" aria-hidden="true"><span></span></div>
-    <header class="topbar">
-      <div class="topbar-in">
-        <a class="brand" href="#top">まぶ <span class="brand-en">/ Mabu</span></a>
-        <nav class="topbar-links" aria-label="メインナビゲーション">
-          <a href="#about">About</a><a href="#news">お知らせ</a><a href="#services">Webサービス</a
-          ><a href="#community">コミュニティ</a><a href="#links">リンク集</a
-          ><button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-            </svg>
-          </button>
+    <a class="skip skip-link" href="#main">本文へスキップ</a>
+    <div id="progress" aria-hidden="true"></div>
+    <div id="stars" aria-hidden="true"></div>
+    <canvas id="petals" aria-hidden="true"></canvas>
+    <header class="top">
+      <div class="wrap top-in">
+        <a class="brand" href="/#top"><img src="/assets/icons/icon-512.png" alt="" />戌月まぶ</a>
+        <button id="menuBtn" aria-label="メニューを開く" aria-expanded="false">☰</button>
+        <nav class="main" aria-label="メインナビゲーション">
+          <a href="/#about">About</a><a href="/#news">お知らせ</a
+          ><a href="/#services">Webサービス</a><a href="/#community">コミュニティ</a
+          ><a href="/#dev">その他の開発</a><a href="/#links">リンク集</a>
         </nav>
-      </div>
-    </header>
-    <!--
-    📌 ヒーロー: data-parallax の値が大きい要素ほどマウスに大きく追従し、奥行きを作る
-    -->
-    <header class="hero" id="top">
-      <div class="hero-inner" data-parallax="-2.5">
-        <!--
-        📌 ヒーローの浮遊デコ: 自作SVGの抽象モチーフ (ハート / 星 / 蝶 / 円盤)
-        -->
-        <div class="hero-deco" aria-hidden="true">
-          <svg class="deco deco-heart" viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
-            />
-          </svg>
-          <svg class="deco deco-spark" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 1l2.2 7.8L22 11l-7.8 2.2L12 21l-2.2-7.8L2 11l7.8-2.2z" />
-          </svg>
-          <svg class="deco deco-fly" viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M11 12C8.5 6.5 4.5 4.5 2.8 6.2 1.3 7.7 3 11 6.5 12.3 3 13.6 1.6 17 3.2 18.4c1.7 1.5 5.4-.6 7.8-5.4zM13 12c2.5-5.5 6.5-7.5 8.2-5.8 1.5 1.5-.2 4.8-3.7 6.1 3.5 1.3 4.9 4.7 3.3 6.1-1.7 1.5-5.4-.6-7.8-5.4z"
-            />
-          </svg>
-          <span class="deco deco-disc"></span>
-          <svg class="deco deco-plus" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" />
-          </svg>
-        </div>
-        <div class="hero-badge" data-parallax="16">Mabu</div>
-        <h1 class="hero-name" data-parallax="9">
-          <span class="hero-char">ま</span><span class="hero-char">ぶ</span>
-        </h1>
-        <p class="hero-tagline" data-parallax="6">
-          個人で Web サービスや Bot、アプリを作っています。
-        </p>
-        <p class="hero-place" data-parallax="6">群馬県在住</p>
-        <div class="hero-stats" data-parallax="4">
-          <div class="stat">
-            <span class="stat-num" data-target="25" data-suffix="">0</span
-            ><span class="stat-label">Webサービス</span>
-          </div>
-          <div class="stat">
-            <span class="stat-num" data-target="60" data-suffix="+">0</span
-            ><span class="stat-label">GitHubリポジトリ</span>
-          </div>
-          <div class="stat">
-            <span class="stat-num" data-target="3" data-suffix="">0</span
-            ><span class="stat-label">運用サーバー</span>
-          </div>
-        </div>
-        <nav class="hero-nav" data-parallax="3" aria-label="ページ内リンク">
-          <a href="#about">About</a><a href="#news">お知らせ</a><a href="#services">Webサービス</a
-          ><a href="#community">コミュニティ</a><a href="#links">リンク集</a>
-        </nav>
-      </div>
-    </header>
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span class="marquee-group"
-          >防災情報Web ✦ 環境音ミキサー ✦ タイピング練習 ✦ 集中タイマー ✦ QRコードメーカー ✦
-          席替えツール ✦ Quote画像メーカー ✦ Fake Tweetメーカー ✦ 診断メーカー ✦ おみくじ ✦
-          話題ガチャ ✦ あみだくじ ✦ ルーレット ✦ ミニゲーム集 ✦ リモや ✦ まぶ鯖 ✦ ATLAS ✦ </span
-        ><span class="marquee-group"
-          >防災情報Web ✦ 環境音ミキサー ✦ タイピング練習 ✦ 集中タイマー ✦ QRコードメーカー ✦
-          席替えツール ✦ Quote画像メーカー ✦ Fake Tweetメーカー ✦ 診断メーカー ✦ おみくじ ✦
-          話題ガチャ ✦ あみだくじ ✦ ルーレット ✦ ミニゲーム集 ✦ リモや ✦ まぶ鯖 ✦ ATLAS ✦ </span
+        <button id="fxBtn" class="fx-btn" aria-pressed="true">演出 オン</button>
+        <button
+          id="themeBtn"
+          class="fx-btn theme-btn"
+          aria-pressed="false"
+          aria-label="ライトテーマに切り替える"
         >
+          ダーク
+        </button>
       </div>
+    </header>
+    <div class="hero" id="top">
+      <div
+        class="cloud"
+        style="width: 340px; height: 64px; top: 120px; animation-duration: 95s"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="cloud"
+        style="
+          width: 240px;
+          height: 48px;
+          top: 250px;
+          animation-duration: 130s;
+          animation-delay: -60s;
+        "
+        aria-hidden="true"
+      ></div>
+      <div class="moon-wrap" aria-hidden="true"><div class="moon"></div></div>
+      <svg class="branch" viewBox="0 0 480 260" aria-hidden="true">
+        <path
+          d="M480 6 C400 30 350 66 300 118 C268 152 232 176 186 192"
+          fill="none"
+          stroke="#2b1d33"
+          stroke-width="13"
+          stroke-linecap="round"
+        />
+        <path
+          d="M372 52 C340 84 322 112 316 148"
+          fill="none"
+          stroke="#2b1d33"
+          stroke-width="7"
+          stroke-linecap="round"
+        />
+        <path
+          d="M300 118 C272 128 246 128 220 118"
+          fill="none"
+          stroke="#2b1d33"
+          stroke-width="6"
+          stroke-linecap="round"
+        />
+        <g fill="#f4c2d7">
+          <circle cx="452" cy="26" r="17" opacity=".92" />
+          <circle cx="420" cy="44" r="21" opacity=".85" />
+          <circle cx="388" cy="66" r="16" opacity=".95" />
+          <circle cx="356" cy="92" r="20" opacity=".8" />
+          <circle cx="326" cy="122" r="15" opacity=".92" />
+          <circle cx="296" cy="148" r="18" opacity=".82" />
+          <circle cx="262" cy="170" r="14" opacity=".9" />
+          <circle cx="228" cy="186" r="16" opacity=".78" />
+          <circle cx="196" cy="194" r="12" opacity=".88" />
+          <circle cx="316" cy="152" r="13" opacity=".85" />
+          <circle cx="224" cy="116" r="12" opacity=".8" />
+          <circle cx="404" cy="30" r="12" opacity=".75" />
+        </g>
+        <g fill="#ffd9ea">
+          <circle cx="436" cy="34" r="9" />
+          <circle cx="372" cy="78" r="10" />
+          <circle cx="310" cy="134" r="9" />
+          <circle cx="244" cy="178" r="8" />
+          <circle cx="344" cy="104" r="8" />
+        </g>
+      </svg>
+      <div class="wrap">
+        <p class="kicker rise">MABU — PERSONAL SITE</p>
+        <h1 class="rise" style="animation-delay: 0.12s">
+          戌月まぶ<small>いぬつき まぶ ／ 戌貓 まふ</small>
+        </h1>
+        <p class="tagline rise" style="animation-delay: 0.26s">
+          個人で Web サービスや
+          Bot、アプリを作っています。月夜の下で、あったら便利なものと、使って楽しいものを。
+        </p>
+        <div class="hero-cta rise" style="animation-delay: 0.4s">
+          <a class="btn" href="#services">作ったものを見る</a>
+          <a class="btn sub" href="#about">About</a>
+        </div>
+        <div class="stats rise" style="animation-delay: 0.54s">
+          <div class="stat"><b data-count="25">0</b><span>Webサービス</span></div>
+          <div class="stat">
+            <b data-count="60" data-suffix="+">0</b><span>GitHubリポジトリ</span>
+          </div>
+          <div class="stat"><b data-count="1">0</b><span>運用サーバー</span></div>
+        </div>
+      </div>
+      <svg class="hills" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          d="M0 78 C240 40 420 88 720 66 C1020 44 1200 84 1440 58 L1440 110 L0 110 Z"
+          fill="#0a0e24"
+          opacity=".55"
+        />
+        <path
+          d="M0 96 C260 66 520 104 820 88 C1100 74 1280 100 1440 86 L1440 110 L0 110 Z"
+          fill="#070b20"
+        />
+      </svg>
+      <p class="scroll-hint" aria-hidden="true">SCROLL</p>
     </div>
-    <main id="main">
-      <section id="about" class="section reveal">
-        <h2 class="section-title">About</h2>
-        <p>
-          はじめまして、まぶ（Mabu）です。個人開発で Web サービス・Discord Bot・Android
-          アプリを作って、運営しています。
-        </p>
-        <p>
-          「あったら便利」「使って楽しい」を形にするのが好きで、作ったものはこのサイトにまとめています。どれもブラウザだけで動くので、気になったものから気軽に触ってみてください。
-        </p>
-        <p>
-          最近は、防災情報を届ける「ATLAS」系統、通学を支える Android
-          アプリ「T.R.A.S.Y.I（Trasyi）」、夜凪鯖向けの Bot
-          群「nightcalm」などの開発・運用にも取り組んでいます。
-        </p>
+    <main class="wrap" id="main">
+      <section id="about" class="reveal">
+        <div class="sec-head">
+          <span class="sec-no">壱</span>
+          <h2>About<span class="en">ABOUT ME</span></h2>
+        </div>
+        <div class="sec-rule"></div>
+        <div class="about-grid">
+          <div class="about">
+            <p>
+              はじめまして、戌月まぶ（いぬつき まぶ）です。個人開発で Web サービス・Discord
+              Bot・Android
+              アプリを作って、運営しています。名前の由来は「犬好きなまぶ」。別名義「戌貓
+              まふ」も同一人物です。
+            </p>
+            <p>
+              「あったら便利」「使って楽しい」を形にするのが好きで、作ったものはこのサイトにまとめています。どれもブラウザだけで動くので、気になったものから気軽に触ってみてください。
+            </p>
+            <p>
+              最近は、防災情報を届ける「ATLAS」系統、通学を支える Android
+              アプリ「T.R.A.S.Y.I（Trasyi）」、夜凪鯖向けの Bot
+              群「nightcalm」などの開発・運用にも取り組んでいます。
+            </p>
+          </div>
+          <div class="profile-card">
+            <img src="/assets/icons/icon-512.png" alt="戌月まぶのアイコン" />
+            <p class="name">戌月まぶ</p>
+            <p class="yomi">いぬつき まぶ</p>
+            <p class="aka">別名義：戌貓 まふ（同一人物）</p>
+            <p class="one">個人で Web サービスや Bot、アプリを作っています。</p>
+            <div class="btns" style="justify-content: center">
+              <a class="btn sub" href="https://x.com/xx_mabu_xx" target="_blank" rel="noopener"
+                >X @xx_mabu_xx</a
+              >
+              <a class="btn sub" href="https://github.com/i-mabu" target="_blank" rel="noopener"
+                >GitHub</a
+              >
+            </div>
+          </div>
+        </div>
         <p class="section-more"><a href="/about/">About のページ →</a></p>
       </section>
-      <section id="news" class="section reveal">
-        <h2 class="section-title">お知らせ</h2>
-        <ul class="news-list" data-news></ul>
-        <p class="news-empty section-lead" hidden>お知らせはまだありません。</p>
+      <section id="news" class="reveal">
+        <div class="sec-head">
+          <span class="sec-no">弐</span>
+          <h2>お知らせ<span class="en">NEWS</span></h2>
+        </div>
+        <div class="sec-rule"></div>
+        <ul class="news" data-news></ul>
+        <p class="empty news-empty" hidden>お知らせはまだありません。</p>
         <p class="section-more"><a href="/news/">お知らせのページ →</a></p>
       </section>
-      <section id="services" class="section reveal">
-        <h2 class="section-title">Webサービス</h2>
-        <p class="section-lead">
-          個人開発した Web
-          サービスの一覧です。すべてブラウザだけで動きます（インストール・登録不要）。カードを開くと各サービスの詳細ページへ進みます。
+      <section id="services" class="reveal">
+        <div class="sec-head">
+          <span class="sec-no">参</span>
+          <h2>Webサービス<span class="en">WEB SERVICES</span></h2>
+        </div>
+        <div class="sec-rule"></div>
+        <p class="lead">
+          すべてブラウザだけで動きます（インストール・登録不要）。カードから詳細ページへ進めます。
         </p>
-        <div class="service-tools">
-          <input
-            type="search"
-            id="serviceSearch"
-            class="service-search"
-            placeholder="サービス名やキーワードで検索"
-            aria-label="Webサービスを検索"
-          />
-          <div class="chip-row" role="group" aria-label="カテゴリで絞り込み">
-            <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">
-              すべて</button
-            ><button type="button" class="chip" data-filter="kurashi" aria-pressed="false">
-              くらし・実用</button
-            ><button type="button" class="chip" data-filter="gazou" aria-pressed="false">
-              画像・投稿づくり</button
-            ><button type="button" class="chip" data-filter="uranai" aria-pressed="false">
-              占い・診断</button
-            ><button type="button" class="chip" data-filter="asobi" aria-pressed="false">
+        <div class="tools">
+          <div class="chips" role="group" aria-label="カテゴリで絞り込む">
+            <button type="button" class="chip on" data-f="all" aria-pressed="true">すべて</button>
+            <button type="button" class="chip" data-f="kurashi" aria-pressed="false">
+              くらし・実用
+            </button>
+            <button type="button" class="chip" data-f="gazou" aria-pressed="false">
+              画像・投稿づくり
+            </button>
+            <button type="button" class="chip" data-f="uranai" aria-pressed="false">
+              占い・診断
+            </button>
+            <button type="button" class="chip" data-f="asobi" aria-pressed="false">
               抽選・ゲーム・遊び
             </button>
           </div>
-          <p class="section-lead" id="servicesCount" aria-live="polite"></p>
+          <label class="search"
+            ><span hidden>サービス名で検索</span
+            ><input id="serviceSearch" type="search" placeholder="名前で探す" autocomplete="off"
+          /></label>
         </div>
-        <div id="servicesResults"></div>
+        <p class="count" id="serviceCount" aria-live="polite"></p>
+        <div class="grid" id="serviceGrid"></div>
+        <p class="empty" id="serviceEmpty">
+          条件に合うサービスが見つかりませんでした。絞り込みを変えてみてください。
+        </p>
       </section>
-      <section id="community" class="section reveal">
-        <h2 class="section-title">コミュニティ</h2>
-        <div class="feature-box reveal">
-          <h3>まぶ鯖</h3>
-          <p>
-            Discord
-            の公開コミュニティ「まぶ鯖」を運営しています。雑談・ゲーム・音楽・画像や動画の共有など、ゆるく交流できる場所です。ROM専・初見さんも歓迎です。
-          </p>
-          <div class="button-row">
-            <a class="button" href="https://mabusaba.vercel.app" target="_blank" rel="noopener"
-              >公式サイト</a
-            ><a
-              class="button button-sub"
-              href="https://discord.gg/GKkW4wCAVp"
-              target="_blank"
-              rel="noopener"
-              >Discord に参加</a
-            ><a
-              class="button button-sub"
-              href="https://x.com/mabu_saba"
-              target="_blank"
-              rel="noopener"
-              >公式X @mabu_saba</a
-            >
-          </div>
+      <section id="community" class="reveal">
+        <div class="sec-head">
+          <span class="sec-no">肆</span>
+          <h2>コミュニティ<span class="en">COMMUNITY</span></h2>
         </div>
-        <div class="feature-box reveal">
-          <h3>夜凪鯖</h3>
-          <p>
-            Discord コミュニティ「夜凪鯖」向けに、読み上げや AI 対話などを担う Bot
-            群「nightcalm」を運用しています。星燈・言ノ葉・紡言・影縫・月結の5体が稼働中です。公式サイト「Yanagi」も本番稼働中で、参加申請・お問い合わせを受け付けています。
-          </p>
-          <div class="button-row">
-            <a class="button" href="https://yanagisaba.pages.dev" target="_blank" rel="noopener"
-              >公式サイト</a
-            >
+        <div class="sec-rule"></div>
+        <p class="lead">運営している Discord コミュニティ</p>
+        <div class="duo">
+          <div class="box">
+            <span class="moon-mini" aria-hidden="true"></span>
+            <h3>まぶ鯖</h3>
+            <p>
+              Discord
+              の公開コミュニティ「まぶ鯖」を運営しています。雑談・ゲーム・音楽・画像や動画の共有など、ゆるく交流できる場所です。ROM専・初見さんも歓迎です。
+            </p>
+            <div class="btns">
+              <a class="btn" href="https://mabusaba.vercel.app" target="_blank" rel="noopener"
+                >公式サイト</a
+              >
+              <a class="btn sub" href="https://discord.gg/GKkW4wCAVp" target="_blank" rel="noopener"
+                >Discord に参加</a
+              >
+              <a class="btn sub" href="https://x.com/mabu_saba" target="_blank" rel="noopener"
+                >公式X @mabu_saba</a
+              >
+            </div>
+          </div>
+          <div class="box">
+            <span class="moon-mini" aria-hidden="true"></span>
+            <h3>夜凪鯖</h3>
+            <p>
+              Discord コミュニティ「夜凪鯖」向けに、読み上げなどを担う Bot
+              群「nightcalm」を運用しています。星燈・言ノ葉・紡言・影縫・月結の5体が稼働中です。公式サイト「Yanagi」も本番稼働中で、参加申請・お問い合わせを受け付けています。
+            </p>
+            <div class="btns">
+              <a class="btn" href="https://yanagisaba.pages.dev" target="_blank" rel="noopener"
+                >公式サイト</a
+              >
+            </div>
           </div>
         </div>
         <p class="section-more"><a href="/community/">コミュニティのページ →</a></p>
       </section>
-      <section id="dev" class="section reveal">
-        <h2 class="section-title">その他の開発</h2>
-        <p>
-          Web サービスのほか、Discord Bot や Android アプリの開発もしています。コードは GitHub
-          で公開しています。
-        </p>
-        <p>
-          防災情報の「ATLAS」は、34種別の情報を集約し、Discord Bot や Web
-          へ配信する系統です。公式サイトは v1.21.0 で公開中です。通学支援の Android
-          アプリ「T.R.A.S.Y.I（Trasyi）」は v1.1.1 を GitHub Release で公開し、ハブ v1.1.1
-          も稼働中です。Bot 群の運用サーバーは ConoHa の1台（mabu、2GB）です。
-        </p>
-        <div class="button-row">
-          <a class="button" href="https://bosai.vercel.app" target="_blank" rel="noopener"
-            >防災情報サイト「bosai」</a
-          ><a
-            class="button button-sub"
-            href="https://yanagisaba.pages.dev"
-            target="_blank"
-            rel="noopener"
-            >夜凪 公式サイト</a
-          >
+      <section id="dev" class="reveal">
+        <div class="sec-head">
+          <span class="sec-no">伍</span>
+          <h2>その他の開発<span class="en">DEVELOPMENT</span></h2>
         </div>
-        <div class="button-row">
-          <a class="button" href="https://github.com/i-mabu" target="_blank" rel="noopener"
+        <div class="sec-rule"></div>
+        <p class="lead">Discord Bot・Android アプリ・防災情報</p>
+        <p class="dev-note">
+          防災情報の「ATLAS」は、34種別の情報を集約し、Discord Bot や Web
+          へ配信する系統です。通学支援の Android
+          アプリ「T.R.A.S.Y.I（Trasyi）」も公開しています。Bot 群の運用サーバーは ConoHa
+          の1台（mabu、2GB）です。コードは GitHub で公開しています。
+        </p>
+        <div class="btns">
+          <a class="btn" href="https://bosai.vercel.app" target="_blank" rel="noopener"
+            >防災情報サイト「bosai」</a
+          >
+          <a class="btn sub" href="https://github.com/i-mabu" target="_blank" rel="noopener"
             >GitHub（個人）</a
-          ><a
-            class="button button-sub"
-            href="https://github.com/mabu-works"
-            target="_blank"
-            rel="noopener"
+          >
+          <a class="btn sub" href="https://github.com/mabu-works" target="_blank" rel="noopener"
             >GitHub（mabu-works）</a
-          ><a
-            class="button button-sub"
-            href="https://github.com/mabu-bots"
-            target="_blank"
-            rel="noopener"
+          >
+          <a class="btn sub" href="https://github.com/mabu-bots" target="_blank" rel="noopener"
             >GitHub（mabu-bots）</a
-          ><a
-            class="button button-sub"
+          >
+          <a
+            class="btn sub"
             href="https://github.com/atlas-earth-signal"
             target="_blank"
             rel="noopener"
             >GitHub（atlas-earth-signal）</a
-          ><a
-            class="button button-sub"
-            href="https://github.com/trasyi"
-            target="_blank"
-            rel="noopener"
+          >
+          <a class="btn sub" href="https://github.com/trasyi" target="_blank" rel="noopener"
             >GitHub（trasyi）</a
           >
         </div>
         <p class="section-more"><a href="/dev/">その他の開発のページ →</a></p>
       </section>
-      <section id="links" class="section reveal">
-        <h2 class="section-title">リンク集</h2>
-        <ul class="link-list">
-          <li class="reveal" data-index="0">
+      <section id="links" class="reveal">
+        <div class="sec-head">
+          <span class="sec-no">陸</span>
+          <h2>リンク集<span class="en">LINKS</span></h2>
+        </div>
+        <div class="sec-rule"></div>
+        <p class="lead">各種アカウントと公式サイト</p>
+        <ul class="links">
+          <li>
             <a href="https://x.com/xx_mabu_xx" target="_blank" rel="noopener"
-              ><span class="link-label">X</span><span class="link-value">@xx_mabu_xx</span></a
+              ><span>X</span><small>@xx_mabu_xx</small></a
             >
           </li>
-          <li class="reveal" data-index="1">
+          <li>
             <a href="https://github.com/i-mabu" target="_blank" rel="noopener"
-              ><span class="link-label">GitHub（個人）</span
-              ><span class="link-value">github.com/i-mabu</span></a
+              ><span>GitHub（個人）</span><small>github.com/i-mabu</small></a
             >
           </li>
-          <li class="reveal" data-index="2">
+          <li>
             <a href="https://github.com/mabu-works" target="_blank" rel="noopener"
-              ><span class="link-label">GitHub（mabu-works）</span
-              ><span class="link-value">github.com/mabu-works</span></a
+              ><span>GitHub（mabu-works）</span><small>github.com/mabu-works</small></a
             >
           </li>
-          <li class="reveal" data-index="3">
+          <li>
             <a href="https://github.com/mabu-bots" target="_blank" rel="noopener"
-              ><span class="link-label">GitHub（mabu-bots）</span
-              ><span class="link-value">github.com/mabu-bots</span></a
+              ><span>GitHub（mabu-bots）</span><small>github.com/mabu-bots</small></a
             >
           </li>
-          <li class="reveal" data-index="4">
+          <li>
             <a href="https://github.com/atlas-earth-signal" target="_blank" rel="noopener"
-              ><span class="link-label">GitHub（atlas-earth-signal）</span
-              ><span class="link-value">github.com/atlas-earth-signal</span></a
+              ><span>GitHub（atlas-earth-signal）</span
+              ><small>github.com/atlas-earth-signal</small></a
             >
           </li>
-          <li class="reveal" data-index="5">
+          <li>
             <a href="https://github.com/trasyi" target="_blank" rel="noopener"
-              ><span class="link-label">GitHub（trasyi）</span
-              ><span class="link-value">github.com/trasyi</span></a
+              ><span>GitHub（trasyi）</span><small>github.com/trasyi</small></a
             >
           </li>
-          <li class="reveal" data-index="6">
+          <li>
             <a href="https://mabusaba.vercel.app" target="_blank" rel="noopener"
-              ><span class="link-label">まぶ鯖 公式サイト</span
-              ><span class="link-value">mabusaba.vercel.app</span></a
+              ><span>まぶ鯖 公式サイト</span><small>mabusaba.vercel.app</small></a
             >
           </li>
-          <li class="reveal" data-index="7">
+          <li>
             <a href="https://bosai.vercel.app" target="_blank" rel="noopener"
-              ><span class="link-label">防災情報サイト「bosai」</span
-              ><span class="link-value">bosai.vercel.app</span></a
+              ><span>防災情報サイト「bosai」</span><small>bosai.vercel.app</small></a
             >
           </li>
-          <li class="reveal" data-index="8">
+          <li>
             <a href="https://yanagisaba.pages.dev" target="_blank" rel="noopener"
-              ><span class="link-label">夜凪 公式サイト</span
-              ><span class="link-value">yanagisaba.pages.dev</span></a
+              ><span>夜凪 公式サイト</span><small>yanagisaba.pages.dev</small></a
             >
           </li>
         </ul>
         <p class="section-more"><a href="/links/">リンク集のページ →</a></p>
       </section>
     </main>
-    <footer class="footer">
-      <p class="footer-brand">まぶ / Mabu</p>
-      <p class="footer-desc">個人で Web サービスや Bot、アプリを作っている「まぶ」の個人サイト。</p>
+
+    <footer>
+      <p class="serif">戌月まぶ ／ Mabu</p>
+      <p>個人で Web サービスや Bot、アプリを作っている「まぶ」の個人サイト。</p>
       <nav class="footer-nav" aria-label="フッターナビゲーション">
         <a href="/">トップ</a><a href="/about/">About</a><a href="/news/">お知らせ</a
         ><a href="/community/">コミュニティ</a><a href="/dev/">その他の開発</a
         ><a href="/links/">リンク集</a>
       </nav>
+      <p class="age" id="moonAge"></p>
       <p>© <span data-year>2026</span> まぶ</p>
     </footer>
-    <!--
-    📌 イントロ: 粒子が集まってタイトルが組み上がる (セッション初回のみ)
-    -->
-    <div class="intro" id="intro" aria-hidden="true">
-      <canvas class="intro-canvas"></canvas>
-      <button type="button" class="intro-skip" id="introSkip">スキップ</button>
-    </div>
+    <button id="toTop" aria-label="ページの先頭へ戻る">↑</button>
     <script src="/js/services.js"></script>
     <script src="/js/news-core.js"></script>
     <script src="/js/common.js"></script>

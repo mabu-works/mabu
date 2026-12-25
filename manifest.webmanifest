@@ -1,6 +1,6 @@
 {
-  "background_color": "#f6f6fb",
-  "description": "個人で Web サービスや Bot、アプリを作っている「まぶ」の個人サイト。",
+  "background_color": "#070b20",
+  "description": "個人で Web サービスや Bot、アプリを作っている「戌月まぶ」の個人サイト。",
   "display": "standalone",
   "icons": [
     {
@@ -17,9 +17,9 @@
     }
   ],
   "lang": "ja",
-  "name": "まぶ（Mabu）個人サイト",
+  "name": "戌月まぶ個人サイト",
   "scope": "./",
   "short_name": "まぶ",
   "start_url": "./",
-  "theme_color": "#4f46e5"
+  "theme_color": "#070b20"
 }

@@ -43,7 +43,7 @@ function isTheme(v) {
 function nextTheme(current) {
   return current === "light" ? "dark" : "light";
 }
-const api = {
+const newsApi = {
   NEWS_LIMIT,
   THEME_STORAGE_KEY,
   parseNewsItems,
@@ -53,5 +53,5 @@ const api = {
   isTheme,
   nextTheme,
 };
-if (typeof module !== "undefined" && module.exports) module.exports = api;
-if (typeof window !== "undefined") window.MabuNews = api;
+if (typeof module !== "undefined" && module.exports) module.exports = newsApi;
+if (typeof window !== "undefined") window.MabuNews = newsApi;

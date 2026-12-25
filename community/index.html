@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>コミュニティ｜まぶ（Mabu）個人サイト</title>
+    <title>コミュニティ｜戌月まぶ</title>
     <meta
       name="description"
       content="運営している Discord コミュニティ「まぶ鯖」と「夜凪鯖」の紹介。"
     />
     <link rel="canonical" href="https://mabu.vercel.app/community/" />
-    <meta property="og:title" content="コミュニティ｜まぶ（Mabu）個人サイト" />
+    <meta property="og:title" content="コミュニティ｜戌月まぶ" />
     <meta
       property="og:description"
       content="運営している Discord コミュニティ「まぶ鯖」と「夜凪鯖」の紹介。"
@@ -19,103 +19,104 @@
     <meta property="og:image" content="https://mabu.vercel.app/assets/icons/icon-512.png" />
     <meta name="twitter:card" content="summary" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#0a0f1c" />
+    <meta name="theme-color" id="themeColor" content="#070b20" />
     <link rel="icon" href="/assets/icons/icon-192.png" />
     <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
     <script>
       try {
-        var t = localStorage.getItem("mabu-theme");
-        if (t === "light" || t === "dark") {
-          document.documentElement.setAttribute("data-theme", t);
+        if (localStorage.getItem("mabu-theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+          document.getElementById("themeColor").content = "#f7f1e6";
         }
       } catch (e) {}
     </script>
     <link rel="stylesheet" href="/css/style.css" />
   </head>
   <body class="page-community">
-    <a class="skip-link" href="#main">本文へスキップ</a>
-    <div class="bg-fx" aria-hidden="true">
-      <div class="aurora aurora-a"></div>
-      <div class="aurora aurora-b"></div>
-      <div class="aurora aurora-c"></div>
-      <canvas class="bg-canvas"></canvas>
-    </div>
-    <div class="scroll-progress" aria-hidden="true"><span></span></div>
-    <header class="topbar">
-      <div class="topbar-in">
-        <a class="brand" href="/#top">まぶ <span class="brand-en">/ Mabu</span></a>
-        <nav class="topbar-links" aria-label="メインナビゲーション">
+    <a class="skip skip-link" href="#main">本文へスキップ</a>
+    <div id="progress" aria-hidden="true"></div>
+    <div id="stars" aria-hidden="true"></div>
+    <canvas id="petals" aria-hidden="true"></canvas>
+    <header class="top">
+      <div class="wrap top-in">
+        <a class="brand" href="/#top"><img src="/assets/icons/icon-512.png" alt="" />戌月まぶ</a>
+        <button id="menuBtn" aria-label="メニューを開く" aria-expanded="false">☰</button>
+        <nav class="main" aria-label="メインナビゲーション">
           <a href="/#about">About</a><a href="/#news">お知らせ</a
           ><a href="/#services">Webサービス</a><a href="/#community">コミュニティ</a
-          ><a href="/#links">リンク集</a
-          ><button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-            </svg>
-          </button>
+          ><a href="/#dev">その他の開発</a><a href="/#links">リンク集</a>
         </nav>
+        <button id="fxBtn" class="fx-btn" aria-pressed="true">演出 オン</button>
+        <button
+          id="themeBtn"
+          class="fx-btn theme-btn"
+          aria-pressed="false"
+          aria-label="ライトテーマに切り替える"
+        >
+          ダーク
+        </button>
       </div>
     </header>
-    <main id="main">
-      <p class="detail-back page-back"><a href="/">← トップページへ戻る</a></p>
-      <section id="community" class="section reveal">
-        <h2 class="section-title">コミュニティ</h2>
-        <div class="feature-box reveal">
-          <h3>まぶ鯖</h3>
-          <p>
-            Discord
-            の公開コミュニティ「まぶ鯖」を運営しています。雑談・ゲーム・音楽・画像や動画の共有など、ゆるく交流できる場所です。ROM専・初見さんも歓迎です。
-          </p>
-          <div class="button-row">
-            <a class="button" href="https://mabusaba.vercel.app" target="_blank" rel="noopener"
-              >公式サイト</a
-            ><a
-              class="button button-sub"
-              href="https://discord.gg/GKkW4wCAVp"
-              target="_blank"
-              rel="noopener"
-              >Discord に参加</a
-            ><a
-              class="button button-sub"
-              href="https://x.com/mabu_saba"
-              target="_blank"
-              rel="noopener"
-              >公式X @mabu_saba</a
-            >
-          </div>
+    <main class="wrap" id="main">
+      <nav class="crumb" aria-label="パンくず">
+        <a href="/">トップ</a><span>›</span><span aria-current="page">コミュニティ</span>
+      </nav>
+      <section id="community" class="reveal">
+        <div class="sec-head">
+          <span class="sec-no">肆</span>
+          <h2>コミュニティ<span class="en">COMMUNITY</span></h2>
         </div>
-        <div class="feature-box reveal">
-          <h3>夜凪鯖</h3>
-          <p>
-            Discord コミュニティ「夜凪鯖」向けに、読み上げや AI 対話などを担う Bot
-            群「nightcalm」を運用しています。星燈・言ノ葉・紡言・影縫・月結の5体が稼働中です。公式サイト「Yanagi」も本番稼働中で、参加申請・お問い合わせを受け付けています。
-          </p>
-          <div class="button-row">
-            <a class="button" href="https://yanagisaba.pages.dev" target="_blank" rel="noopener"
-              >公式サイト</a
-            >
+        <div class="sec-rule"></div>
+        <p class="lead">運営している Discord コミュニティ</p>
+        <div class="duo">
+          <div class="box">
+            <span class="moon-mini" aria-hidden="true"></span>
+            <h3>まぶ鯖</h3>
+            <p>
+              Discord
+              の公開コミュニティ「まぶ鯖」を運営しています。雑談・ゲーム・音楽・画像や動画の共有など、ゆるく交流できる場所です。ROM専・初見さんも歓迎です。
+            </p>
+            <div class="btns">
+              <a class="btn" href="https://mabusaba.vercel.app" target="_blank" rel="noopener"
+                >公式サイト</a
+              >
+              <a class="btn sub" href="https://discord.gg/GKkW4wCAVp" target="_blank" rel="noopener"
+                >Discord に参加</a
+              >
+              <a class="btn sub" href="https://x.com/mabu_saba" target="_blank" rel="noopener"
+                >公式X @mabu_saba</a
+              >
+            </div>
+          </div>
+          <div class="box">
+            <span class="moon-mini" aria-hidden="true"></span>
+            <h3>夜凪鯖</h3>
+            <p>
+              Discord コミュニティ「夜凪鯖」向けに、読み上げなどを担う Bot
+              群「nightcalm」を運用しています。星燈・言ノ葉・紡言・影縫・月結の5体が稼働中です。公式サイト「Yanagi」も本番稼働中で、参加申請・お問い合わせを受け付けています。
+            </p>
+            <div class="btns">
+              <a class="btn" href="https://yanagisaba.pages.dev" target="_blank" rel="noopener"
+                >公式サイト</a
+              >
+            </div>
           </div>
         </div>
       </section>
     </main>
-    <footer class="footer">
-      <p class="footer-brand">まぶ / Mabu</p>
-      <p class="footer-desc">個人で Web サービスや Bot、アプリを作っている「まぶ」の個人サイト。</p>
+
+    <footer>
+      <p class="serif">戌月まぶ ／ Mabu</p>
+      <p>個人で Web サービスや Bot、アプリを作っている「まぶ」の個人サイト。</p>
       <nav class="footer-nav" aria-label="フッターナビゲーション">
         <a href="/">トップ</a><a href="/about/">About</a><a href="/news/">お知らせ</a
         ><a href="/community/">コミュニティ</a><a href="/dev/">その他の開発</a
         ><a href="/links/">リンク集</a>
       </nav>
+      <p class="age" id="moonAge"></p>
       <p>© <span data-year>2026</span> まぶ</p>
     </footer>
+    <button id="toTop" aria-label="ページの先頭へ戻る">↑</button>
     <script src="/js/services.js"></script>
     <script src="/js/news-core.js"></script>
     <script src="/js/common.js"></script>

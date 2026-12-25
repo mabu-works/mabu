@@ -164,7 +164,7 @@ test("全ページのHTMLが存在し共通資産を参照する", () => {
 test("トップに検索・絞り込みが含まれる", () => {
   const t = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   assert.ok(t.includes('id="serviceSearch"'));
-  assert.ok(t.includes('data-filter="kurashi"'));
+  assert.ok(t.includes('data-f="kurashi"'));
   assert.ok(t.includes("/js/app.js"));
   const app = fs.readFileSync(path.join(ROOT, "js/app.js"), "utf8");
   assert.ok(app.includes("groupVisibleServices"));
@@ -176,24 +176,28 @@ test("news.json と manifest の整合", () => {
   const m = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.webmanifest"), "utf8"));
   assert.equal(m.short_name, "まぶ");
 });
-test("v1.5.0: クローム/ホロ文字・粒子イントロ・浮遊デコが含まれる", () => {
+test("v1.6.0: 月夜・夜桜デザインとライト切替が含まれる", () => {
   const t = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  assert.ok(t.includes('id="intro"'));
-  assert.ok(t.includes('id="introSkip"'));
-  assert.ok(t.includes("hero-deco"));
-  assert.ok(t.includes("deco-disc"));
+  assert.ok(t.includes("戌月まぶ"));
+  assert.ok(t.includes("戌貓 まふ"));
+  assert.ok(t.includes('id="petals"'));
+  assert.ok(t.includes('id="themeBtn"'));
+  assert.ok(t.includes('data-count="1"'));
+  assert.ok(!t.includes("Aegis"));
   const common = fs.readFileSync(path.join(ROOT, "js/common.js"), "utf8");
-  assert.ok(common.includes("initIntro"));
-  assert.ok(common.includes("initHeroHolo"));
-  assert.ok(common.includes("--hx"));
-  assert.ok(common.includes("mabu-intro-seen"));
+  assert.ok(common.includes("initStars"));
+  assert.ok(common.includes("mabu-fx"));
+  assert.ok(common.includes("initMoonAge"));
   const css = fs.readFileSync(path.join(ROOT, "css/style.css"), "utf8");
-  assert.ok(css.includes("--chrome"));
-  assert.ok(css.includes("--holo"));
-  assert.ok(css.includes("decoFloat"));
-  assert.ok(css.includes("decoSpin"));
+  assert.ok(css.includes('html[data-theme="light"]'));
+  assert.ok(!/^\*\s/u.test(css));
   const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
-  assert.ok(sw.includes("mabu-static-v4"));
+  assert.ok(sw.includes("mabu-static-v5"));
+  const servicesJs = fs.readFileSync(path.join(ROOT, "js/services.js"), "utf8");
+  const newsCoreJs = fs.readFileSync(path.join(ROOT, "js/news-core.js"), "utf8");
+  assert.ok(!(servicesJs.includes("const api =") && newsCoreJs.includes("const api =")));
+  const newsData = fs.readFileSync(path.join(ROOT, "news.json"), "utf8");
+  assert.ok(!newsData.includes("Aegis"));
 });
 test("クライアント資産に秘密情報パターンがない", () => {
   for (const f of [

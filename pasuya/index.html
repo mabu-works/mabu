@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>パスワード生成｜まぶ（Mabu）個人サイト</title>
+    <title>パスワード生成｜戌月まぶ</title>
     <meta name="description" content="推測されにくいパスワードを端末の中だけで生成するツール。" />
     <link rel="canonical" href="https://mabu.vercel.app/pasuya/" />
-    <meta property="og:title" content="パスワード生成｜まぶ（Mabu）個人サイト" />
+    <meta property="og:title" content="パスワード生成｜戌月まぶ" />
     <meta
       property="og:description"
       content="推測されにくいパスワードを端末の中だけで生成するツール。"
@@ -16,84 +16,117 @@
     <meta property="og:image" content="https://mabu.vercel.app/assets/icons/icon-512.png" />
     <meta name="twitter:card" content="summary" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#0a0f1c" />
+    <meta name="theme-color" id="themeColor" content="#070b20" />
     <link rel="icon" href="/assets/icons/icon-192.png" />
     <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
     <script>
       try {
-        var t = localStorage.getItem("mabu-theme");
-        if (t === "light" || t === "dark") {
-          document.documentElement.setAttribute("data-theme", t);
+        if (localStorage.getItem("mabu-theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+          document.getElementById("themeColor").content = "#f7f1e6";
         }
       } catch (e) {}
     </script>
     <link rel="stylesheet" href="/css/style.css" />
   </head>
   <body class="page-service page-pasuya">
-    <a class="skip-link" href="#main">本文へスキップ</a>
-    <div class="bg-fx" aria-hidden="true">
-      <div class="aurora aurora-a"></div>
-      <div class="aurora aurora-b"></div>
-      <div class="aurora aurora-c"></div>
-      <canvas class="bg-canvas"></canvas>
-    </div>
-    <div class="scroll-progress" aria-hidden="true"><span></span></div>
-    <header class="topbar">
-      <div class="topbar-in">
-        <a class="brand" href="/#top">まぶ <span class="brand-en">/ Mabu</span></a>
-        <nav class="topbar-links" aria-label="メインナビゲーション">
+    <a class="skip skip-link" href="#main">本文へスキップ</a>
+    <div id="progress" aria-hidden="true"></div>
+    <div id="stars" aria-hidden="true"></div>
+    <canvas id="petals" aria-hidden="true"></canvas>
+    <header class="top">
+      <div class="wrap top-in">
+        <a class="brand" href="/#top"><img src="/assets/icons/icon-512.png" alt="" />戌月まぶ</a>
+        <button id="menuBtn" aria-label="メニューを開く" aria-expanded="false">☰</button>
+        <nav class="main" aria-label="メインナビゲーション">
           <a href="/#about">About</a><a href="/#news">お知らせ</a
           ><a href="/#services">Webサービス</a><a href="/#community">コミュニティ</a
-          ><a href="/#links">リンク集</a
-          ><button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-            </svg>
-          </button>
+          ><a href="/#dev">その他の開発</a><a href="/#links">リンク集</a>
         </nav>
+        <button id="fxBtn" class="fx-btn" aria-pressed="true">演出 オン</button>
+        <button
+          id="themeBtn"
+          class="fx-btn theme-btn"
+          aria-pressed="false"
+          aria-label="ライトテーマに切り替える"
+        >
+          ダーク
+        </button>
       </div>
     </header>
-    <main id="main">
-      <section class="section reveal">
-        <p class="detail-back"><a href="/#services">← Webサービス一覧へ戻る</a></p>
-        <div class="feature-box">
-          <p class="detail-cat">くらし・実用</p>
-          <h1 class="detail-title">パスワード生成</h1>
-          <p>推測されにくいパスワードを端末の中だけで生成するツール。</p>
-          <p class="detail-url">公開先: <span class="card-url">pasuya.vercel.app</span></p>
-          <div class="button-row">
-            <a class="button" href="https://pasuya.vercel.app/" target="_blank" rel="noopener"
-              >サービスを開く</a
-            ><a class="button button-sub" href="/#services">一覧へ戻る</a>
-          </div>
+    <main class="wrap" id="main">
+      <nav class="crumb" aria-label="パンくず">
+        <a href="/">トップ</a><span>›</span><a href="/#services">Webサービス</a><span>›</span
+        ><span>くらし・実用</span><span>›</span><span aria-current="page">パスワード生成</span>
+      </nav>
+      <div class="detail-hero">
+        <div class="moon-wrap" aria-hidden="true"><div class="moon"></div></div>
+        <p class="cat" style="--acc: #8fd8c7">くらし・実用</p>
+        <h1>パスワード生成</h1>
+        <p class="desc">推測されにくいパスワードを端末の中だけで生成するツール。</p>
+        <div class="hero-cta">
+          <a class="btn" href="https://pasuya.vercel.app/" target="_blank" rel="noopener"
+            >サイトを開く ↗</a
+          >
+          <a class="btn sub" href="/#services">一覧へ戻る</a>
         </div>
-        <nav class="detail-nav" aria-label="前後のサービス">
-          <a class="detail-nav-link" href="/sekiya/"
-            >← 前のサービス<span class="detail-nav-name">席替えツール</span></a
-          ><a class="detail-nav-link detail-nav-next" href="/miaq/"
-            >次のサービス →<span class="detail-nav-name">Quote画像メーカー</span></a
+        <div class="meta">
+          <div><span>カテゴリ</span><b>くらし・実用</b></div>
+          <div><span>URL</span><b>pasuya.vercel.app</b></div>
+          <div><span>利用方法</span><b>ブラウザのみ・登録不要</b></div>
+        </div>
+      </div>
+      <section style="padding-top: 10px">
+        <div class="sec-head">
+          <span class="sec-no">同カテゴリ</span>
+          <h2>あわせてどうぞ<span class="en">RELATED</span></h2>
+        </div>
+        <div class="sec-rule"></div>
+        <div class="rel-grid">
+          <a class="card" href="/bosai/" style="--acc: #8fd8c7"
+            ><span class="cat">くらし・実用</span>
+            <h3>防災情報Web</h3>
+            <p>地震・天気をひと目で確認できる防災情報サイト。</p>
+            <span class="foot"
+              ><span class="url">bosai.vercel.app</span><span class="more">詳細 →</span></span
+            ></a
+          ><a class="card" href="/densha/" style="--acc: #8fd8c7"
+            ><span class="cat">くらし・実用</span>
+            <h3>電車・新幹線の運行情報</h3>
+            <p>全国の電車・新幹線の運行情報をまとめて確認できる一般向け情報サイト。</p>
+            <span class="foot"
+              ><span class="url">densha.vercel.app</span><span class="more">詳細 →</span></span
+            ></a
+          ><a class="card" href="/sabasute/" style="--acc: #8fd8c7"
+            ><span class="cat">くらし・実用</span>
+            <h3>サーバーステータス</h3>
+            <p>運用中の Bot サーバーの稼働状況を公開するページ。</p>
+            <span class="foot"
+              ><span class="url">sabasute.vercel.app</span><span class="more">詳細 →</span></span
+            ></a
+          >
+        </div>
+        <nav class="pager" aria-label="前後のサービス">
+          <a href="/sekiya/"><small>← 前のサービス</small><span class="t">席替えツール</span></a>
+          <a class="next" href="/miaq/"
+            ><small>次のサービス →</small><span class="t">Quote画像メーカー</span></a
           >
         </nav>
       </section>
     </main>
-    <footer class="footer">
-      <p class="footer-brand">まぶ / Mabu</p>
-      <p class="footer-desc">個人で Web サービスや Bot、アプリを作っている「まぶ」の個人サイト。</p>
+
+    <footer>
+      <p class="serif">戌月まぶ ／ Mabu</p>
+      <p>個人で Web サービスや Bot、アプリを作っている「まぶ」の個人サイト。</p>
       <nav class="footer-nav" aria-label="フッターナビゲーション">
         <a href="/">トップ</a><a href="/about/">About</a><a href="/news/">お知らせ</a
         ><a href="/community/">コミュニティ</a><a href="/dev/">その他の開発</a
         ><a href="/links/">リンク集</a>
       </nav>
+      <p class="age" id="moonAge"></p>
       <p>© <span data-year>2026</span> まぶ</p>
     </footer>
+    <button id="toTop" aria-label="ページの先頭へ戻る">↑</button>
     <script src="/js/services.js"></script>
     <script src="/js/news-core.js"></script>
     <script src="/js/common.js"></script>

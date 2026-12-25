@@ -2,11 +2,11 @@
 
 [English](README.md) | [日本語](README.ja.md)
 
-The personal portfolio site of the creator "Mabu".
+The personal portfolio site of the creator "Inutsuki Mabu" (戌月まぶ; also active as 戌貓 まふ).
 
 | Item       | Details                                                         |
 | ---------- | --------------------------------------------------------------- |
-| Version    | v1.5.0                                                          |
+| Version    | v1.6.0                                                          |
 | Status     | Live                                                            |
 | URL        | https://mabu.vercel.app                                         |
 | Built with | Plain HTML / CSS / JavaScript (static site, no build step), PWA |
@@ -17,10 +17,9 @@ The personal portfolio site of the creator "Mabu".
 The site brings together a catalog of the web services Mabu has built, an introduction to the
 Discord community "Mabu Saba", and a link collection. The top page carries every section, and
 there are also detail pages for the 25 web services (`/<slug>/`) and standalone pages for the
-main sections (`/about/`, `/news/`, `/community/`, `/dev/`, `/links/`). Animation effects run
-throughout the site: an aurora-and-particle background, hero entrance effects and count-ups,
-hero mouse parallax, a marquee, scroll-triggered reveals, card tilt and spotlight, and color
-transitions on page changes and theme switching. See [DESIGN.md](DESIGN.md) (in Japanese) for
+main sections (`/about/`, `/news/`, `/community/`, `/dev/`, `/links/`). The design is a moonlit night-sakura theme with a light "dawn" variant: a starfield,
+falling petals, a glowing moon and sakura branch, hero entrance effects and count-ups,
+scroll-triggered reveals, and a moon-age readout in the footer. See [DESIGN.md](DESIGN.md) (in Japanese) for
 design details.
 
 ## Technical notes
@@ -33,10 +32,10 @@ design details.
   (`https://<name>.vercel.app/`) in a new tab. A search box and category chips filter the list.
 - News items are loaded in the browser from `news.json` (the source of truth, served as-is) and
   shown newest-first, up to 5 items. Formatting logic lives in `js/news-core.js`.
-- Shared foundations (theme switching, background effects, reveal effects, count-ups, parallax,
-  tilt, page-transition effects, Service Worker registration, and so on) are consolidated in
-  `js/common.js`; top-page search/filtering and news rendering are handled by `js/app.js`. The
-  theme toggle icon is SVG, not an emoji.
+- Shared foundations (theme switching, starfield and petal effects with an on/off toggle,
+  reveal effects, count-ups, moon-age readout, Service Worker registration, and so on) are
+  consolidated in `js/common.js`; top-page search/filtering and news rendering are handled by
+  `js/app.js`.
 - Links: X [@xx_mabu_xx](https://x.com/xx_mabu_xx), GitHub personal
   [i-mabu](https://github.com/i-mabu), GitHub org [mabu-works](https://github.com/mabu-works),
   GitHub org [mabu-bots](https://github.com/mabu-bots), GitHub org
@@ -64,7 +63,7 @@ design details.
 - `js/news-core.js` — pure logic for news formatting and theme resolution (tested)
 - `js/app.js` — top-page search/filtering and news rendering
 - `news.json` — news data (source of truth)
-- `sw.js` — Service Worker (caches same-origin GET requests; cache name `mabu-static-v4`)
+- `sw.js` — Service Worker (caches same-origin GET requests; cache name `mabu-static-v5`)
 - `manifest.webmanifest` — PWA manifest (name "まぶ（Mabu）個人サイト", short_name "まぶ", standalone)
 - `assets/icons/` — icons (192 / 512)
 - `tests/` — tests for pure logic and page structure (Node's built-in test runner)
