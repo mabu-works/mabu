@@ -192,7 +192,7 @@ test("v1.6.0: 月夜・夜桜デザインとライト切替が含まれる", () 
   assert.ok(css.includes('html[data-theme="light"]'));
   assert.ok(!/^\*\s/u.test(css));
   const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
-  assert.ok(sw.includes("mabu-static-v5"));
+  assert.ok(sw.includes("mabu-static-v6"));
   const servicesJs = fs.readFileSync(path.join(ROOT, "js/services.js"), "utf8");
   const newsCoreJs = fs.readFileSync(path.join(ROOT, "js/news-core.js"), "utf8");
   assert.ok(!(servicesJs.includes("const api =") && newsCoreJs.includes("const api =")));
@@ -209,5 +209,50 @@ test("クライアント資産に秘密情報パターンがない", () => {
   ]) {
     const t = fs.readFileSync(path.join(ROOT, f), "utf8");
     assert.ok(!/(api[_-]?key|secret|password|token)\s*[:=]\s*["'][^"']+/i.test(t), f);
+  }
+});
+test("v1.7.0: 定番ページ4件とsitemap・内部リンク・更新日", () => {
+  const slashPages = ["now", "uses", "colophon", "slashes"];
+  const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
+  for (const slug of slashPages) {
+    const htmlText = fs.readFileSync(path.join(ROOT, slug, "index.html"), "utf8");
+    assert.ok(htmlText.includes(`https://mabu.vercel.app/${slug}/`), slug);
+    assert.ok(htmlText.includes("/css/style.css"), slug);
+    assert.ok(htmlText.includes("/js/common.js"), slug);
+    assert.ok(htmlText.includes("skip-link"), slug);
+    assert.ok(htmlText.includes('datetime="2026-12-25"'), slug + " 更新日");
+    assert.ok(htmlText.includes('href="/slashes/"'), slug + " 索引へのリンク");
+    assert.ok(
+      !/[\u{1F300}-\u{1FAFF}]/u.test(htmlText.replace(/<!--[\s\S]*?-->/g, "")),
+      slug + " に絵文字",
+    );
+    assert.ok(sitemap.includes(`https://mabu.vercel.app/${slug}/`), slug + " sitemap");
+  }
+  const slashes = fs.readFileSync(path.join(ROOT, "slashes/index.html"), "utf8");
+  for (const slug of [
+    "about",
+    "now",
+    "uses",
+    "colophon",
+    "slashes",
+    "news",
+    "community",
+    "dev",
+    "links",
+  ]) {
+    assert.ok(slashes.includes(`href="/${slug}/"`), "索引から " + slug);
+  }
+  assert.ok(slashes.includes("https://www.slashpages.net/"), "出典");
+  const about = fs.readFileSync(path.join(ROOT, "about/index.html"), "utf8");
+  assert.ok(about.includes('href="/now/"'));
+  const index = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  assert.ok(index.includes('href="/slashes/"'), "トップのフッターから索引");
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
+  assert.equal(pkg.version, "1.7.0");
+  for (const readme of ["README.md", "README.ja.md"]) {
+    const text = fs.readFileSync(path.join(ROOT, readme), "utf8");
+    assert.ok(text.includes("v1.7.0"), readme);
+    assert.ok(!text.includes("no Git integration"), readme);
+    assert.ok(!text.includes("Git 連携なし"), readme);
   }
 });

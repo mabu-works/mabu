@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Colophon（サイトの作り方）｜戌月まぶ</title>
+    <meta name="description" content="戌月まぶ個人サイトの実装・デザイン・配信の記録。" />
+    <link rel="canonical" href="https://mabu.vercel.app/colophon/" />
+    <meta property="og:title" content="Colophon（サイトの作り方）｜戌月まぶ" />
+    <meta property="og:description" content="戌月まぶ個人サイトの実装・デザイン・配信の記録。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mabu.vercel.app/colophon/" />
+    <meta property="og:image" content="https://mabu.vercel.app/assets/icons/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" id="themeColor" content="#070b20" />
+    <link rel="icon" href="/assets/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
+    <script>
+      try {
+        if (localStorage.getItem("mabu-theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+          document.getElementById("themeColor").content = "#f7f1e6";
+        }
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="page-colophon">
+    <a class="skip skip-link" href="#main">本文へスキップ</a>
+    <div id="progress" aria-hidden="true"></div>
+    <div id="stars" aria-hidden="true"></div>
+    <canvas id="petals" aria-hidden="true"></canvas>
+    <header class="top">
+      <div class="wrap top-in">
+        <a class="brand" href="/#top"><img src="/assets/icons/icon-512.png" alt="" />戌月まぶ</a>
+        <button id="menuBtn" aria-label="メニューを開く" aria-expanded="false">☰</button>
+        <nav class="main" aria-label="メインナビゲーション">
+          <a href="/#about">About</a><a href="/#news">お知らせ</a
+          ><a href="/#services">Webサービス</a><a href="/#community">コミュニティ</a
+          ><a href="/#dev">その他の開発</a><a href="/#links">リンク集</a>
+        </nav>
+        <button id="fxBtn" class="fx-btn" aria-pressed="true">演出 オン</button>
+        <button
+          id="themeBtn"
+          class="fx-btn theme-btn"
+          aria-pressed="false"
+          aria-label="ライトテーマに切り替える"
+        >
+          ダーク
+        </button>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <nav class="crumb" aria-label="パンくず">
+        <a href="/">トップ</a><span>›</span><a href="/slashes/">Slashes</a><span>›</span
+        ><span aria-current="page">Colophon</span>
+      </nav>
+      <section id="colophon" class="reveal">
+        <div class="sec-head">
+          <span class="sec-no">/colophon</span>
+          <h2>Colophon<span class="en">COLOPHON</span></h2>
+        </div>
+        <div class="sec-rule"></div>
+        <p class="lead">このサイトの作り方</p>
+        <p class="slash-updated">最終更新：<time datetime="2026-12-25">2026年12月25日</time></p>
+        <div class="about slash-prose">
+          <p>
+            このサイトがどう作られているかの記録です。自己紹介は
+            <a href="/about/">About</a>、普段の道具全般は
+            <a href="/uses/">Uses</a> に分け、ここではサイトそのものの作り方だけを書きます。
+          </p>
+        </div>
+        <div class="duo slash-grid">
+          <div class="box">
+            <span class="moon-mini" aria-hidden="true"></span>
+            <h3>実装</h3>
+            <ul class="slash-list">
+              <li>素の HTML / CSS / JavaScript。ビルド工程はありません</li>
+              <li>外部フォント・ライブラリは使わず、システムの日本語フォントで表示します</li>
+              <li>
+                サービス一覧のデータは <code>js/services.js</code>、共通の土台は
+                <code>js/common.js</code> に集約しています
+              </li>
+              <li>テストと静的確認（内部リンク・構文など）を Node.js で回しています</li>
+            </ul>
+          </div>
+          <div class="box">
+            <span class="moon-mini" aria-hidden="true"></span>
+            <h3>デザイン</h3>
+            <ul class="slash-list">
+              <li>月夜・夜桜をモチーフにしたダークテーマが既定です</li>
+              <li>ライトテーマ「明け方の夜桜」へ切り替えられ、選択はブラウザに記憶されます</li>
+              <li>星空と舞う花びら、月齢表示などの演出はオン／オフできます</li>
+              <li>動きを減らす設定（prefers-reduced-motion）では演出を止めます</li>
+            </ul>
+          </div>
+          <div class="box">
+            <span class="moon-mini" aria-hidden="true"></span>
+            <h3>配信と PWA</h3>
+            <ul class="slash-list">
+              <li>Vercel で静的サイトとして配信しています</li>
+              <li>Service Worker とマニフェストによる PWA 対応で、ホーム画面へ追加できます</li>
+              <li>テーマと演出の選択は、このブラウザの中だけに保存されます</li>
+            </ul>
+          </div>
+          <div class="box">
+            <span class="moon-mini" aria-hidden="true"></span>
+            <h3>このページ群について</h3>
+            <p>
+              <a href="/now/">Now</a>・<a href="/uses/">Uses</a>・Colophon・<a href="/slashes/"
+                >Slashes</a
+              >
+              は、個人サイトの定番ページを予測可能な URL に置く「slash
+              pages」の慣習を参考に追加しました（考え方のみで、文章は自作です）。出典：
+              <a href="https://www.slashpages.net/" target="_blank" rel="noopener"
+                >slashpages.net</a
+              >
+            </p>
+            <div class="btns">
+              <a
+                class="btn sub"
+                href="https://github.com/mabu-works/mabu"
+                target="_blank"
+                rel="noopener"
+                >GitHub のリポジトリ</a
+              >
+            </div>
+          </div>
+        </div>
+        <p class="slash-note">
+          名前の見せ方は「戌月まぶ」（いぬつき まぶ、由来は「犬好きなまぶ」）を中心に、別名義「戌貓
+          まふ」を併記しています。
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p class="serif">戌月まぶ ／ Mabu</p>
+      <p>個人で Web サービスや Bot、アプリを作っている「まぶ」の個人サイト。</p>
+      <nav class="footer-nav" aria-label="フッターナビゲーション">
+        <a href="/">トップ</a><a href="/about/">About</a><a href="/news/">お知らせ</a
+        ><a href="/community/">コミュニティ</a><a href="/dev/">その他の開発</a
+        ><a href="/links/">リンク集</a><a href="/slashes/">Slashes</a>
+      </nav>
+      <p class="age" id="moonAge"></p>
+      <p>© <span data-year>2026</span> まぶ</p>
+    </footer>
+    <button id="toTop" aria-label="ページの先頭へ戻る">↑</button>
+    <script src="/js/services.js"></script>
+    <script src="/js/news-core.js"></script>
+    <script src="/js/common.js"></script>
+  </body>
+</html>

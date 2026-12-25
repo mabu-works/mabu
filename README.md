@@ -6,7 +6,7 @@ The personal portfolio site of the creator "Inutsuki Mabu" (戌月まぶ; also a
 
 | Item       | Details                                                         |
 | ---------- | --------------------------------------------------------------- |
-| Version    | v1.6.0                                                          |
+| Version    | v1.7.0                                                          |
 | Status     | Live                                                            |
 | URL        | https://mabu.vercel.app                                         |
 | Built with | Plain HTML / CSS / JavaScript (static site, no build step), PWA |
@@ -17,7 +17,8 @@ The personal portfolio site of the creator "Inutsuki Mabu" (戌月まぶ; also a
 The site brings together a catalog of the web services Mabu has built, an introduction to the
 Discord community "Mabu Saba", and a link collection. The top page carries every section, and
 there are also detail pages for the 25 web services (`/<slug>/`) and standalone pages for the
-main sections (`/about/`, `/news/`, `/community/`, `/dev/`, `/links/`). The design is a moonlit night-sakura theme with a light "dawn" variant: a starfield,
+main sections (`/about/`, `/news/`, `/community/`, `/dev/`, `/links/`), plus the slash pages
+(`/now/`, `/uses/`, `/colophon/`, `/slashes/`; see https://www.slashpages.net/ for the convention). The design is a moonlit night-sakura theme with a light "dawn" variant: a starfield,
 falling petals, a glowing moon and sakura branch, hero entrance effects and count-ups,
 scroll-triggered reveals, and a moon-age readout in the footer. See [DESIGN.md](DESIGN.md) (in Japanese) for
 design details.
@@ -57,13 +58,13 @@ design details.
 - `index.html` — top page
 - `css/` — stylesheets (`css/style.css`, layered as design tokens → base → layout → components)
 - `js/` — JavaScript (`js/common.js`, `js/app.js`, `js/services.js`, `js/news-core.js`)
-- `<slug>/index.html` — detail pages for the 25 web services and standalone section pages (`about/`, `news/`, `community/`, `dev/`, `links/`)
+- `<slug>/index.html` — detail pages for the 25 web services, standalone section pages (`about/`, `news/`, `community/`, `dev/`, `links/`), and slash pages (`now/`, `uses/`, `colophon/`, `slashes/`)
 - `js/common.js` — foundations shared by all pages
 - `js/services.js` — service catalog and section definitions, plus pure search/filter logic (tested)
 - `js/news-core.js` — pure logic for news formatting and theme resolution (tested)
 - `js/app.js` — top-page search/filtering and news rendering
 - `news.json` — news data (source of truth)
-- `sw.js` — Service Worker (caches same-origin GET requests; cache name `mabu-static-v5`)
+- `sw.js` — Service Worker (caches same-origin GET requests; cache name `mabu-static-v6`)
 - `manifest.webmanifest` — PWA manifest (name "まぶ（Mabu）個人サイト", short_name "まぶ", standalone)
 - `assets/icons/` — icons (192 / 512)
 - `tests/` — tests for pure logic and page structure (Node's built-in test runner)
@@ -77,8 +78,8 @@ npm run check   # static checks
 # formatting follows .prettierrc.json (Prettier) + .editorconfig
 ```
 
-No build is needed. Deployment is via the Vercel CLI only (no Git integration): run
-`vercel deploy --prod` in the project directory.
+No build is needed. The Vercel project is connected to this GitHub repository, so pushing to
+`main` triggers a production deployment. Do not push to `main` without a decision to publish.
 
 ## License
 

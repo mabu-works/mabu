@@ -6,7 +6,7 @@
 
 | 項目       | 内容                                                        |
 | ---------- | ----------------------------------------------------------- |
-| バージョン | v1.6.0                                                      |
+| バージョン | v1.7.0                                                      |
 | 状態       | 公開中                                                      |
 | 公開先     | https://mabu.vercel.app                                     |
 | 実装       | 素の HTML / CSS / JavaScript（ビルド不要の静的サイト）、PWA |
@@ -14,7 +14,7 @@
 
 ## 概要
 
-作った Web サービスの一覧、運営している Discord コミュニティ「まぶ鯖」の紹介、リンク集をまとめています。トップページに全セクションを載せたうえで、Webサービス25件の詳細ページ（`/<slug>/`）と主要セクションの独立ページ（`/about/`・`/news/`・`/community/`・`/dev/`・`/links/`）も用意しています。月夜・夜桜をモチーフにしたデザインで、ライトテーマ「明け方の夜桜」への切替、星空と舞う花びら、月と夜桜の枝、ヒーローの登場演出とカウントアップ、スクロール連動の出現、フッターの月齢表示などの演出を備えています。設計の詳細は [DESIGN.md](DESIGN.md) を参照してください。
+作った Web サービスの一覧、運営している Discord コミュニティ「まぶ鯖」の紹介、リンク集をまとめています。トップページに全セクションを載せたうえで、Webサービス25件の詳細ページ（`/<slug>/`）と主要セクションの独立ページ（`/about/`・`/news/`・`/community/`・`/dev/`・`/links/`）と、定番ページ（`/now/`・`/uses/`・`/colophon/`・`/slashes/`。慣習の出典は https://www.slashpages.net/ ）も用意しています。月夜・夜桜をモチーフにしたデザインで、ライトテーマ「明け方の夜桜」への切替、星空と舞う花びら、月と夜桜の枝、ヒーローの登場演出とカウントアップ、スクロール連動の出現、フッターの月齢表示などの演出を備えています。設計の詳細は [DESIGN.md](DESIGN.md) を参照してください。
 
 ## 技術メモ
 
@@ -33,13 +33,13 @@
 - `index.html` — トップページ
 - `css/` — スタイルシート（`css/style.css`、デザイントークン→ベース→レイアウト→コンポーネントの層構成）
 - `js/` — JavaScript（`js/common.js`・`js/app.js`・`js/services.js`・`js/news-core.js`）
-- `<slug>/index.html` — Webサービス25件の詳細ページと、セクション独立ページ（`about/`・`news/`・`community/`・`dev/`・`links/`）
+- `<slug>/index.html` — Webサービス25件の詳細ページ、セクション独立ページ（`about/`・`news/`・`community/`・`dev/`・`links/`）、定番ページ（`now/`・`uses/`・`colophon/`・`slashes/`）
 - `js/common.js` — 全ページ共通の土台
 - `js/services.js` — サービスカタログとセクション定義、検索・絞り込みの純粋ロジック（テスト対象）
 - `js/news-core.js` — お知らせ整形とテーマ解決の純粋ロジック（テスト対象）
 - `js/app.js` — トップページの検索・絞り込みとお知らせ描画
 - `news.json` — お知らせデータ（正本）
-- `sw.js` — Service Worker（同一オリジン GET をキャッシュ、キャッシュ名 `mabu-static-v5`）
+- `sw.js` — Service Worker（同一オリジン GET をキャッシュ、キャッシュ名 `mabu-static-v6`）
 - `manifest.webmanifest` — PWA マニフェスト（name「戌月まぶ個人サイト」、short_name「まぶ」、standalone）
 - `assets/icons/` — アイコン（192 / 512）
 - `tests/` — 純粋ロジックとページ構成のテスト（Node 標準テストランナー）
@@ -53,7 +53,7 @@ npm run check   # 静的確認
 # 整形は .prettierrc.json（Prettier）＋ .editorconfig が基準
 ```
 
-ビルドは不要です。Vercel へ CLI デプロイのみ（Git 連携なし）。プロジェクトディレクトリで `vercel deploy --prod` を実行します。
+ビルドは不要です。Vercel プロジェクトはこの GitHub リポジトリと Git 連携しており、`main` への push で本番デプロイが実行されます。本番反映の判断なしに `main` へ push しないでください。
 
 ## ライセンス
 

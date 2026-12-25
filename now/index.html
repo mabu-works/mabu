@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Now（いまの取り組み）｜戌月まぶ</title>
+    <meta
+      name="description"
+      content="戌月まぶがいま取り組んでいること（ATLAS・nightcalm・Webサービスなど）のまとめ。"
+    />
+    <link rel="canonical" href="https://mabu.vercel.app/now/" />
+    <meta property="og:title" content="Now（いまの取り組み）｜戌月まぶ" />
+    <meta
+      property="og:description"
+      content="戌月まぶがいま取り組んでいること（ATLAS・nightcalm・Webサービスなど）のまとめ。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mabu.vercel.app/now/" />
+    <meta property="og:image" content="https://mabu.vercel.app/assets/icons/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" id="themeColor" content="#070b20" />
+    <link rel="icon" href="/assets/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
+    <script>
+      try {
+        if (localStorage.getItem("mabu-theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+          document.getElementById("themeColor").content = "#f7f1e6";
+        }
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="page-now">
+    <a class="skip skip-link" href="#main">本文へスキップ</a>
+    <div id="progress" aria-hidden="true"></div>
+    <div id="stars" aria-hidden="true"></div>
+    <canvas id="petals" aria-hidden="true"></canvas>
+    <header class="top">
+      <div class="wrap top-in">
+        <a class="brand" href="/#top"><img src="/assets/icons/icon-512.png" alt="" />戌月まぶ</a>
+        <button id="menuBtn" aria-label="メニューを開く" aria-expanded="false">☰</button>
+        <nav class="main" aria-label="メインナビゲーション">
+          <a href="/#about">About</a><a href="/#news">お知らせ</a
+          ><a href="/#services">Webサービス</a><a href="/#community">コミュニティ</a
+          ><a href="/#dev">その他の開発</a><a href="/#links">リンク集</a>
+        </nav>
+        <button id="fxBtn" class="fx-btn" aria-pressed="true">演出 オン</button>
+        <button
+          id="themeBtn"
+          class="fx-btn theme-btn"
+          aria-pressed="false"
+          aria-label="ライトテーマに切り替える"
+        >
+          ダーク
+        </button>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <nav class="crumb" aria-label="パンくず">
+        <a href="/">トップ</a><span>›</span><a href="/slashes/">Slashes</a><span>›</span
+        ><span aria-current="page">Now</span>
+      </nav>
+      <section id="now" class="reveal">
+        <div class="sec-head">
+          <span class="sec-no">/now</span>
+          <h2>Now<span class="en">NOW</span></h2>
+        </div>
+        <div class="sec-rule"></div>
+        <p class="lead">いま取り組んでいること</p>
+        <p class="slash-updated">最終更新：<time datetime="2026-12-25">2026年12月25日</time></p>
+        <div class="about slash-prose">
+          <p>
+            いま取り組んでいることを、時点を切って置いておくページです。変わらない自己紹介は
+            <a href="/about/">About</a>、出来事の履歴は<a href="/news/">お知らせ</a
+            >に分けています。ここは更新日の時点の様子なので、時間が経っていたら古くなっている可能性があります。
+          </p>
+        </div>
+        <div class="duo slash-grid">
+          <div class="box">
+            <span class="moon-mini" aria-hidden="true"></span>
+            <h3>ATLAS</h3>
+            <p>
+              防災情報を届ける系統です。34種別の災害・インフラ情報を集約し、Discord Bot や Web
+              へ配信する形を育てています。
+            </p>
+            <div class="btns">
+              <a class="btn sub" href="https://bosai.vercel.app" target="_blank" rel="noopener"
+                >防災情報サイト「bosai」</a
+              >
+            </div>
+          </div>
+          <div class="box">
+            <span class="moon-mini" aria-hidden="true"></span>
+            <h3>nightcalm</h3>
+            <p>
+              夜凪鯖向けの Bot
+              群です。星燈・言ノ葉・紡言・影縫・月結の5体が稼働中で、読み上げや案内などを担っています。
+            </p>
+            <div class="btns">
+              <a class="btn sub" href="/community/">コミュニティ</a>
+            </div>
+          </div>
+          <div class="box">
+            <span class="moon-mini" aria-hidden="true"></span>
+            <h3>Webサービス25件</h3>
+            <p>
+              ブラウザだけで動く小さな道具や遊びを、このサイトにまとめています。気になったものから触れる形を保ちながら、手入れを続けています。
+            </p>
+            <div class="btns">
+              <a class="btn sub" href="/#services">Webサービス一覧</a>
+            </div>
+          </div>
+          <div class="box">
+            <span class="moon-mini" aria-hidden="true"></span>
+            <h3>Trasyi と運営</h3>
+            <p>
+              通学を支える Android アプリ「T.R.A.S.Y.I（Trasyi）」と、Discord
+              コミュニティ「まぶ鯖」「夜凪鯖」の運営も並行して進めています。
+            </p>
+            <div class="btns">
+              <a class="btn sub" href="/dev/">その他の開発</a>
+            </div>
+          </div>
+        </div>
+        <p class="slash-note">
+          このサイト自体も月夜・夜桜のデザインへ刷新したばかりで、定番ページ（<a href="/slashes/"
+            >Slashes</a
+          >）の整備を進めています。普段の道具は <a href="/uses/">Uses</a>、サイトの作り方は
+          <a href="/colophon/">Colophon</a> に分けています。
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p class="serif">戌月まぶ ／ Mabu</p>
+      <p>個人で Web サービスや Bot、アプリを作っている「まぶ」の個人サイト。</p>
+      <nav class="footer-nav" aria-label="フッターナビゲーション">
+        <a href="/">トップ</a><a href="/about/">About</a><a href="/news/">お知らせ</a
+        ><a href="/community/">コミュニティ</a><a href="/dev/">その他の開発</a
+        ><a href="/links/">リンク集</a><a href="/slashes/">Slashes</a>
+      </nav>
+      <p class="age" id="moonAge"></p>
+      <p>© <span data-year>2026</span> まぶ</p>
+    </footer>
+    <button id="toTop" aria-label="ページの先頭へ戻る">↑</button>
+    <script src="/js/services.js"></script>
+    <script src="/js/news-core.js"></script>
+    <script src="/js/common.js"></script>
+  </body>
+</html>
