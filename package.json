@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "npx --yes serve .",
-    "check": "node --check js/common.js",
+    "check": "node scripts/check.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "node --test tests/*.test.js"

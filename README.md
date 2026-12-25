@@ -37,15 +37,17 @@
 - `js/news-core.js` — お知らせ整形とテーマ解決の純粋ロジック（テスト対象）
 - `js/app.js` — トップページの検索・絞り込みとお知らせ描画
 - `news.json` — お知らせデータ（正本）
-- `sw.js` — Service Worker（同一オリジン GET をキャッシュ、キャッシュ名 `mabu-static-v2`）
+- `sw.js` — Service Worker（同一オリジン GET をキャッシュ、キャッシュ名 `mabu-static-v4`）
 - `manifest.webmanifest` — PWA マニフェスト（name「まぶ（Mabu）個人サイト」、short_name「まぶ」、standalone）
 - `assets/icons/` — アイコン（192 / 512）
 - `tests/` — 純粋ロジックとページ構成のテスト（Node 標準テストランナー）
+- `scripts/check.mjs` — 静的確認（構文・内部リンク・秘密情報パターン・テスト存在）
 
 ## 開発とデプロイ
 
 ```bash
 npm test        # テスト
+npm run check   # 静的確認
 # 整形は .prettierrc.json（Prettier）＋ .editorconfig が基準
 ```
 

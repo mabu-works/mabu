@@ -2,6 +2,14 @@
 
 更新履歴はこのファイルに記録します。
 
+## [Unreleased]
+
+### 修正
+
+- CIの静的確認を `scripts/check.mjs` へ拡張し、全JavaScriptの構文・内部リンク・manifestアイコン・Service Workerのprecache対象・テストファイルの存在・秘密情報パターンを確認するようにした（従来は `js/common.js` の構文のみで、`js/app.js` や `sw.js` の構文エラーが素通りしていた）。検出値はログへ出さず、ファイルと分類だけを報告する。
+- `.env` を `.gitignore` へ追加した（従来は `.env*.local` のみ）。
+- CIをNode 22（enginesの下限）と24のマトリクスにした。
+
 ## v1.5.0（2026-12-09）
 
 ### 追加
