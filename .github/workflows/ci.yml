@@ -31,6 +31,8 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: npm
       - run: npm ci
+      # 🔐 ロックを読む依存監査（空回り防止のためlockfile対象を明示）
+      - run: npm audit --package-lock-only --audit-level=low
       - run: npm run format:check
       - run: npm run check
       - run: npm test
