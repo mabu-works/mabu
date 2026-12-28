@@ -1,13 +1,17 @@
 {
   "name": "mabu",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "private": true,
   "scripts": {
-    "dev": "npx --yes serve .",
-    "check": "node scripts/check.mjs",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "test": "node --test tests/*.test.js"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "check": "node scripts/check.mjs && tsc --noEmit",
+    "lint": "eslint app components lib next.config.ts",
+    "format": "prettier --write \"app/**/*.{ts,tsx,css}\" \"components/**/*.tsx\" \"lib/**/*.ts\" \"tests/**/*.js\" \"scripts/*.mjs\" next.config.ts eslint.config.mjs package.json tsconfig.json",
+    "format:check": "prettier --check \"app/**/*.{ts,tsx,css}\" \"components/**/*.tsx\" \"lib/**/*.ts\" \"tests/**/*.js\" \"scripts/*.mjs\" next.config.ts eslint.config.mjs package.json tsconfig.json",
+    "test": "node --test tests/*.test.js",
+    "update-github": "node scripts/update-github.mjs"
   },
   "description": "戌月まぶ（Mabu）個人サイト｜Webサービス25件とコミュニティのまとめ",
   "homepage": "https://mabu.vercel.app",
@@ -24,6 +28,17 @@
     "npm": ">=10"
   },
   "devDependencies": {
-    "prettier": "3.10.3"
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "gts": "7.0.0",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   }
 }

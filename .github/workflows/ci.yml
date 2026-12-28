@@ -35,4 +35,6 @@ jobs:
       - run: npm audit --package-lock-only --audit-level=low
       - run: npm run format:check
       - run: npm run check
+      - run: npm run lint
       - run: npm test
+      - run: npm run build

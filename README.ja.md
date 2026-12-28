@@ -6,10 +6,10 @@
 
 | 項目       | 内容                                                        |
 | ---------- | ----------------------------------------------------------- |
-| バージョン | v2.1.0                                                      |
+| バージョン | v3.0.0                                                      |
 | 状態       | 公開中                                                      |
 | 公開先     | https://mabu.vercel.app                                     |
-| 実装       | 素の HTML / CSS / JavaScript（ビルド不要の静的サイト）、PWA |
+| 実装       | Next.js（App Router）／TypeScript、PWA |
 | 更新履歴   | [CHANGELOG.md](CHANGELOG.md)                                |
 
 ## 概要
@@ -18,10 +18,10 @@
 
 ## 技術メモ
 
-- ビルド不要の静的ファイル構成です。外部リソース（Web フォント・ライブラリ）は使わず、システムの日本語フォントスタックのみで表示します。
-- Web サービスのカード（25件・4カテゴリ）は `js/services.js` のデータが正本です。トップページのカードは各サービスの詳細ページ（`/<slug>/`、slug は各サービスのサブドメインと一致）へリンクし、詳細ページから各サービス（`https://<名前>.vercel.app/`）へ新しいタブでリンクします。検索ボックスとカテゴリチップで絞り込めます。
-- お知らせは `news.json`（そのまま配信される正本）をブラウザ側で読み込み、新しい順に直近5件まで表示します。整形ロジックは `js/news-core.js` です。
-- 共通の土台（テーマ切り替え・星空と花びらの演出とそのオン／オフ・出現演出・カウントアップ・月齢表示・Service Worker 登録など）は `js/common.js` に集約し、トップページ固有の検索・絞り込みとお知らせ描画は `js/app.js` が担います。
+- Next.js（App Router）と TypeScript（Google TypeScript Style Guide＋gts準拠）で実装しています。外部フォントは使わず、システムの日本語フォントスタックのみで表示します。GitHub表示とDiscord人数はサーバー側で取得して6時間再検証し、失敗時はスナップショット表示／人数非表示へ切り替えます。秘密のキーは使いません。
+- Web サービスのカード（25件・4カテゴリ）は `lib/services.ts` のデータが正本です。トップページのカードは各サービスの詳細ページ（`/<slug>/`、slug は各サービスのサブドメインと一致）へリンクし、詳細ページから各サービス（`https://<名前>.vercel.app/`）へ新しいタブでリンクします。検索ボックスとカテゴリチップで絞り込めます。
+- お知らせは `public/news.json`（そのまま配信される正本）からサーバー側で描画し、新しい順に直近5件まで表示します。整形ロジックは `lib/news.ts` です。
+- 共通の土台（テーマ切り替え・星空と花びらの演出とそのオン／オフ・出現演出・カウントアップ・月齢表示・コマンドパレット・ドックナビ・Service Worker 登録など）は `components/site-chrome.tsx` に集約し、トップページの作品エクスプローラーは `components/services-explorer.tsx` が担います。
 - リンク集: X [@xx_mabu_xx](https://x.com/xx_mabu_xx)、GitHub 個人 [i-mabu](https://github.com/i-mabu)、GitHub org [mabu-works](https://github.com/mabu-works)、GitHub org [mabu-bots](https://github.com/mabu-bots)、GitHub org [atlas-earth-signal](https://github.com/atlas-earth-signal)、GitHub org [trasyi](https://github.com/trasyi)。
 - コミュニティ「まぶ鯖」: 公式サイト https://mabusaba.vercel.app / 参加リンク https://discord.gg/GKkW4wCAVp / 公式 X [@mabu_saba](https://x.com/mabu_saba)。
 - コミュニティ「夜凪鯖」: 公式サイト https://yanagisaba.pages.dev（本番稼働中）。Bot 群 nightcalm は星燈・言ノ葉・紡言・影縫・月結の5体が稼働中。
@@ -30,30 +30,26 @@
 
 ## ファイル構成
 
-- `index.html` — トップページ
-- `css/` — スタイルシート（`css/style.css`、デザイントークン→ベース→レイアウト→コンポーネントの層構成）
-- `js/` — JavaScript（`js/common.js`・`js/app.js`・`js/services.js`・`js/news-core.js`）
-- `<slug>/index.html` — Webサービス25件の詳細ページ、セクション独立ページ（`about/`・`news/`・`community/`・`dev/`・`links/`）、定番ページ（`now/`・`uses/`・`colophon/`・`slashes/`）
-- `js/common.js` — 全ページ共通の土台
-- `js/services.js` — サービスカタログとセクション定義、検索・絞り込みの純粋ロジック（テスト対象）
-- `js/news-core.js` — お知らせ整形とテーマ解決の純粋ロジック（テスト対象）
-- `js/app.js` — トップページの検索・絞り込みとお知らせ描画
-- `news.json` — お知らせデータ（正本）
-- `sw.js` — Service Worker（同一オリジン GET をキャッシュ、キャッシュ名 `mabu-static-v8`）
-- `manifest.webmanifest` — PWA マニフェスト（name「戌月まぶ個人サイト」、short_name「まぶ」、standalone）
-- `assets/icons/` — アイコン（192 / 512）
+- `app/` — App Routerのページ（トップ、Webサービス25件の詳細、セクション・定番ページ、`not-found.tsx`、`globals.css`、メタデータ付きルートレイアウト）
+- `components/` — 共通枠、作品エクスプローラー、GitHub表示、Discord人数、お知らせ一覧、サービス詳細
+- `lib/` — サービスカタログ（`services.ts`、正本）、お知らせ整形（`news.ts`）、GitHub取得・整形（`github.ts`）、Discord人数（`discord.ts`）
+- `public/` — PWAマニフェスト、Service Worker（`sw.js`、キャッシュ名 `mabu-next-v1`）、アイコン、`news.json`、`github.json` スナップショット、`robots.txt`、`sitemap.xml`
 - `tests/` — 純粋ロジックとページ構成のテスト（Node 標準テストランナー）
 - `scripts/check.mjs` — 静的確認（構文・内部リンク・秘密情報パターン・テスト存在）
+- `scripts/update-github.mjs` — `public/github.json` スナップショットの再生成
 
 ## 開発とデプロイ
 
 ```bash
+npm run dev     # ローカル開発
+npm run build   # 本番ビルド
 npm test        # テスト
-npm run check   # 静的確認
+npm run check   # 静的確認＋型検査
+npm run lint    # ESLint（gts）
 # 整形は .prettierrc.json（Prettier）＋ .editorconfig が基準
 ```
 
-ビルドは不要です。Vercel プロジェクトはこの GitHub リポジトリと Git 連携しており、`main` への push で本番デプロイが実行されます。本番反映の判断なしに `main` へ push しないでください。
+`npm run build` で本番ビルドします。Vercel プロジェクトはこの GitHub リポジトリと Git 連携しており、`main` への push で本番デプロイが実行されます。本番反映の判断なしに `main` へ push しないでください。
 
 ## ライセンス
 
