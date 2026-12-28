@@ -192,7 +192,7 @@ test("v1.6.0: 月夜・夜桜デザインとライト切替が含まれる", () 
   assert.ok(css.includes('html[data-theme="light"]'));
   assert.ok(!/^\*\s/u.test(css));
   const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
-  assert.ok(sw.includes("mabu-static-v6"));
+  assert.ok(sw.includes("mabu-static-v7"));
   const servicesJs = fs.readFileSync(path.join(ROOT, "js/services.js"), "utf8");
   const newsCoreJs = fs.readFileSync(path.join(ROOT, "js/news-core.js"), "utf8");
   assert.ok(!(servicesJs.includes("const api =") && newsCoreJs.includes("const api =")));
@@ -248,11 +248,36 @@ test("v1.7.0: 定番ページ4件とsitemap・内部リンク・更新日", () =
   const index = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   assert.ok(index.includes('href="/slashes/"'), "トップのフッターから索引");
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
-  assert.equal(pkg.version, "1.7.0");
+  assert.equal(pkg.version, "2.0.0");
   for (const readme of ["README.md", "README.ja.md"]) {
     const text = fs.readFileSync(path.join(ROOT, readme), "utf8");
-    assert.ok(text.includes("v1.7.0"), readme);
+    assert.ok(text.includes("v2.0.0"), readme);
     assert.ok(!text.includes("no Git integration"), readme);
     assert.ok(!text.includes("Git 連携なし"), readme);
+  }
+});
+
+test("v2.0.0: 本格UI（パレット・ドック・ベントー・エクスプローラー）", () => {
+  const t = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  for (const id of [
+    "featured",
+    "favFilter",
+    "serviceSort",
+    "viewGrid",
+    "viewList",
+    "tickerTrack",
+  ]) {
+    assert.ok(t.includes(id), id);
+  }
+  const common = fs.readFileSync(path.join(ROOT, "js/common.js"), "utf8");
+  for (const fn of ["initPalette", "initDock", "initSpotlight", "initHeaderState"]) {
+    assert.ok(common.includes(fn), fn);
+  }
+  const app = fs.readFileSync(path.join(ROOT, "js/app.js"), "utf8");
+  assert.ok(app.includes("mabu-favorites"));
+  assert.ok(app.includes("initTicker"));
+  const css = fs.readFileSync(path.join(ROOT, "css/style.css"), "utf8");
+  for (const cls of [".bento-card", ".palette-overlay", ".dock", ".fav-star", ".list-view"]) {
+    assert.ok(css.includes(cls), cls);
   }
 });

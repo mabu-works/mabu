@@ -151,6 +151,10 @@
           fill="#070b20"
         />
       </svg>
+      <p class="hero-vertical" aria-hidden="true">月夜に咲く、夜桜の庭</p>
+      <div class="hero-ticker" aria-hidden="true">
+        <div class="ticker-track" id="tickerTrack"></div>
+      </div>
       <p class="scroll-hint" aria-hidden="true">SCROLL</p>
     </div>
     <main class="wrap" id="main">
@@ -195,6 +199,59 @@
         </div>
         <p class="section-more"><a href="/about/">About のページ →</a></p>
       </section>
+      <section id="featured" class="reveal">
+        <div class="sec-head">
+          <span class="sec-no">特</span>
+          <h2>注目の制作<span class="en">FEATURED WORKS</span></h2>
+        </div>
+        <div class="sec-rule"></div>
+        <div class="bento">
+          <a
+            class="bento-card bento-wide"
+            href="https://bosai.vercel.app"
+            target="_blank"
+            rel="noopener"
+          >
+            <span class="bento-tag">防災情報</span>
+            <h3>ATLAS ／ bosai</h3>
+            <p>
+              地震・天気など34種別の防災情報を集約し、ひと目で今の状況が分かる形で届ける系統です。
+            </p>
+            <span class="bento-more">bosai.vercel.app →</span>
+          </a>
+          <a class="bento-card" href="https://yanagisaba.pages.dev" target="_blank" rel="noopener">
+            <span class="bento-tag">コミュニティ</span>
+            <h3>夜凪 ／ nightcalm</h3>
+            <p>月夜と夜桜のDiscordコミュニティと、星燈・影縫・月結・言ノ葉・紡言のBot群。</p>
+            <span class="bento-more">yanagisaba.pages.dev →</span>
+          </a>
+          <a class="bento-card" href="https://sabalang.vercel.app" target="_blank" rel="noopener">
+            <span class="bento-tag">開発言語</span>
+            <h3>SabaLang</h3>
+            <p>Discord Bot専用言語。安全な既定値の上で、少ないコードでBotを作れます。</p>
+            <span class="bento-more">sabalang.vercel.app →</span>
+          </a>
+          <a
+            class="bento-card"
+            href="https://aurorasauce.vercel.app"
+            target="_blank"
+            rel="noopener"
+          >
+            <span class="bento-tag">開発言語</span>
+            <h3>aurorasauce</h3>
+            <p>料理レシピ風に書けるプログラミング言語。プレイグラウンドでその場で試せます。</p>
+            <span class="bento-more">aurorasauce.vercel.app →</span>
+          </a>
+          <a class="bento-card" href="#services">
+            <span class="bento-tag">Webサービス25件</span>
+            <h3>ブラウザだけで動く道具箱</h3>
+            <p>
+              くらし・画像づくり・占い・遊びまで、インストールも登録も不要。下のエクスプローラーで探せます。
+            </p>
+            <span class="bento-more">一覧を見る ↓</span>
+          </a>
+        </div>
+      </section>
       <section id="news" class="reveal">
         <div class="sec-head">
           <span class="sec-no">弐</span>
@@ -229,6 +286,21 @@
             <button type="button" class="chip" data-f="asobi" aria-pressed="false">
               抽選・ゲーム・遊び
             </button>
+            <button type="button" class="chip chip-fav" id="favFilter" aria-pressed="false">
+              ★ お気に入り
+            </button>
+          </div>
+          <label class="sortbox"
+            ><span hidden>並び替え</span
+            ><select id="serviceSort" aria-label="並び替え">
+              <option value="default">おすすめ順</option>
+              <option value="name">名前順</option>
+              <option value="fav">お気に入り優先</option>
+            </select></label
+          >
+          <div class="viewtoggle" role="group" aria-label="表示形式">
+            <button type="button" id="viewGrid" class="on" aria-pressed="true">格子</button>
+            <button type="button" id="viewList" aria-pressed="false">一覧</button>
           </div>
           <label class="search"
             ><span hidden>サービス名で検索</span

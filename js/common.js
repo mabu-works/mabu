@@ -218,24 +218,24 @@ function initMenu() {
   });
 }
 
-// 🪟 スクロールで静かに現れる
+// 🪟 スクロールで静かに現れる（アンカー直接表示でも取りこぼさない）
 function initReveal() {
-  const els = document.querySelectorAll(".reveal");
-  if (reducedMotion || !("IntersectionObserver" in window)) {
+  const els = [...document.querySelectorAll(".reveal")];
+  if (reducedMotion) {
     els.forEach((el) => el.classList.add("in"));
     return;
   }
-  const io = new IntersectionObserver(
-    (es) =>
-      es.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add("in");
-          io.unobserve(e.target);
-        }
-      }),
-    { threshold: 0.12 },
-  );
-  els.forEach((el) => io.observe(el));
+  const check = () => {
+    els.forEach((el) => {
+      if (el.classList.contains("in")) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92) el.classList.add("in");
+    });
+  };
+  window.addEventListener("scroll", check, { passive: true });
+  window.addEventListener("resize", check);
+  check();
+  window.setTimeout(check, 350);
 }
 
 // 🧭 現在地ナビの強調
@@ -315,6 +315,196 @@ function registerServiceWorker() {
   }
 }
 
+// 🔎 コマンドパレット（⌘K / Ctrl+K。全ページ共通、サービスと定番ページへ即移動）
+const PALETTE_PAGES = [
+  ["トップ", "/", "home"],
+  ["About", "/about/", "自己紹介"],
+  ["お知らせ", "/news/", "news"],
+  ["コミュニティ", "/community/", "discord まぶ鯖 夜凪"],
+  ["その他の開発", "/dev/", "bot android atlas"],
+  ["リンク集", "/links/", "links"],
+  ["Now（いま）", "/now/", "now"],
+  ["Uses（道具）", "/uses/", "uses"],
+  ["Colophon（作り方）", "/colophon/", "colophon"],
+  ["Slashes（索引）", "/slashes/", "slashes"],
+];
+function initPalette() {
+  const header = document.querySelector(".top-in");
+  if (!header) return;
+  const trigger = document.createElement("button");
+  trigger.id = "paletteBtn";
+  trigger.className = "palette-btn";
+  trigger.type = "button";
+  trigger.innerHTML = "<span>探す</span><kbd>⌘K</kbd>";
+  trigger.setAttribute("aria-label", "検索パレットを開く（Ctrl+K）");
+  const menuBtn = document.getElementById("menuBtn");
+  header.insertBefore(trigger, menuBtn || null);
+
+  const overlay = document.createElement("div");
+  overlay.className = "palette-overlay";
+  overlay.hidden = true;
+  overlay.innerHTML =
+    '<div class="palette" role="dialog" aria-modal="true" aria-label="検索パレット">' +
+    '<input id="paletteInput" type="search" placeholder="サービス・ページ名で探す" autocomplete="off" aria-label="検索">' +
+    '<ul id="paletteList" role="listbox"></ul>' +
+    '<p class="palette-hint">↑↓ 選択　Enter 移動　Esc 閉じる</p></div>';
+  document.body.appendChild(overlay);
+  const input = overlay.querySelector("#paletteInput");
+  const list = overlay.querySelector("#paletteList");
+  let entries = [];
+  let active = 0;
+  function buildEntries() {
+    entries = PALETTE_PAGES.map(([name, href, keys]) => ({ name, href, keys, kind: "ページ" }));
+    if (window.MabuData) {
+      window.MabuData.SERVICES.forEach((svc) =>
+        entries.push({
+          name: svc.name,
+          href: "/" + svc.slug + "/",
+          keys: svc.slug + " " + svc.description,
+          kind: "サービス",
+        }),
+      );
+    }
+  }
+  function render() {
+    const q = input.value.trim().toLowerCase();
+    const hits = entries
+      .filter((e) => !q || (e.name + " " + e.keys).toLowerCase().includes(q))
+      .slice(0, 9);
+    list.textContent = "";
+    active = Math.min(active, Math.max(0, hits.length - 1));
+    hits.forEach((hit, i) => {
+      const li = document.createElement("li");
+      li.className = i === active ? "active" : "";
+      li.setAttribute("role", "option");
+      li.innerHTML = "";
+      const name = document.createElement("span");
+      name.textContent = hit.name;
+      const kind = document.createElement("small");
+      kind.textContent = hit.kind + "　" + hit.href;
+      li.append(name, kind);
+      li.addEventListener("click", () => {
+        window.location.href = hit.href;
+      });
+      list.appendChild(li);
+    });
+    if (!hits.length) {
+      const li = document.createElement("li");
+      li.className = "palette-empty";
+      li.textContent = "見つかりませんでした";
+      list.appendChild(li);
+    }
+    return hits;
+  }
+  let currentHits = [];
+  function open() {
+    buildEntries();
+    overlay.hidden = false;
+    document.body.classList.add("palette-open");
+    input.value = "";
+    active = 0;
+    currentHits = render();
+    input.focus();
+  }
+  function close() {
+    overlay.hidden = true;
+    document.body.classList.remove("palette-open");
+    trigger.focus();
+  }
+  trigger.addEventListener("click", open);
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) close();
+  });
+  input.addEventListener("input", () => {
+    active = 0;
+    currentHits = render();
+  });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      active = Math.min(active + 1, currentHits.length - 1);
+      currentHits = render();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      active = Math.max(active - 1, 0);
+      currentHits = render();
+    } else if (e.key === "Enter" && currentHits[active]) {
+      window.location.href = currentHits[active].href;
+    } else if (e.key === "Escape") {
+      close();
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (overlay.hidden) open();
+      else close();
+    } else if (e.key === "/" && overlay.hidden) {
+      const tag = document.activeElement && document.activeElement.tagName;
+      const search = document.getElementById("serviceSearch");
+      if (search && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+        e.preventDefault();
+        search.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+        search.focus({ preventScroll: true });
+      }
+    }
+  });
+}
+
+// 📱 スマホ用ドックナビ（主要導線を親指の届く位置へ）
+function initDock() {
+  const dock = document.createElement("nav");
+  dock.className = "dock";
+  dock.setAttribute("aria-label", "モバイルナビゲーション");
+  const items = [
+    ["トップ", "/"],
+    ["制作", "/#services"],
+    ["探す", null],
+    ["About", "/about/"],
+    ["リンク", "/links/"],
+  ];
+  items.forEach(([label, href]) => {
+    if (href) {
+      const a = document.createElement("a");
+      a.href = href;
+      a.textContent = label;
+      if (window.location.pathname === href) a.classList.add("now");
+      dock.appendChild(a);
+    } else {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.addEventListener("click", () => {
+        const trigger = document.getElementById("paletteBtn");
+        if (trigger) trigger.click();
+      });
+      dock.appendChild(b);
+    }
+  });
+  document.body.appendChild(dock);
+}
+
+// ✨ カードのスポットライト（ポインタ位置に月明かり）
+function initSpotlight() {
+  if (reducedMotion || !window.matchMedia("(pointer: fine)").matches) return;
+  document.addEventListener("pointermove", (e) => {
+    const card = e.target.closest && e.target.closest(".card, .bento-card, .box");
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--mx", e.clientX - rect.left + "px");
+    card.style.setProperty("--my", e.clientY - rect.top + "px");
+  });
+}
+
+// 🧭 スクロールでヘッダーを締める
+function initHeaderState() {
+  const header = document.querySelector("header.top");
+  if (!header) return;
+  const update = () => header.classList.toggle("scrolled", window.scrollY > 24);
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initStars();
   initFx();
@@ -326,5 +516,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initCountUp();
   initMoonAge();
   initYear();
+  initPalette();
+  initDock();
+  initSpotlight();
+  initHeaderState();
   registerServiceWorker();
 });

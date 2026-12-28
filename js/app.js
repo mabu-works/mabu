@@ -16,43 +16,94 @@ function el(tag, className, text) {
   return node;
 }
 
-// 🧩 サービスカードの生成・絞り込み・検索（トップ）
+// 🧩 サービスカードの生成・絞り込み・検索・お気に入り・並び替え（トップ）
+function loadFavorites() {
+  try {
+    return new Set(JSON.parse(localStorage.getItem("mabu-favorites") || "[]"));
+  } catch (e) {
+    return new Set();
+  }
+}
 function initServices() {
   const grid = document.getElementById("serviceGrid");
   if (!grid || !window.MabuData) return;
   const count = document.getElementById("serviceCount");
   const empty = document.getElementById("serviceEmpty");
   const search = document.getElementById("serviceSearch");
+  const sort = document.getElementById("serviceSort");
+  const favBtn = document.getElementById("favFilter");
   let filter = "all";
+  let favOnly = false;
+  const favorites = loadFavorites();
+  function saveFavorites() {
+    try {
+      localStorage.setItem("mabu-favorites", JSON.stringify([...favorites]));
+    } catch (e) {
+      // 💡 保存できなくても画面上の切替は効かせる
+    }
+  }
   function render() {
     const query = search ? search.value : "";
     const result = window.MabuData.groupVisibleServices(window.MabuData.SERVICES, filter, query);
-    grid.textContent = "";
+    let items = [];
     result.groups.forEach((group) => {
-      group.services.forEach((service) => {
-        const card = el("a", "card");
-        card.setAttribute("href", "/" + service.slug + "/");
-        card.style.setProperty("--acc", CATEGORY_COLORS[service.category] || "#f4c2d7");
-        card.appendChild(el("span", "cat", group.category.label));
-        card.appendChild(el("h3", null, service.name));
-        card.appendChild(el("p", null, service.description));
-        const foot = el("span", "foot");
-        foot.appendChild(el("span", "url", service.urlLabel));
-        foot.appendChild(el("span", "more", "詳細 →"));
-        card.appendChild(foot);
-        grid.appendChild(card);
+      group.services.forEach((service) => items.push({ service, label: group.category.label }));
+    });
+    if (favOnly) items = items.filter((x) => favorites.has(x.service.slug));
+    if (sort && sort.value === "name") {
+      items.sort((a, b) => a.service.name.localeCompare(b.service.name, "ja"));
+    } else if (sort && sort.value === "fav") {
+      items.sort(
+        (a, b) => Number(favorites.has(b.service.slug)) - Number(favorites.has(a.service.slug)),
+      );
+    }
+    grid.textContent = "";
+    items.forEach(({ service, label }, index) => {
+      const card = el("a", "card");
+      card.setAttribute("href", "/" + service.slug + "/");
+      card.style.setProperty("--acc", CATEGORY_COLORS[service.category] || "#f4c2d7");
+      card.style.setProperty("--i", String(Math.min(index, 12)));
+      const top = el("span", "card-top");
+      top.appendChild(el("span", "cat", label));
+      top.appendChild(el("span", "card-no", String(index + 1).padStart(2, "0")));
+      card.appendChild(top);
+      card.appendChild(el("h3", null, service.name));
+      card.appendChild(el("p", null, service.description));
+      const foot = el("span", "foot");
+      foot.appendChild(el("span", "url", service.urlLabel));
+      foot.appendChild(el("span", "more", "詳細 →"));
+      card.appendChild(foot);
+      const fav = el("button", "fav-star", favorites.has(service.slug) ? "★" : "☆");
+      fav.type = "button";
+      fav.setAttribute("aria-pressed", String(favorites.has(service.slug)));
+      fav.setAttribute(
+        "aria-label",
+        service.name +
+          (favorites.has(service.slug) ? "をお気に入りから外す" : "をお気に入りに追加"),
+      );
+      fav.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (favorites.has(service.slug)) favorites.delete(service.slug);
+        else favorites.add(service.slug);
+        saveFavorites();
+        render();
       });
+      card.appendChild(fav);
+      grid.appendChild(card);
     });
     if (count) {
       count.textContent = "";
       count.appendChild(document.createTextNode("全 "));
-      const total = el("b", null, String(window.MabuData.SERVICES.length));
-      count.appendChild(total);
+      count.appendChild(el("b", null, String(window.MabuData.SERVICES.length)));
       count.appendChild(document.createTextNode(" 件中 "));
-      count.appendChild(el("b", null, String(result.visibleCount)));
+      count.appendChild(el("b", null, String(items.length)));
       count.appendChild(document.createTextNode(" 件を表示中"));
+      if (favorites.size) {
+        count.appendChild(document.createTextNode("（★ " + favorites.size + " 件）"));
+      }
     }
-    if (empty) empty.classList.toggle("show", result.visibleCount === 0);
+    if (empty) empty.classList.toggle("show", items.length === 0);
   }
   document.querySelectorAll(".chip[data-f]").forEach((chip) => {
     chip.addEventListener("click", () => {
@@ -64,8 +115,52 @@ function initServices() {
       render();
     });
   });
+  if (favBtn) {
+    favBtn.addEventListener("click", () => {
+      favOnly = !favOnly;
+      favBtn.classList.toggle("on", favOnly);
+      favBtn.setAttribute("aria-pressed", String(favOnly));
+      render();
+    });
+  }
   if (search) search.addEventListener("input", render);
+  if (sort) sort.addEventListener("change", render);
+  const viewGrid = document.getElementById("viewGrid");
+  const viewList = document.getElementById("viewList");
+  function setView(list) {
+    grid.classList.toggle("list-view", list);
+    if (viewGrid) {
+      viewGrid.classList.toggle("on", !list);
+      viewGrid.setAttribute("aria-pressed", String(!list));
+    }
+    if (viewList) {
+      viewList.classList.toggle("on", list);
+      viewList.setAttribute("aria-pressed", String(list));
+    }
+    try {
+      localStorage.setItem("mabu-view", list ? "list" : "grid");
+    } catch (e) {
+      // 💡 保存できなくても切替は効かせる
+    }
+  }
+  if (viewGrid) viewGrid.addEventListener("click", () => setView(false));
+  if (viewList) viewList.addEventListener("click", () => setView(true));
+  try {
+    if (localStorage.getItem("mabu-view") === "list") setView(true);
+  } catch (e) {
+    // 💡 既定は格子表示
+  }
   render();
+}
+
+// 🎞️ ヒーロー下部のサービス名ティッカー
+function initTicker() {
+  const track = document.getElementById("tickerTrack");
+  if (!track || !window.MabuData) return;
+  const names = window.MabuData.SERVICES.map((s) => s.name);
+  const line = names.join("　✦　") + "　✦　";
+  track.appendChild(el("span", null, line));
+  track.appendChild(el("span", null, line));
 }
 
 // 🗞️ お知らせの描画（news.json が正本）
@@ -112,5 +207,6 @@ function initNews() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initServices();
+  initTicker();
   initNews();
 });

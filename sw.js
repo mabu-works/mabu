@@ -1,5 +1,5 @@
 // 📦 まぶ個人サイト Service Worker: 同一オリジンGETをキャッシュ
-const CACHE_NAME = "mabu-static-v6";
+const CACHE_NAME = "mabu-static-v7";
 const CORE_ASSETS = [
   "./",
   "./index.html",
