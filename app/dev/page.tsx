@@ -36,7 +36,7 @@ export default function DevPage() {
           防災情報の「ATLAS」は、34種別の情報を集約し、Discord Bot や Web
           へ配信する系統です。通学支援の Android
           アプリ「T.R.A.S.Y.I（Trasyi）」も公開しています。Bot
-          群の運用サーバーは ConoHa の1台（mabu、2GB）です。コードは GitHub
+          群の運用サーバーは ConoHa の1台（mabu、4GB）です。コードは GitHub
           で公開しています。
         </p>
         <div className="btns">
