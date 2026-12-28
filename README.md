@@ -6,7 +6,7 @@ The personal portfolio site of the creator "Inutsuki Mabu" (戌月まぶ; also a
 
 | Item       | Details                                                         |
 | ---------- | --------------------------------------------------------------- |
-| Version    | v2.0.0                                                          |
+| Version    | v2.1.0                                                          |
 | Status     | Live                                                            |
 | URL        | https://mabu.vercel.app                                         |
 | Built with | Plain HTML / CSS / JavaScript (static site, no build step), PWA |
@@ -64,7 +64,7 @@ design details.
 - `js/news-core.js` — pure logic for news formatting and theme resolution (tested)
 - `js/app.js` — top-page search/filtering and news rendering
 - `news.json` — news data (source of truth)
-- `sw.js` — Service Worker (caches same-origin GET requests; cache name `mabu-static-v7`)
+- `sw.js` — Service Worker (caches same-origin GET requests; cache name `mabu-static-v8`)
 - `manifest.webmanifest` — PWA manifest (name "まぶ（Mabu）個人サイト", short_name "まぶ", standalone)
 - `assets/icons/` — icons (192 / 512)
 - `tests/` — tests for pure logic and page structure (Node's built-in test runner)

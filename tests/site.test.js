@@ -192,7 +192,7 @@ test("v1.6.0: 月夜・夜桜デザインとライト切替が含まれる", () 
   assert.ok(css.includes('html[data-theme="light"]'));
   assert.ok(!/^\*\s/u.test(css));
   const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
-  assert.ok(sw.includes("mabu-static-v7"));
+  assert.ok(sw.includes("mabu-static-v8"));
   const servicesJs = fs.readFileSync(path.join(ROOT, "js/services.js"), "utf8");
   const newsCoreJs = fs.readFileSync(path.join(ROOT, "js/news-core.js"), "utf8");
   assert.ok(!(servicesJs.includes("const api =") && newsCoreJs.includes("const api =")));
@@ -248,10 +248,10 @@ test("v1.7.0: 定番ページ4件とsitemap・内部リンク・更新日", () =
   const index = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   assert.ok(index.includes('href="/slashes/"'), "トップのフッターから索引");
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
-  assert.equal(pkg.version, "2.0.0");
+  assert.equal(pkg.version, "2.1.0");
   for (const readme of ["README.md", "README.ja.md"]) {
     const text = fs.readFileSync(path.join(ROOT, readme), "utf8");
-    assert.ok(text.includes("v2.0.0"), readme);
+    assert.ok(text.includes("v2.1.0"), readme);
     assert.ok(!text.includes("no Git integration"), readme);
     assert.ok(!text.includes("Git 連携なし"), readme);
   }
@@ -280,4 +280,59 @@ test("v2.0.0: 本格UI（パレット・ドック・ベントー・エクスプ�
   for (const cls of [".bento-card", ".palette-overlay", ".dock", ".fav-star", ".list-view"]) {
     assert.ok(css.includes(cls), cls);
   }
+});
+
+test("v2.1.0: GitHub動的表示の整形ロジック", () => {
+  const gh = require("../js/github-core.js");
+  const repos = [
+    gh.normalizeRepo({
+      full_name: "i-mabu/a",
+      name: "a",
+      owner: { login: "i-mabu" },
+      html_url: "https://github.com/i-mabu/a",
+      description: "説明",
+      language: "TypeScript",
+      stargazers_count: 3,
+      forks_count: 1,
+      pushed_at: "2026-12-28T00:00:00Z",
+    }),
+    gh.normalizeRepo({
+      full_name: "mabu-bots/b",
+      name: "b",
+      owner: { login: "mabu-bots" },
+      html_url: "https://github.com/mabu-bots/b",
+      language: "Python",
+      stargazers_count: 0,
+      forks_count: 0,
+      archived: true,
+      pushed_at: "2026-12-27T00:00:00Z",
+    }),
+    gh.normalizeRepo(null),
+  ].filter(Boolean);
+  assert.equal(repos.length, 2);
+  const summary = gh.summarizeRepos(repos);
+  assert.equal(summary.repoCount, 2);
+  assert.equal(summary.totalStars, 3);
+  assert.equal(gh.topRecentRepos(repos, 8).length, 1);
+  assert.equal(gh.languageBreakdown(repos)[0].percent, 50);
+  assert.equal(
+    gh.formatRelative("2026-12-28T00:00:00Z", Date.parse("2026-12-28T03:00:00Z")),
+    "3時間前",
+  );
+  const event = gh.normalizeEvent({
+    type: "ReleaseEvent",
+    repo: { name: "i-mabu/sabalang" },
+    payload: { release: { tag_name: "v0.33.0" } },
+    created_at: "2026-12-27T00:00:00Z",
+  });
+  assert.equal(event.label, "リリース");
+  assert.equal(event.detail, "v0.33.0");
+  assert.equal(gh.isFreshCache({ fetchedAt: 1000 }, 1000 + 60 * 1000), true);
+  assert.equal(gh.isFreshCache({ fetchedAt: 1000 }, 1000 + gh.GITHUB_CACHE_TTL_MS + 1), false);
+  const snapshot = JSON.parse(fs.readFileSync(path.join(ROOT, "github.json"), "utf8"));
+  assert.ok(snapshot.summary.repoCount > 0);
+  assert.ok(Array.isArray(snapshot.repos) && snapshot.repos.length > 0);
+  const index = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  assert.ok(index.includes('id="githubLive"'));
+  assert.ok(index.includes("data-discord-invite"));
 });

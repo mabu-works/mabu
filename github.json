@@ -1,0 +1,342 @@
+{
+  "generatedAt": "2026-12-28T05:47:10.671Z",
+  "user": {
+    "login": "i-mabu",
+    "followers": 0,
+    "publicRepos": 18,
+    "createdAt": "2026-11-15T04:09:00Z"
+  },
+  "summary": {
+    "repoCount": 49,
+    "totalStars": 0,
+    "totalForks": 0,
+    "latestPushAt": "2026-12-28T04:56:16Z"
+  },
+  "repos": [
+    {
+      "fullName": "i-mabu/nightcalm-sabalang",
+      "name": "nightcalm-sabalang",
+      "owner": "i-mabu",
+      "url": "https://github.com/i-mabu/nightcalm-sabalang",
+      "description": "🌙 SabaLangで書いたnightcalm 5体の試作（本番置き換え用ではない）",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "archived": false,
+      "fork": false,
+      "pushedAt": "2026-12-28T04:56:16Z",
+      "updatedAt": "2026-12-25T07:47:29Z"
+    },
+    {
+      "fullName": "mabu-bots/logbot",
+      "name": "logbot",
+      "owner": "mabu-bots",
+      "url": "https://github.com/mabu-bots/logbot",
+      "description": "📜 種別ごとに通知先を設定できるDiscordログ専用Bot。VC通話時間の計測付き",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "archived": false,
+      "fork": false,
+      "pushedAt": "2026-12-28T04:50:40Z",
+      "updatedAt": "2026-12-23T02:42:39Z"
+    },
+    {
+      "fullName": "trasyi/trasyi",
+      "name": "trasyi",
+      "owner": "trasyi",
+      "url": "https://github.com/trasyi/trasyi",
+      "description": "🚃 乗車状態・GPS・到着推定を共有する列車位置共有システム（hub＋Web＋Android）",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "archived": false,
+      "fork": false,
+      "pushedAt": "2026-12-28T04:39:20Z",
+      "updatedAt": "2026-12-23T03:37:52Z"
+    },
+    {
+      "fullName": "i-mabu/touwa-editor",
+      "name": "touwa-editor",
+      "owner": "i-mabu",
+      "url": "https://github.com/i-mabu/touwa-editor",
+      "description": "📝 ローカル完結型デスクトップコードエディタ「Touwa Editor」",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "archived": false,
+      "fork": false,
+      "pushedAt": "2026-12-28T04:26:23Z",
+      "updatedAt": "2026-12-23T02:39:51Z"
+    },
+    {
+      "fullName": "kigaketto/mihari",
+      "name": "mihari",
+      "owner": "kigaketto",
+      "url": "https://github.com/kigaketto/mihari",
+      "description": "👀 きがけっと みはり — Windowsの地味に困る瞬間を見張る小道具集（画面共有セーフモード、コピペ事故番人、PC犯人探しなど10道具）",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "archived": false,
+      "fork": false,
+      "pushedAt": "2026-12-28T04:25:15Z",
+      "updatedAt": "2026-12-24T07:24:10Z"
+    },
+    {
+      "fullName": "kigaketto/tsudoi",
+      "name": "tsudoi",
+      "owner": "kigaketto",
+      "url": "https://github.com/kigaketto/tsudoi",
+      "description": "🎙️ きがけっと つどい — Discord・配信・創作の小道具集（権限シミュレーター、Embedプレビュー、表記ゆれチェックなど10道具、オフラインHTML）",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "archived": false,
+      "fork": false,
+      "pushedAt": "2026-12-28T04:25:11Z",
+      "updatedAt": "2026-12-25T07:19:13Z"
+    },
+    {
+      "fullName": "i-mabu/oshikatsu",
+      "name": "oshikatsu",
+      "owner": "i-mabu",
+      "url": "https://github.com/i-mabu/oshikatsu",
+      "description": "💖 VTuber推し活Androidアプリ「よる推し活」。配信予定と記念日をまとめて管理",
+      "language": "Kotlin",
+      "stars": 0,
+      "forks": 0,
+      "archived": false,
+      "fork": false,
+      "pushedAt": "2026-12-28T04:13:26Z",
+      "updatedAt": "2026-12-23T03:37:07Z"
+    },
+    {
+      "fullName": "kigaketto/urakata",
+      "name": "urakata",
+      "owner": "kigaketto",
+      "url": "https://github.com/kigaketto/urakata",
+      "description": "🛠️ きがけっと うらかた — 開発・運用の小道具集（.env差分、Cron日本語変換、ログ要約、Webhook受け皿など10道具）",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "archived": false,
+      "fork": false,
+      "pushedAt": "2026-12-28T04:08:46Z",
+      "updatedAt": "2026-12-24T07:25:24Z"
+    },
+    {
+      "fullName": "kigaketto/totonoe",
+      "name": "totonoe",
+      "owner": "kigaketto",
+      "url": "https://github.com/kigaketto/totonoe",
+      "description": "🗂️ きがけっと ととのえ — ファイル送信前チェック、文字化け復元、画像・PDF小道具などのファイル道具箱（8道具）",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "archived": false,
+      "fork": false,
+      "pushedAt": "2026-12-28T04:08:37Z",
+      "updatedAt": "2026-12-24T07:24:28Z"
+    },
+    {
+      "fullName": "i-mabu/aurorasauce",
+      "name": "aurorasauce",
+      "owner": "i-mabu",
+      "url": "https://github.com/i-mabu/aurorasauce",
+      "description": "🍅 オーロラソースをテーマにした学習用の小さなプログラミング言語処理系",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "archived": false,
+      "fork": false,
+      "pushedAt": "2026-12-28T04:06:58Z",
+      "updatedAt": "2026-12-25T12:49:42Z"
+    },
+    {
+      "fullName": "atlas-earth-signal/atlasbot",
+      "name": "atlasbot",
+      "owner": "atlas-earth-signal",
+      "url": "https://github.com/atlas-earth-signal/atlasbot",
+      "description": "🤖 地震・津波・気象などの防災情報をDiscordへ配信するATLAS Bot",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "archived": false,
+      "fork": false,
+      "pushedAt": "2026-12-28T04:00:11Z",
+      "updatedAt": "2026-12-23T03:37:41Z"
+    },
+    {
+      "fullName": "i-mabu/nightcalm",
+      "name": "nightcalm",
+      "owner": "i-mabu",
+      "url": "https://github.com/i-mabu/nightcalm",
+      "description": "🌙 Discord Bot 5体（星燈・影縫・月結・言ノ葉・紡言）のスイート nightcalm",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "archived": false,
+      "fork": false,
+      "pushedAt": "2026-12-28T03:59:38Z",
+      "updatedAt": "2026-12-23T03:38:05Z"
+    }
+  ],
+  "starred": [],
+  "languages": [
+    {
+      "language": "TypeScript",
+      "count": 22,
+      "percent": 50
+    },
+    {
+      "language": "Python",
+      "count": 12,
+      "percent": 27.3
+    },
+    {
+      "language": "JavaScript",
+      "count": 3,
+      "percent": 6.8
+    },
+    {
+      "language": "Kotlin",
+      "count": 2,
+      "percent": 4.5
+    },
+    {
+      "language": "Java",
+      "count": 2,
+      "percent": 4.5
+    },
+    {
+      "language": "HTML",
+      "count": 1,
+      "percent": 2.3
+    }
+  ],
+  "releases": [
+    {
+      "repo": "i-mabu/sabalang",
+      "tag": "v0.33.0",
+      "name": "v0.33.0",
+      "url": "https://github.com/i-mabu/sabalang/releases/tag/v0.33.0",
+      "publishedAt": "2026-12-27T13:09:54Z",
+      "prerelease": false
+    },
+    {
+      "repo": "i-mabu/aurorasauce",
+      "tag": "v2.70.0",
+      "name": "v2.70.0",
+      "url": "https://github.com/i-mabu/aurorasauce/releases/tag/v2.70.0",
+      "publishedAt": "2026-12-26T05:56:30Z",
+      "prerelease": false
+    },
+    {
+      "repo": "i-mabu/mojule",
+      "tag": "v2.53.0",
+      "name": "v2.53.0",
+      "url": "https://github.com/i-mabu/mojule/releases/tag/v2.53.0",
+      "publishedAt": "2026-12-25T11:52:26Z",
+      "prerelease": false
+    },
+    {
+      "repo": "i-mabu/touwa-editor",
+      "tag": "v1.114.0",
+      "name": "v1.114.0",
+      "url": "https://github.com/i-mabu/touwa-editor/releases/tag/v1.114.0",
+      "publishedAt": "2026-12-25T11:35:26Z",
+      "prerelease": false
+    },
+    {
+      "repo": "mabu-works/mabu",
+      "tag": "v1.7.0",
+      "name": "mabu v1.7.0",
+      "url": "https://github.com/mabu-works/mabu/releases/tag/v1.7.0",
+      "publishedAt": "2026-12-25T06:35:59Z",
+      "prerelease": false
+    }
+  ],
+  "events": [
+    {
+      "type": "CreateEvent",
+      "label": "作成",
+      "repo": "i-mabu/sabanpu",
+      "url": "https://github.com/i-mabu/sabanpu",
+      "detail": "branch",
+      "createdAt": "2026-12-27T05:36:28Z"
+    },
+    {
+      "type": "PullRequestEvent",
+      "label": "プルリクエスト",
+      "repo": "i-mabu/nightcalm-sabalang",
+      "url": "https://github.com/i-mabu/nightcalm-sabalang",
+      "detail": "merged",
+      "createdAt": "2026-12-28T04:56:16Z"
+    },
+    {
+      "type": "PullRequestEvent",
+      "label": "プルリクエスト",
+      "repo": "i-mabu/nightcalm-sabalang",
+      "url": "https://github.com/i-mabu/nightcalm-sabalang",
+      "detail": "opened",
+      "createdAt": "2026-12-28T04:55:38Z"
+    },
+    {
+      "type": "CreateEvent",
+      "label": "作成",
+      "repo": "mabu-bots/invite-tracker-bot",
+      "url": "https://github.com/mabu-bots/invite-tracker-bot",
+      "detail": "branch",
+      "createdAt": "2026-12-26T16:50:23Z"
+    },
+    {
+      "type": "PullRequestEvent",
+      "label": "プルリクエスト",
+      "repo": "i-mabu/nightcalm-sabalang",
+      "url": "https://github.com/i-mabu/nightcalm-sabalang",
+      "detail": "merged",
+      "createdAt": "2026-12-28T04:52:30Z"
+    },
+    {
+      "type": "PullRequestEvent",
+      "label": "プルリクエスト",
+      "repo": "mabu-bots/logbot",
+      "url": "https://github.com/mabu-bots/logbot",
+      "detail": "merged",
+      "createdAt": "2026-12-28T04:50:40Z"
+    },
+    {
+      "type": "PullRequestEvent",
+      "label": "プルリクエスト",
+      "repo": "i-mabu/nightcalm-sabalang",
+      "url": "https://github.com/i-mabu/nightcalm-sabalang",
+      "detail": "opened",
+      "createdAt": "2026-12-28T04:50:28Z"
+    },
+    {
+      "type": "PullRequestEvent",
+      "label": "プルリクエスト",
+      "repo": "mabu-bots/logbot",
+      "url": "https://github.com/mabu-bots/logbot",
+      "detail": "opened",
+      "createdAt": "2026-12-28T04:48:28Z"
+    },
+    {
+      "type": "PullRequestEvent",
+      "label": "プルリクエスト",
+      "repo": "mabu-bots/logbot",
+      "url": "https://github.com/mabu-bots/logbot",
+      "detail": "merged",
+      "createdAt": "2026-12-28T04:41:49Z"
+    },
+    {
+      "type": "PullRequestEvent",
+      "label": "プルリクエスト",
+      "repo": "i-mabu/nightcalm-sabalang",
+      "url": "https://github.com/i-mabu/nightcalm-sabalang",
+      "detail": "merged",
+      "createdAt": "2026-12-28T04:41:28Z"
+    }
+  ]
+}

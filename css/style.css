@@ -2129,3 +2129,192 @@ html[data-theme="light"] {
     white-space: nowrap;
   }
 }
+
+/* 🐙 GitHub動的表示とDiscord人数 */
+.github-live {
+  opacity: 0.55;
+  transition: opacity 0.4s ease;
+}
+.github-live.loaded {
+  opacity: 1;
+}
+.gh-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.gh-stat {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  background: var(--line-soft);
+  text-align: center;
+}
+.gh-stat b {
+  display: block;
+  font-size: 28px;
+  line-height: 1.2;
+}
+.gh-stat span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.gh-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+.gh-panel {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 18px;
+  background: var(--line-soft);
+}
+.gh-panel h3,
+.gh-subhead {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+.gh-subhead {
+  margin-top: 22px;
+}
+.gh-lang {
+  margin-bottom: 10px;
+}
+.gh-lang-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.gh-lang-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--line-soft);
+  overflow: hidden;
+}
+.gh-lang-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--sakura, #f4c2d7), #c9b8f5);
+}
+.gh-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+.gh-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  align-items: baseline;
+}
+.gh-list a {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--line);
+  overflow-wrap: anywhere;
+}
+.gh-list a:hover {
+  border-bottom-style: solid;
+}
+.gh-event-label {
+  font-size: 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 1px 8px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.gh-detail,
+.gh-when {
+  color: var(--muted);
+  font-size: 12px;
+}
+.gh-when {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.gh-repos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+.gh-repo {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  background: var(--line-soft);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+.gh-repo:hover {
+  transform: translateY(-2px);
+  border-color: var(--sakura, #f4c2d7);
+}
+.gh-repo h3 {
+  margin: 6px 0;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.gh-repo p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.gh-repo-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.gh-repo-foot {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.gh-note {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 14px;
+}
+.discord-counts {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.discord-counts li {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  color: var(--muted);
+  background: var(--line-soft);
+}
+.discord-counts span {
+  color: var(--text);
+}
+@media (max-width: 640px) {
+  .gh-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gh-repos {
+    grid-template-columns: 1fr;
+  }
+}

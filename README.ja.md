@@ -6,7 +6,7 @@
 
 | 項目       | 内容                                                        |
 | ---------- | ----------------------------------------------------------- |
-| バージョン | v2.0.0                                                      |
+| バージョン | v2.1.0                                                      |
 | 状態       | 公開中                                                      |
 | 公開先     | https://mabu.vercel.app                                     |
 | 実装       | 素の HTML / CSS / JavaScript（ビルド不要の静的サイト）、PWA |
@@ -39,7 +39,7 @@
 - `js/news-core.js` — お知らせ整形とテーマ解決の純粋ロジック（テスト対象）
 - `js/app.js` — トップページの検索・絞り込みとお知らせ描画
 - `news.json` — お知らせデータ（正本）
-- `sw.js` — Service Worker（同一オリジン GET をキャッシュ、キャッシュ名 `mabu-static-v7`）
+- `sw.js` — Service Worker（同一オリジン GET をキャッシュ、キャッシュ名 `mabu-static-v8`）
 - `manifest.webmanifest` — PWA マニフェスト（name「戌月まぶ個人サイト」、short_name「まぶ」、standalone）
 - `assets/icons/` — アイコン（192 / 512）
 - `tests/` — 純粋ロジックとページ構成のテスト（Node 標準テストランナー）
