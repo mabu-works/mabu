@@ -6,10 +6,10 @@ The personal portfolio site of the creator "Inutsuki Mabu" (戌月まぶ; also a
 
 | Item       | Details                                                         |
 | ---------- | --------------------------------------------------------------- |
-| Version    | v1.7.0                                                          |
+| Version    | v3.0.0                                                          |
 | Status     | Live                                                            |
 | URL        | https://mabu.vercel.app                                         |
-| Built with | Plain HTML / CSS / JavaScript (static site, no build step), PWA |
+| Built with | Next.js (App Router) / TypeScript, PWA |
 | Changelog  | [CHANGELOG.md](CHANGELOG.md) (in Japanese)                      |
 
 ## Overview
@@ -25,18 +25,21 @@ design details.
 
 ## Technical notes
 
-- A static file layout with no build step. No external resources (web fonts or libraries) are
-  used; text renders with the system Japanese font stack only.
+- Built with Next.js (App Router) and TypeScript (Google TypeScript Style Guide + gts).
+  No external fonts are used; text renders with the system Japanese font stack only.
+  The GitHub section and Discord member counts are fetched on the server with 6-hour
+  revalidation, falling back to a bundled snapshot (or hiding the counts) on failure.
+  No secret keys are used.
 - The web-service cards (25 services in 4 categories) are sourced from the data in
-  `js/services.js`. Cards on the top page link to each service's detail page (`/<slug>/`, where
+  `lib/services.ts`. Cards on the top page link to each service's detail page (`/<slug>/`, where
   the slug matches the service's subdomain), and detail pages link out to each service
   (`https://<name>.vercel.app/`) in a new tab. A search box and category chips filter the list.
-- News items are loaded in the browser from `news.json` (the source of truth, served as-is) and
-  shown newest-first, up to 5 items. Formatting logic lives in `js/news-core.js`.
+- News items come from `public/news.json` (the source of truth, also served as-is) and are
+  rendered on the server, newest-first, up to 5 items. Formatting logic lives in `lib/news.ts`.
 - Shared foundations (theme switching, starfield and petal effects with an on/off toggle,
-  reveal effects, count-ups, moon-age readout, Service Worker registration, and so on) are
-  consolidated in `js/common.js`; top-page search/filtering and news rendering are handled by
-  `js/app.js`.
+  reveal effects, count-ups, moon-age readout, command palette, dock navigation, Service
+  Worker registration, and so on) are consolidated in `components/site-chrome.tsx`; the
+  top-page works explorer lives in `components/services-explorer.tsx`.
 - Links: X [@xx_mabu_xx](https://x.com/xx_mabu_xx), GitHub personal
   [i-mabu](https://github.com/i-mabu), GitHub org [mabu-works](https://github.com/mabu-works),
   GitHub org [mabu-bots](https://github.com/mabu-bots), GitHub org
@@ -55,26 +58,26 @@ design details.
 
 ## Layout
 
-- `index.html` — top page
-- `css/` — stylesheets (`css/style.css`, layered as design tokens → base → layout → components)
-- `js/` — JavaScript (`js/common.js`, `js/app.js`, `js/services.js`, `js/news-core.js`)
-- `<slug>/index.html` — detail pages for the 25 web services, standalone section pages (`about/`, `news/`, `community/`, `dev/`, `links/`), and slash pages (`now/`, `uses/`, `colophon/`, `slashes/`)
-- `js/common.js` — foundations shared by all pages
-- `js/services.js` — service catalog and section definitions, plus pure search/filter logic (tested)
-- `js/news-core.js` — pure logic for news formatting and theme resolution (tested)
-- `js/app.js` — top-page search/filtering and news rendering
-- `news.json` — news data (source of truth)
-- `sw.js` — Service Worker (caches same-origin GET requests; cache name `mabu-static-v6`)
-- `manifest.webmanifest` — PWA manifest (name "まぶ（Mabu）個人サイト", short_name "まぶ", standalone)
-- `assets/icons/` — icons (192 / 512)
+- `app/` — App Router pages (top page, 25 service detail pages, section and slash pages,
+  `not-found.tsx`, `globals.css`, root layout with metadata)
+- `components/` — shared chrome, works explorer, GitHub section, Discord counts, news list,
+  service detail
+- `lib/` — service catalog (`services.ts`, source of truth), news logic (`news.ts`), GitHub
+  fetching/formatting (`github.ts`), Discord counts (`discord.ts`)
+- `public/` — PWA manifest, Service Worker (`sw.js`, cache name `mabu-next-v1`), icons,
+  `news.json`, `github.json` snapshot, `robots.txt`, `sitemap.xml`
 - `tests/` — tests for pure logic and page structure (Node's built-in test runner)
 - `scripts/check.mjs` — static checks (syntax, internal links, secret patterns, test presence)
+- `scripts/update-github.mjs` — regenerates the `public/github.json` snapshot
 
 ## Development and deployment
 
 ```bash
+npm run dev     # local development
+npm run build   # production build
 npm test        # tests
-npm run check   # static checks
+npm run check   # static checks + type check
+npm run lint    # ESLint (gts)
 # formatting follows .prettierrc.json (Prettier) + .editorconfig
 ```
 
