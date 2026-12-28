@@ -25,7 +25,7 @@
 - リンク集: X [@xx_mabu_xx](https://x.com/xx_mabu_xx)、GitHub 個人 [i-mabu](https://github.com/i-mabu)、GitHub org [mabu-works](https://github.com/mabu-works)、GitHub org [mabu-bots](https://github.com/mabu-bots)、GitHub org [atlas-earth-signal](https://github.com/atlas-earth-signal)、GitHub org [trasyi](https://github.com/trasyi)。
 - コミュニティ「まぶ鯖」: 公式サイト https://mabusaba.vercel.app / 参加リンク https://discord.gg/GKkW4wCAVp / 公式 X [@mabu_saba](https://x.com/mabu_saba)。
 - コミュニティ「夜凪鯖」: 公式サイト https://yanagisaba.pages.dev（本番稼働中）。Bot 群 nightcalm は星燈・言ノ葉・紡言・影縫・月結の5体が稼働中。
-- その他の開発: ATLAS（34種別の災害・インフラ情報を集約）、Android アプリ T.R.A.S.Y.I（Trasyi）v1.1.1（GitHub Release 公開、ハブ v1.1.1 稼働中）。運用サーバーは ConoHa 1台（mabu、2GB）。
+- その他の開発: ATLAS（34種別の災害・インフラ情報を集約）、Android アプリ T.R.A.S.Y.I（Trasyi）v1.1.1（GitHub Release 公開、ハブ v1.1.1 稼働中）。運用サーバーは ConoHa 1台（mabu、4GB）。
 - テーマはダーク／ライトの手動切り替え（localStorage の `mabu-theme` に保存、旧構成と互換）。`prefers-reduced-motion` 環境では演出を止め、内容を最初から表示します。
 
 ## ファイル構成

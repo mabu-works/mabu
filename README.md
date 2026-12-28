@@ -51,7 +51,7 @@ design details.
   The nightcalm bot group runs five bots: 星燈, 言ノ葉, 紡言, 影縫, and 月結.
 - Other development: ATLAS (aggregating 34 kinds of disaster and infrastructure information)
   and the Android app T.R.A.S.Y.I (Trasyi) v1.1.1 (published as a GitHub Release, hub v1.1.1
-  running). The operations server is a single ConoHa instance (mabu, 2 GB).
+  running). The operations server is a single ConoHa instance (mabu, 4 GB).
 - The theme is a manual dark/light toggle (stored in localStorage under `mabu-theme`,
   compatible with the previous layout). Under `prefers-reduced-motion`, effects are stopped and
   content is shown from the start.

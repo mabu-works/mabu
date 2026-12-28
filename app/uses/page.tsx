@@ -59,7 +59,7 @@ export default function UsesPage() {
             <ul className="slash-list">
               <li>Vercel（このサイトと Webサービスの配信）</li>
               <li>Cloudflare Pages（夜凪 公式サイトの配信）</li>
-              <li>ConoHa のサーバー1台（mabu、2GB。Bot 群の運用）</li>
+              <li>ConoHa のサーバー1台（mabu、4GB。Bot 群の運用）</li>
             </ul>
           </div>
           <div className="box">

@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### 修正
+
+- 運用サーバーの表記を現行構成へ直した（ConoHa 1台 mabu、2GB→4GB。トップ・その他の開発・uses・README英日）。
+
 ### 変更
 
 - Next.jsへ移行した（v3.0.0）。静的構成（素のHTML/CSS/JavaScript）からNext.js（App Router）＋TypeScript（Google TypeScript Style Guide＋gts準拠）へ作り替え、全URL・全ページ・Webサービス25件の詳細ページ・PWA・本格UI・動的表示を維持した。GitHub表示と公開Discordサーバーの人数はサーバー側取得＋6時間再検証にし、取得失敗時はスナップショット表示／人数非表示へ切り替える。秘密のキーは使わない。Service Workerのキャッシュ名を `mabu-next-v1` に刷新した。アイコンはGitHubプロフィール画像（i-mabu）に差し替え、ファビコン・PWA・ヘッダー・プロフィール表示へ反映した。旧静的版は移行前コミットから戻せる。
