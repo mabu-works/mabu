@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### 追加
+
+- 静的確認（`scripts/check.mjs`）へMarkdownの相対リンク切れ検査を追加した（外部URL・アンカーは対象外。サイト表示・コードの挙動は変更なし）。
+
 ### 修正
 
 - 運用サーバーの表記を現行構成へ直した（ConoHa 1台 mabu、2GB→4GB。トップ・その他の開発・uses・README英日）。

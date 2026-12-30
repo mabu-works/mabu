@@ -135,6 +135,15 @@ for (const file of files) {
       failures.push(`${relative}: JSONとして読めません`);
     }
   }
+  if (file.endsWith('.md')) {
+    // 🔗 Markdownの相対リンク切れを検査する（外部URL・アンカーは対象外）
+    for (const match of text.matchAll(/\[[^\]]*\]\(([^)]+)\)/g)) {
+      const reference = match[1].trim().replace(/^<|>$/g, '').split(/\s+/)[0];
+      if (!referenceExists(file, reference)) {
+        failures.push(`${relative}: 参照先がありません (${reference})`);
+      }
+    }
+  }
   if (file.endsWith('.html') || file.endsWith('.tsx')) {
     const references = [];
     for (const match of text.matchAll(
