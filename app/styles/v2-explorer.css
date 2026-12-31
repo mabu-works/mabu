@@ -1,0 +1,316 @@
+/* 🧩 ベントー特集 */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+.bento-card {
+  position: relative;
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius);
+  padding: 30px;
+  min-height: 210px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      520px 260px at var(--mx, 85%) var(--my, -10%),
+      rgba(244, 194, 215, 0.16),
+      transparent 62%
+    ),
+    var(--glass);
+  backdrop-filter: blur(14px);
+  transition:
+    transform 0.35s,
+    border-color 0.35s;
+}
+.bento-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--sakura);
+}
+.bento-wide {
+  grid-column: span 4;
+}
+.bento-card::after {
+  content: '';
+  position: absolute;
+  right: -34px;
+  top: -34px;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 38% 34%,
+    rgba(255, 253, 240, 0.85),
+    rgba(232, 201, 138, 0.28) 58%,
+    transparent 72%
+  );
+  opacity: 0.75;
+  pointer-events: none;
+}
+.bento-tag {
+  align-self: flex-start;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--gold-ink);
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  padding: 3px 13px;
+  background: var(--glass);
+}
+.bento-card h3 {
+  font-family: var(--serif);
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: 0.06em;
+  margin: 18px 0 8px;
+}
+.bento-card p {
+  color: var(--muted);
+  margin: 0;
+  max-width: 34em;
+}
+.bento-more {
+  margin-top: auto;
+  padding-top: 20px;
+  color: var(--sakura-ink);
+  font-size: 13.5px;
+  letter-spacing: 0.06em;
+}
+
+/* 🧭 作品エクスプローラー */
+.tools {
+  position: sticky;
+  top: 92px;
+  z-index: 20;
+  border: 1px solid var(--glass-line);
+  background: var(--header-bg);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow: 0 16px 40px rgba(2, 4, 18, 0.3);
+}
+.sortbox select {
+  background: var(--input-bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.sortbox select option {
+  color: #222;
+}
+.viewtoggle {
+  display: inline-flex;
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  padding: 3px;
+  background: var(--glass);
+}
+.viewtoggle button {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.viewtoggle button.on {
+  background: var(--sakura);
+  color: var(--on-sakura);
+  font-weight: 700;
+}
+.grid {
+  grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+  gap: 18px;
+}
+.card {
+  border-radius: var(--radius);
+  background:
+    radial-gradient(
+      340px 220px at var(--mx, 90%) var(--my, -10%),
+      color-mix(in srgb, var(--acc, var(--sakura)) 18%, transparent),
+      transparent 64%
+    ),
+    var(--glass);
+  backdrop-filter: blur(12px);
+  animation: cardIn 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.card-no {
+  font-family: var(--serif);
+  color: var(--faint);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+}
+.fav-star {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-line);
+  background: var(--glass);
+  color: var(--gold-ink);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: 0.25s;
+  z-index: 2;
+}
+.fav-star:hover {
+  transform: scale(1.14) rotate(12deg);
+  border-color: var(--gold);
+}
+.card .foot {
+  padding-right: 44px;
+}
+.grid.list-view {
+  grid-template-columns: 1fr;
+}
+.grid.list-view .card {
+  display: grid;
+  grid-template-columns: 190px 1fr auto;
+  align-items: center;
+  column-gap: 26px;
+  padding: 18px 64px 18px 26px;
+}
+.grid.list-view .card-top {
+  grid-row: span 2;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.grid.list-view .card h3 {
+  margin: 0;
+}
+.grid.list-view .card p {
+  min-height: 0;
+}
+.grid.list-view .card .foot {
+  grid-row: span 2;
+  margin: 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  padding-right: 0;
+}
+.grid.list-view .fav-star {
+  bottom: 50%;
+  transform: translateY(50%);
+}
+.grid.list-view .fav-star:hover {
+  transform: translateY(50%) scale(1.14);
+}
+
+/* 🔎 コマンドパレット */
+body.palette-open {
+  overflow: hidden;
+}
+.palette-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(4, 6, 20, 0.62);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12svh 18px 18px;
+}
+.palette-overlay[hidden] {
+  display: none;
+}
+.palette {
+  width: min(620px, 100%);
+  border: 1px solid var(--glass-line);
+  border-radius: 24px;
+  background: var(--header-bg);
+  backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: paletteIn 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes paletteIn {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.palette input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--glass-line);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 18px;
+  padding: 20px 24px;
+  outline: none;
+}
+.palette ul {
+  list-style: none;
+  margin: 0;
+  padding: 10px;
+  max-height: 46svh;
+  overflow: auto;
+}
+.palette li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 18px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  color: var(--text-soft);
+}
+.palette li small {
+  color: var(--faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.palette li.active {
+  background: var(--panel2);
+  color: var(--sakura-ink);
+}
+.palette-hint {
+  margin: 0;
+  padding: 10px 24px 16px;
+  color: var(--faint);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+

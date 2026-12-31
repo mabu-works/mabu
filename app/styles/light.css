@@ -1,0 +1,198 @@
+/* 🌅 ライトテーマ「明け方の夜桜」（ダーク既定、切替で data-theme="light"） */
+html[data-theme='light'] {
+  --bg: #f7f1e6;
+  --bg2: #fbf6ec;
+  --panel: rgba(255, 255, 255, 0.58);
+  --panel2: rgba(229, 139, 180, 0.1);
+  --line: rgba(176, 106, 140, 0.38);
+  --line-soft: rgba(176, 106, 140, 0.2);
+  --text: #3d2c3a;
+  --muted: #6f5a68;
+  --faint: #8a7180;
+  --sakura: #f0a8c6;
+  --sakura-deep: #d96f9e;
+  --gold: #d9b26a;
+  --moon: #f3e5c0;
+  --text-soft: #4d3a48;
+  --sakura-ink: #b83e74;
+  --gold-ink: #96690f;
+  --on-sakura: #3d1628;
+  --header-bg: rgba(251, 246, 236, 0.8);
+  --input-bg: rgba(255, 255, 255, 0.66);
+  --totop-bg: rgba(251, 246, 236, 0.9);
+  --nav-mobile-bg: rgba(251, 246, 236, 0.97);
+}
+html[data-theme='light'] body {
+  background:
+    radial-gradient(
+      1100px 640px at 84% -12%,
+      rgba(255, 214, 165, 0.6) 0,
+      transparent 56%
+    ),
+    radial-gradient(
+      900px 560px at -6% 26%,
+      rgba(244, 194, 215, 0.42) 0,
+      transparent 55%
+    ),
+    radial-gradient(
+      1000px 700px at 110% 78%,
+      rgba(201, 184, 245, 0.34) 0,
+      transparent 55%
+    ),
+    linear-gradient(180deg, #e9ecf8, var(--bg2) 46%, #f6ead9);
+}
+html[data-theme='light'] ::selection {
+  background: rgba(229, 139, 180, 0.38);
+}
+html[data-theme='light'] #stars {
+  opacity: 0.16;
+}
+html[data-theme='light'] #stars i {
+  background: #c98aa9;
+}
+html[data-theme='light'] #progress {
+  box-shadow: 0 0 10px rgba(217, 111, 158, 0.55);
+}
+html[data-theme='light'] .brand img,
+html[data-theme='light'] .profile-card img {
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 0 18px rgba(229, 139, 180, 0.35);
+}
+html[data-theme='light'] .moon {
+  opacity: 0.88;
+  background: radial-gradient(
+    circle at 38% 34%,
+    #fffdf4,
+    #f3e5c0 55%,
+    #e6d3a3 82%,
+    #d8bd85
+  );
+  box-shadow: 0 0 54px 16px rgba(255, 214, 165, 0.42);
+}
+html[data-theme='light'] .moon-wrap::before {
+  background: radial-gradient(
+    circle,
+    rgba(255, 214, 165, 0.38) 0,
+    rgba(255, 214, 165, 0.14) 42%,
+    transparent 68%
+  );
+}
+html[data-theme='light'] .cloud {
+  background: rgba(255, 255, 255, 0.62);
+}
+html[data-theme='light'] .branch path {
+  stroke: #6b4a5a;
+}
+html[data-theme='light'] .branch g:first-of-type {
+  fill: #f2a9c6;
+}
+html[data-theme='light'] .branch g:last-of-type {
+  fill: #ffd3e4;
+}
+html[data-theme='light'] .hills path:first-child {
+  fill: #ecdbe8;
+  opacity: 0.6;
+}
+html[data-theme='light'] .hills path:last-child {
+  fill: #e2c9dc;
+  opacity: 0.85;
+}
+html[data-theme='light'] h1 {
+  text-shadow: 0 2px 20px rgba(255, 255, 255, 0.65);
+}
+html[data-theme='light'] .news li::before {
+  box-shadow: 0 0 10px rgba(217, 178, 106, 0.65);
+}
+html[data-theme='light'] .card {
+  box-shadow: 0 6px 22px rgba(122, 84, 104, 0.08);
+}
+html[data-theme='light'] .card:hover {
+  box-shadow: 0 12px 30px rgba(184, 62, 116, 0.14);
+}
+html[data-theme='light'] .card .cat,
+html[data-theme='light'] .detail-hero .cat {
+  color: color-mix(
+    in srgb,
+    var(--acc, var(--sakura-deep)) 34%,
+    #4a2b3d
+  ) !important;
+}
+html[data-theme='light'] .box .moon-mini {
+  box-shadow: 0 0 22px rgba(217, 178, 106, 0.5);
+}
+html[data-theme='light'] .btn:hover {
+  box-shadow: 0 6px 24px rgba(217, 111, 158, 0.38);
+}
+html[data-theme='light'] #toTop:hover {
+  box-shadow: 0 0 20px rgba(217, 111, 158, 0.35);
+}
+
+/* 🕊️ 動きを減らす設定への配慮 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .rise,
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal .sec-rule {
+    transform: none;
+  }
+  #petals,
+  #stars,
+  .scroll-hint {
+    display: none;
+  }
+}
+
+/* 📌 本番組み込み時の追加（セクション導線・お知らせリンク・フッターナビ） */
+.section-more {
+  margin-top: 26px;
+}
+.section-more a {
+  color: var(--sakura-ink);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+}
+.section-more a:hover {
+  text-decoration: underline;
+}
+.news a {
+  color: var(--sakura-ink);
+  font-size: 14px;
+  text-decoration: none;
+}
+.news a:hover {
+  text-decoration: underline;
+}
+.news .news-body p {
+  margin: 0;
+}
+.footer-nav {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 20px 0 6px;
+  font-size: 14px;
+}
+.footer-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.footer-nav a:hover {
+  color: var(--sakura-ink);
+}
+.detail-hero .cat {
+  color: var(--acc, var(--sakura-ink));
+}
+

@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+- 構成最適化: 巨大化した `app/globals.css`（約43KB）を関心ごとの `app/styles/*.css`（base / hero / sections / pages / light / v2-base / v2-explorer / v2-pages / dynamic）へ分割し、`globals.css` は従来の順序で `@import` する入口だけにした。連結結果は分割前と完全一致。テストのCSS読み取りも分割後の全体を見るよう追随させた（この環境は依存未導入のためテスト実行はTypeScript変換で失敗する。分割前から同じ）。
+
 - ドキュメントを日本語正本へ統一した: `CONTRIBUTING.md`・`SECURITY.md` は日本語版を正本ファイル名、英語版を `.en.md` とし、言語切替・参照リンクを更新した（旧 `.ja.md` は廃止）
 
 - READMEを日本語正本へ統一した: 日本語版を `README.md`、英語版を `README.en.md` とし、言語切替リンクを更新した（旧 `README.ja.md` は廃止）

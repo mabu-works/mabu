@@ -46,6 +46,15 @@ const {
 const news = require(path.join(tmp, 'lib', 'news.js'));
 const gh = require(path.join(tmp, 'lib', 'github.js'));
 
+// 💡 分割したスタイル全体を読む（app/styles/ 配下を入口の順に連結）
+function readAllCss() {
+  const dir = path.join(ROOT, 'app/styles');
+  const entry = fs.readFileSync(path.join(ROOT, 'app/globals.css'), 'utf8');
+  return [...entry.matchAll(/@import '\.\/styles\/([\w-]+\.css)';/gu)]
+    .map((m) => fs.readFileSync(path.join(dir, m[1]), 'utf8'))
+    .join('');
+}
+
 test('サービスは25件、カテゴリ別 10/6/2/7', () => {
   assert.equal(SERVICES.length, 25);
   assert.deepEqual(
@@ -236,7 +245,7 @@ test('月夜・夜桜デザインとライト切替が含まれる', () => {
   assert.ok(chrome.includes('id="themeBtn"'));
   assert.ok(chrome.includes('mabu-fx'));
   assert.ok(chrome.includes('moonAgeLabel'));
-  const css = fs.readFileSync(path.join(ROOT, 'app/globals.css'), 'utf8');
+  const css = readAllCss();
   assert.ok(css.includes("html[data-theme='light']"));
   assert.ok(!/^\*\s/u.test(css));
   const sw = fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf8');
@@ -347,7 +356,7 @@ test('本格UI（パレット・ドック・ベントー・エクスプローラ
   for (const cls of ['palette-overlay', 'dock', 'paletteBtn']) {
     assert.ok(chrome.includes(cls), cls);
   }
-  const css = fs.readFileSync(path.join(ROOT, 'app/globals.css'), 'utf8');
+  const css = readAllCss();
   for (const cls of [
     '.bento-card',
     '.palette-overlay',

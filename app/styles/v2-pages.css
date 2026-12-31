@@ -1,0 +1,224 @@
+/* 📱 ドック */
+.dock {
+  display: none;
+}
+
+/* 🌙 フッター強化 */
+footer {
+  margin-top: 40px;
+  padding: 76px 24px 86px;
+  background:
+    radial-gradient(
+      760px 300px at 50% -80px,
+      rgba(244, 194, 215, 0.14),
+      transparent 70%
+    ),
+    linear-gradient(180deg, transparent, var(--glass));
+}
+footer .serif {
+  font-size: clamp(26px, 4vw, 38px);
+  letter-spacing: 0.22em;
+}
+.footer-nav a {
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  padding: 5px 16px;
+  background: var(--glass);
+  transition: 0.25s;
+}
+.footer-nav a:hover {
+  border-color: var(--sakura);
+  transform: translateY(-2px);
+}
+
+/* 📄 詳細・定番ページ */
+.detail-hero {
+  padding: 72px 0 76px;
+}
+.detail-hero h1 {
+  background: linear-gradient(
+    115deg,
+    var(--text) 35%,
+    var(--sakura) 78%,
+    var(--gold)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.crumb {
+  padding-top: 44px;
+}
+.links a {
+  border: 1px solid var(--glass-line);
+  border-radius: 16px;
+  background: var(--glass);
+  padding: 16px 20px;
+  margin-bottom: 12px;
+}
+.links a:hover {
+  padding-left: 26px;
+  border-color: var(--sakura);
+  transform: translateY(-2px);
+}
+.news li {
+  border: 1px solid var(--glass-line);
+  border-radius: 18px;
+  background: var(--glass);
+  padding: 18px 22px;
+  margin-bottom: 12px;
+}
+.news li::before {
+  left: -26px;
+  top: 28px;
+}
+
+/* 📱 モバイル */
+@media (max-width: 900px) {
+  .bento {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bento-card,
+  .bento-wide {
+    grid-column: span 1;
+  }
+  .bento-wide {
+    grid-column: span 2;
+  }
+  .hero-vertical {
+    display: none;
+  }
+  nav.main {
+    top: 88px;
+    left: 16px;
+    right: 16px;
+    border-radius: 22px;
+    border: 1px solid var(--glass-line);
+    padding: 10px 18px 14px;
+    box-shadow: var(--shadow);
+  }
+  nav.main a {
+    border-radius: 12px;
+  }
+  .palette-btn span {
+    display: none;
+  }
+  .palette-btn {
+    padding: 6px 10px;
+  }
+  .tools {
+    top: 84px;
+  }
+  .grid.list-view .card {
+    grid-template-columns: 1fr;
+    padding-right: 64px;
+  }
+  .grid.list-view .card-top {
+    flex-direction: row;
+  }
+  .grid.list-view .card .foot {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+  }
+}
+@media (max-width: 640px) {
+  body {
+    padding-bottom: 86px;
+  }
+  .bento {
+    grid-template-columns: 1fr;
+  }
+  .bento-card,
+  .bento-wide {
+    grid-column: span 1;
+    min-height: 0;
+  }
+  .hero {
+    min-height: auto;
+    padding: 64px 0 150px;
+  }
+  .stat {
+    min-width: 0;
+    flex: 1;
+    padding: 13px 16px 10px;
+  }
+  .stat b {
+    font-size: 28px;
+  }
+  .dock {
+    display: flex;
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 60;
+    justify-content: space-around;
+    border: 1px solid var(--glass-line);
+    border-radius: 999px;
+    background: var(--header-bg);
+    backdrop-filter: blur(20px) saturate(1.5);
+    box-shadow: var(--shadow);
+    padding: 8px;
+  }
+  .dock a,
+  .dock button {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    color: var(--muted);
+    background: transparent;
+    border: none;
+    font: inherit;
+    font-size: 13px;
+    padding: 9px 2px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .dock a.now {
+    background: var(--panel2);
+    color: var(--sakura-ink);
+    font-weight: 700;
+  }
+  #toTop {
+    bottom: 96px;
+  }
+  .tools {
+    position: static;
+  }
+  .search {
+    order: 5;
+  }
+  .palette-overlay {
+    padding-top: 7svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track,
+  .card,
+  .palette {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 1440px) {
+  .hero-vertical {
+    display: none;
+  }
+}
+
+html {
+  background: #070b20;
+}
+html[data-theme='light'] {
+  background: #f7f1e6;
+}
+
+@media (max-width: 640px) {
+  .stat span {
+    letter-spacing: 0.02em;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
+
