@@ -90,7 +90,7 @@ MIT License. See [LICENSE](LICENSE) for details.
 
 ## Related documents
 
-- [Contributing](CONTRIBUTING.md)
-- [Security policy](SECURITY.md)
+- [Contributing](CONTRIBUTING.en.md)
+- [Security policy](SECURITY.en.md)
 - [Changelog](CHANGELOG.md) (in Japanese)
 - [Design notes](DESIGN.md) (in Japanese)

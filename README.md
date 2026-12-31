@@ -57,7 +57,7 @@ MIT License。詳細は [LICENSE](LICENSE) を参照してください。
 
 ## 関連文書
 
-- [貢献ガイド](CONTRIBUTING.ja.md)
-- [セキュリティポリシー](SECURITY.ja.md)
+- [貢献ガイド](CONTRIBUTING.md)
+- [セキュリティポリシー](SECURITY.md)
 - [更新履歴](CHANGELOG.md)
 - [設計メモ](DESIGN.md)（日本語）
