@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+- READMEを日本語正本へ統一した: 日本語版を `README.md`、英語版を `README.en.md` とし、言語切替リンクを更新した（旧 `README.ja.md` は廃止）
+
 ### 修正
 
 - 運用サーバーの表記を現行構成へ直した（ConoHa 1台 mabu、2GB→4GB。トップ・その他の開発・uses・README英日）。

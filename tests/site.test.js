@@ -313,7 +313,7 @@ test('定番ページ4件とsitemap・内部リンク・更新日', () => {
     fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'),
   );
   assert.equal(pkg.version, '3.0.0');
-  for (const readme of ['README.md', 'README.ja.md']) {
+  for (const readme of ['README.md', 'README.en.md']) {
     const text = fs.readFileSync(path.join(ROOT, readme), 'utf8');
     assert.ok(text.includes('v3.0.0'), readme);
     assert.ok(!text.includes('no Git integration'), readme);
